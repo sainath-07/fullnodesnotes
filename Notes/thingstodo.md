@@ -22,6 +22,13 @@
 1. binary search- basic questions
    3. Count how many times a target occurs
    10. Find the closest value to a target
+2. binary leet code questionsN
+   10. Sqrt(x) — LeetCode 69
+   13. Search in Rotated Sorted Array — LeetCode 33
+   14. Find Minimum in Rotated Sorted Array — LeetCode 153
+   15. Find Peak Element — LeetCode 162
+   17. Capacity To Ship Packages Within D Days — LeetCode 1011
+   18. Search a 2D Matrix — LeetCode 74
 
 ==============================
 
@@ -29,30 +36,24 @@
 ## most important
 ======this week=======
 
-1. Jenkins - completed
-2. full react machine coding round
-3. sql
-4. node
-5. react query 
-  
-after completiion of node and djnago revision,
-once go through pending topics of node and django
-along with machine coding round.
-
-======next week=======
-
 1. docker
-2. postgrese,redis, websockets
+2. postgrese,redis, 
 3. css and tailwind
 4. full nodejs machine coding round + django machine coding round
 5. revise all array sum and complete upto pattern9.
 6. nextjs
 
-6. november end complete deveops, once you complete devops you can start ai engineering learning, replacing.
-7. next week 5monday oct complete revision of node
-   after completing revision of both node and django, add maching coding task start with node. and then django.Create a road map before starting the both task so that you can have idea when you can finish them.
+2. full react machine coding round
+  
 
--2 list of datatypes and validation in sql
+after completiion of node and djnago revision,
+once go through pending topics of node and django
+along with machine coding round.
+6. november end complete deveops, once you complete devops you can start ai engineering learning, replacing.
+
+
+=======================================================
+
 -1. once i need to go though 2 recursion sums. 0. note down all react machine coding task, including recently added for task extension.
 
 1. practice full array and star patterns sum from sheet.
@@ -90,7 +91,7 @@ MISTAKES :
 npm create vite@latest
 npm i @tanstack/react-query
 npm i @tanstack/react-query-devtools
-
+npm i bootstrap react-bootstrap
 
 ========== ALL COMMANDS TO SETUP NODE BACKEND END PROJECT =============
 npm init -y
