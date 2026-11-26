@@ -29,6 +29,14 @@ practice curd operation with zod,reacthookform , tanstack query, redux toolkit.
 5.4 - once comfortable with projects start solving more problems of dsa and practice system design task daily + weekends also. 
 
 remeber - not salary , higher salary is important.
+
+### Things to know ================================================
+
+Check in January while starting system design
+1. how to practice system design tasks.
+2. how to get list of all task asked in previously interview of various companies
+
+
 ## DSA ======================:
 
 ========== How to solve dsa problem?
