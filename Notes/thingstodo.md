@@ -11,6 +11,44 @@ daily 15 minutes before leave revise yesterday devops class
 complete devops as soon as possible WITH IN DECEMEBER.
 
 
+
+10 class of devops
+linkedlist
+react.
+
+========
+1. debounce with controlled component
+2. debounce with uncontrolled component
+3. infinite scroll
+4. pagination(frontend & backend)
+5. virtualization
+
+6. Lazy loading + code splitting
+7. Drag and Drop
+8. react throttling machine coding
+9. optimistic ui
+10. undo redo
+
+11. tree view 
+12. nested comments
+13. shopping cart 
+14. accordion
+15. Form validation
+
+16. modal
+17. otp
+18. image carousel
+19. star rating
+20. toaster
+
+21. tic tac toe
+22. chips
+23. Kanban_Board
+24. File_Explorer
+25. Checkbox_Tree
+
+
+
 3. complete tasks
 practice once again both design linkedlist and middle element of linked list.
 search more about slow and fast pointer.
