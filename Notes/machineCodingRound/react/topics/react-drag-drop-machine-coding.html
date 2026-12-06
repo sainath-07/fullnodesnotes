@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>React Drag & Drop — Machine Coding Round</title>
+    <title>React Drag & Drop â€” Machine Coding Round</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -196,11 +196,11 @@
             <p>We need to remember two temporary values while dragging:</p>
             <ul>
               <li>
-                <strong>dragItemIndexRef</strong> → index of the item being
+                <strong>dragItemIndexRef</strong> â†’ index of the item being
                 dragged.
               </li>
               <li>
-                <strong>dragOnHoverIndexRef</strong> → index currently being
+                <strong>dragOnHoverIndexRef</strong> â†’ index currently being
                 hovered.
               </li>
             </ul>
@@ -254,19 +254,19 @@
                   >save index</span
                 >
               </div>
-              <div class="arrow">→</div>
+              <div class="arrow">â†’</div>
               <div class="flow-box">
                 <strong>DragOver</strong><br /><span class="small-note"
                   >find position</span
                 >
               </div>
-              <div class="arrow">→</div>
+              <div class="arrow">â†’</div>
               <div class="flow-box">
                 <strong>Reorder</strong><br /><span class="small-note"
                   >remove + insert</span
                 >
               </div>
-              <div class="arrow">→</div>
+              <div class="arrow">â†’</div>
               <div class="flow-box">
                 <strong>DragEnd</strong><br /><span class="small-note"
                   >clear refs</span
@@ -276,7 +276,7 @@
             <h6>Example</h6>
             <pre><code>Before:
 [ Product 1, Product 2, Product 3, Product 4, Product 5 ]
-                         ↑
+                         â†‘
                     dragging
 
 Move Product 3 over Product 5:
@@ -317,14 +317,14 @@ After:
               <div class="col-md-6">
                 <div class="alert alert-primary h-100 mb-0">
                   <strong>DragOver</strong><br />
-                  “Where is the user dragging right now?”<br />
+                  â€œWhere is the user dragging right now?â€<br />
                   Good for live positioning / preview.
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="alert alert-secondary h-100 mb-0">
                   <strong>Drop</strong><br />
-                  “Where did the user finally release?”<br />
+                  â€œWhere did the user finally release?â€<br />
                   Good for final commit.
                 </div>
               </div>
@@ -338,7 +338,7 @@ After:
               <div class="col-md-6">
                 <div class="alert alert-success h-100 mb-0">
                   <strong>onDragEnd</strong><br />
-                  "The dragging operation is finished — clean up the drag
+                  "The dragging operation is finished â€” clean up the drag
                   state."
                 </div>
               </div>
@@ -517,6 +517,143 @@ export default DragAndDrop;</code></pre>
           </div>
         </section>
 
+        <section>
+          <p>full code of drag and drop with 2 Containers</p>
+
+          <pre><code>import React, { useRef, useState } from "react";
+const styles = {
+  wrapper: { display: "flex", gap: "16px", margin: "8px" },
+  container: {
+    flex: 1,
+    minHeight: "300px",
+    padding: "8px",
+    border: "2px dashed #d2d2d2",
+  },
+  item: {
+    border: "1px solid #d2d2d2",
+    background: "#f2f3f4",
+    fontSize: "20px",
+    padding: "6px",
+    margin: "4px 0",
+    cursor: "grab",
+  },
+};
+const initialData = {
+  left: Array.from({ length: 5 }, (_, id) =&gt; ({
+    id: id + 1,
+    name: `Product ${id + 1}`,
+  })),
+  right: Array.from({ length: 5 }, (_, id) =&gt; ({
+    id: id + 6,
+    name: `Product ${id + 6}`,
+  })),
+};
+
+const DragAndDropContainerPractice = () =&gt; {
+  const [list, setlist] = useState(initialData);
+
+  const dragRef = useRef(null);
+
+  const handleDragStart = (id, from) =&gt; {
+    dragRef.current = { id, from };
+  };
+  const handleDrop = (event, targetcontainer, targetIndex = null) =&gt; {
+    event.preventDefault();
+
+    const drag = dragRef.current;
+    if (!drag) return;
+
+    const { id, from } = drag;
+
+    setlist((prev) =&gt; {
+      const sourceList = prev[from];
+
+      const item = sourceList?.find((p) =&gt; p.id == id);
+      if (!item) return prev;
+
+      const withoutItem = sourceList.filter((p) =&gt; p.id != id);
+      const sourceindex = sourceList.indexOf(item);
+
+      if (from === targetcontainer) {
+        let targetItems = [...withoutItem];
+        const insertAt = targetIndex == null ? targetItems.length : targetIndex;
+
+        targetItems.splice(insertAt, 0, item);
+        return {
+          ...prev,
+          [from]: targetItems,
+        };
+      } else {
+        const targetList = [...prev[targetcontainer]];
+        const insertAt = targetIndex == null ? targetList.length : targetIndex;
+
+        targetList.splice(insertAt, 0, item);
+        return {
+          ...prev,
+          [targetcontainer]: targetList,
+          [from]: withoutItem,
+        };
+      }
+    });
+
+    dragRef.current = null;
+  };
+  const handleDragEnd = () =&gt; {
+    dragRef.current = null;
+  };
+
+  //   component
+  const renderContainer = (title, name) =&gt; (
+    &lt;div
+      style={{
+        ...styles.container,
+      }}
+      onDragOver={(event) =&gt; {
+        event.preventDefault();
+      }}
+      onDrop={(event) =&gt; handleDrop(event, title)}
+    &gt;
+      &lt;h3&gt;
+        {name} ({list[title].length})
+      &lt;/h3&gt;
+
+      {list[title]?.map((item, index) =&gt; (
+        &lt;div
+          key={item.id}
+          style={{
+            ...styles.item
+          }}
+          draggable
+          className="border border-success p-2 m-1 rounded"
+          onDragStart={() =&gt; handleDragStart(item.id, title)}
+          onDrop={(event) =&gt; handleDrop(event, title, index)}
+          onDragEnd={handleDragEnd}
+        &gt;
+          {" "}
+          {item.name}
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+  return (
+    &lt;div&gt;
+      &lt;b&gt;DragAndDropContainerPractice&lt;/b&gt;
+
+      &lt;div style={styles.wrapper}&gt;
+        {renderContainer("left", "Container A")}
+        {renderContainer("right", "Container B")}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default DragAndDropContainerPractice;</code></pre>
+        </section>
+
+      
+
+        
+
         <section id="mistakes" class="card">
           <div class="card-header bg-danger text-white">
             7. Common Developer Mistakes
@@ -574,54 +711,54 @@ export default DragAndDrop;</code></pre>
             <div class="interviewer">
               <p class="mb-2"><strong>Start with the requirement:</strong></p>
               <p>
-                “I need to reorder items in a list using the browser's native
-                drag-and-drop events.”
+                â€œI need to reorder items in a list using the browser's native
+                drag-and-drop events.â€
               </p>
 
               <p class="mb-2"><strong>Then explain the design:</strong></p>
               <p>
-                “I am using React state for the list because changing the order
+                â€œI am using React state for the list because changing the order
                 must update the UI. For temporary drag information, I use useRef
                 so I don't trigger a component render every time that
-                information changes.”
+                information changes.â€
               </p>
 
               <p class="mb-2"><strong>Explain the two refs:</strong></p>
               <p>
-                “The first ref stores the index of the item being dragged. The
-                second stores the current hover target.”
+                â€œThe first ref stores the index of the item being dragged. The
+                second stores the current hover target.â€
               </p>
 
               <p class="mb-2"><strong>Explain dragOver:</strong></p>
               <p>
-                “I use dragOver to know the current position while the user is
+                â€œI use dragOver to know the current position while the user is
                 dragging. I call preventDefault because the browser needs it to
                 allow a drop target. When the target changes, I remove the item
-                from its old position and insert it at the new position.”
+                from its old position and insert it at the new position.â€
               </p>
 
               <p class="mb-2"><strong>Explain performance:</strong></p>
               <p>
-                “Because dragOver can fire frequently, I keep the indexes in
+                â€œBecause dragOver can fire frequently, I keep the indexes in
                 refs and skip work when the hover target has not changed. Only
                 the visual hover state and the actual list state cause React
-                renders.”
+                renders.â€
               </p>
 
               <p class="mb-0"><strong>Finish with edge cases:</strong></p>
               <p>
-                “I also handle dragging over the same item, clearing refs on
+                â€œI also handle dragging over the same item, clearing refs on
                 dragEnd, stable React keys, immutable state updates, and the
-                index shift that happens when moving an item downward.”
+                index shift that happens when moving an item downward.â€
               </p>
             </div>
 
             <div class="alert alert-primary mt-4 mb-0">
               <strong>Interview shortcut:</strong>
-              Remember <strong>“Start → Track → Reorder → Cleanup”</strong>.
+              Remember <strong>â€œStart â†’ Track â†’ Reorder â†’ Cleanupâ€</strong>.
               <br />
-              Start = dragged index → Track = hover index → Reorder = remove +
-              insert → Cleanup = reset refs.
+              Start = dragged index â†’ Track = hover index â†’ Reorder = remove +
+              insert â†’ Cleanup = reset refs.
             </div>
           </div>
         </section>

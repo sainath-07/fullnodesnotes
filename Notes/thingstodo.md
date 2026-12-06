@@ -12,10 +12,14 @@ complete devops as soon as possible WITH IN DECEMEBER.
 
 
 3. complete tasks
+practice once again both design linkedlist and middle element of linked list.
+search more about slow and fast pointer.
+revise git,linux,jenkins,docker,k8s.
 react
 node
 Django 
 both sql and mongodb.
+
 create a notes of task, at home, practice at ofc
 
 
@@ -38,6 +42,13 @@ Check in January while starting system design
 
 
 ## DSA ======================:
+
+========= problems to practice 
+saturday - 05-12-2026
+1. design linke list
+2. middle element of linked list with slow and fast pointer
+3. Reverse Linked List
+
 
 ========== How to solve dsa problem?
 1. NO SOLUTION FOR PROBLEM
