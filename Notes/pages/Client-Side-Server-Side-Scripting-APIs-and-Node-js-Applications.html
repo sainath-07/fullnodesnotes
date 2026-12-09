@@ -1,0 +1,484 @@
+<section id="Client-Side &amp; Server-Side Scripting, APIs and Node.js Applications" class="mb-5">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  4. Client-Side Scripting, Server-Side Scripting &amp; Real-World
+                  Uses of Node.js
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-info">
+                  In this section, we will learn:
+                  <ul class="mb-0 mt-2">
+                    <li>What is Client-Side Scripting?</li>
+                    <li>What is Server-Side Scripting?</li>
+                    <li>Where Node.js is used in real-world applications?</li>
+                    <li>What can we build using Node.js?</li>
+                    <li>Why APIs are important?</li>
+                  </ul>
+                </div>
+
+                <hr>
+
+                <h3 class="text-primary">1. What is Client-Side Scripting?</h3>
+
+                <p>
+                  Client-side scripting means the code runs inside the user's
+                  browser like Google Chrome, Firefox, Edge, or Safari.
+                </p>
+
+                <p>
+                  The browser downloads HTML, CSS, and JavaScript from the
+                  server and executes JavaScript on the user's computer.
+                </p>
+
+                <div class="alert alert-success">
+                  <strong>Simple Example</strong><br>
+                  Imagine you click a button and a popup says
+                  <strong>"Welcome!"</strong>. The browser itself shows the
+                  popup without asking the server.
+                </div>
+
+                <h5>Client-Side Technologies</h5>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">HTML</li>
+
+                  <li class="list-group-item">CSS</li>
+
+                  <li class="list-group-item">JavaScript</li>
+
+                  <li class="list-group-item">React.js</li>
+
+                  <li class="list-group-item">Angular</li>
+
+                  <li class="list-group-item">Vue.js</li>
+                </ul>
+
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <pre class="mb-0">User Clicks Button
+        │
+        ▼
+Browser Runs JavaScript
+        │
+        ▼
+Shows Result Immediately
+</pre>
+                  </div>
+                </div>
+
+                <hr>
+
+                <h3 class="text-primary">2. What is Server-Side Scripting?</h3>
+
+                <p>
+                  Server-side scripting means the code runs on the server
+                  instead of inside the browser.
+                </p>
+
+                <p>
+                  The browser sends a request to the server. The server
+                  processes the request, talks to the database if needed, and
+                  sends the response back.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Simple Example</strong>
+
+                  <p class="mb-0 mt-2">
+                    Imagine you log in to Facebook. The browser sends your
+                    username and password to the server. The server checks
+                    whether the details are correct. Then it sends a response
+                    saying Login Successful or Invalid Password.
+                  </p>
+                </div>
+
+                <h5>Server-Side Technologies</h5>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">Node.js</li>
+
+                  <li class="list-group-item">Java</li>
+
+                  <li class="list-group-item">Python</li>
+
+                  <li class="list-group-item">PHP</li>
+
+                  <li class="list-group-item">C# (.NET)</li>
+
+                  <li class="list-group-item">Go</li>
+                </ul>
+
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <pre class="mb-0">Browser
+    │
+    ▼
+Server (Node.js)
+    │
+    ▼
+Database
+    │
+    ▼
+Server
+    │
+    ▼
+Browser
+</pre>
+                  </div>
+                </div>
+
+                <hr>
+
+                <h3 class="text-primary">
+                  Difference Between Client-Side and Server-Side Scripting
+                </h3>
+
+                <table class="table table-bordered table-striped">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Client-Side</th>
+
+                      <th>Server-Side</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Runs inside Browser</td>
+
+                      <td>Runs on Server</td>
+                    </tr>
+
+                    <tr>
+                      <td>Faster for UI updates</td>
+
+                      <td>Processes business logic</td>
+                    </tr>
+
+                    <tr>
+                      <td>No Database Access</td>
+
+                      <td>Can Access Database</td>
+                    </tr>
+
+                    <tr>
+                      <td>Uses HTML, CSS, JavaScript</td>
+
+                      <td>Uses Node.js, Java, Python etc.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Creates UI interactions</td>
+
+                      <td>Creates APIs and Backend</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <h3 class="text-primary">
+                  3. Where is Node.js Used in Real-World Applications?
+                </h3>
+
+                <p>
+                  Node.js is mainly used for building fast backend applications.
+                </p>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-primary mb-3">
+                      <div class="card-body">
+                        <h5>Real-Time Chat Apps</h5>
+
+                        <p>WhatsApp, Messenger, Slack</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="card border-success mb-3">
+                      <div class="card-body">
+                        <h5>Video Streaming</h5>
+
+                        <p>YouTube, Netflix</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="card border-warning mb-3">
+                      <div class="card-body">
+                        <h5>Online Shopping</h5>
+
+                        <p>Amazon, Flipkart</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="card border-danger mb-3">
+                      <div class="card-body">
+                        <h5>Food Delivery Apps</h5>
+
+                        <p>Swiggy, Zomato</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="card border-info mb-3">
+                      <div class="card-body">
+                        <h5>Banking Applications</h5>
+
+                        <p>Payment Processing &amp; APIs</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="card border-secondary mb-3">
+                      <div class="card-body">
+                        <h5>Gaming Servers</h5>
+
+                        <p>Multiplayer Online Games</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <h3 class="text-primary">
+                  4. What Can We Build Using Node.js?
+                </h3>
+
+                <p>
+                  Node.js is very flexible. We can build many types of
+                  applications.
+                </p>
+
+                <table class="table table-bordered">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Application</th>
+
+                      <th>Example</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>REST APIs</td>
+
+                      <td>Backend APIs for React, Angular, Mobile Apps</td>
+                    </tr>
+
+                    <tr>
+                      <td>Authentication System</td>
+
+                      <td>Login, Signup, JWT Authentication</td>
+                    </tr>
+
+                    <tr>
+                      <td>E-Commerce Backend</td>
+
+                      <td>Products, Cart, Orders, Payments</td>
+                    </tr>
+
+                    <tr>
+                      <td>Chat Applications</td>
+
+                      <td>WhatsApp Clone</td>
+                    </tr>
+
+                    <tr>
+                      <td>Social Media Backend</td>
+
+                      <td>Instagram Clone</td>
+                    </tr>
+
+                    <tr>
+                      <td>Real-Time Applications</td>
+
+                      <td>Live Score, Notifications</td>
+                    </tr>
+
+                    <tr>
+                      <td>Streaming Services</td>
+
+                      <td>Netflix Style Applications</td>
+                    </tr>
+
+                    <tr>
+                      <td>IoT Applications</td>
+
+                      <td>Smart Devices</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <h3 class="text-primary">5. Why Are APIs Important?</h3>
+
+                <div class="alert alert-warning">
+                  <strong>Think Like This...</strong>
+
+                  <p class="mb-0 mt-2">
+                    Imagine you are sitting in a restaurant. You don't go into
+                    the kitchen and cook your own food. You simply tell the
+                    waiter what you want. The waiter takes your order to the
+                    kitchen. The kitchen prepares the food. The waiter brings it
+                    back to you.
+                  </p>
+                </div>
+
+                <h5>In Web Development</h5>
+
+                <table class="table table-bordered">
+                  <thead class="table-success">
+                    <tr>
+                      <th>Restaurant</th>
+
+                      <th>Web Application</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Customer</td>
+
+                      <td>User</td>
+                    </tr>
+
+                    <tr>
+                      <td>Waiter</td>
+
+                      <td>API</td>
+                    </tr>
+
+                    <tr>
+                      <td>Kitchen</td>
+
+                      <td>Server</td>
+                    </tr>
+
+                    <tr>
+                      <td>Food</td>
+
+                      <td>Data</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <p>
+                  APIs act as a bridge between the frontend and backend. They
+                  allow applications to exchange data safely and efficiently.
+                </p>
+
+                <div class="alert alert-success">
+                  <strong>Without APIs:</strong>
+
+                  <ul class="mb-0">
+                    <li>Frontend cannot communicate with Backend.</li>
+
+                    <li>No Login.</li>
+
+                    <li>No Product Listing.</li>
+
+                    <li>No Database Access.</li>
+
+                    <li>No Payments.</li>
+
+                    <li>No User Accounts.</li>
+                  </ul>
+                </div>
+
+                <hr>
+
+                <h3 class="text-primary">Interview Questions</h3>
+
+                <div class="accordion" id="apiInterview">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        What is Client-Side Scripting?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        Client-side scripting means JavaScript runs inside the
+                        browser to create interactive web pages.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        What is Server-Side Scripting?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Server-side scripting means the code runs on the server
+                        to process requests, access databases, and send
+                        responses.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        Why are APIs important?
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        APIs allow the frontend and backend to communicate with
+                        each other and exchange data securely.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div class="card border-success">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Quick Revision</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>Client-side code runs inside the browser.</li>
+
+                      <li>Server-side code runs on the server.</li>
+
+                      <li>Node.js is mainly used for backend development.</li>
+
+                      <li>
+                        Node.js is excellent for APIs and real-time
+                        applications.
+                      </li>
+
+                      <li>APIs connect the frontend with the backend.</li>
+
+                      <li>
+                        Without APIs, websites cannot communicate with servers.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

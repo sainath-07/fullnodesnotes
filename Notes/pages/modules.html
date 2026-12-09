@@ -1,0 +1,324 @@
+<section id="modules" class="container my-5">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  Node.js Modules (CommonJS &amp; ES Modules) - Quick Revision
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <!-- CommonJS -->
+                <div class="alert alert-primary">
+                  <h4>1️⃣ What is CommonJS?</h4>
+                  <p class="mb-2">
+                    CommonJS is the default module system used in Node.js
+                    (before ES Modules). It uses
+                    <code>require()</code> to import modules and
+                    <code>module.exports</code> to export data.
+                  </p>
+
+                  <h6>Export</h6>
+                  <pre class="bg-light border rounded p-3">// math.js
+
+function add(a,b){
+    return a+b;
+}
+
+function multiply(a,b){
+    return a*b;
+}
+
+module.exports = {
+    add,
+    multiply
+};
+</pre>
+
+                  <h6>Import</h6>
+                  <pre class="bg-light border rounded p-3">const { add, multiply } = require("./math.js");
+
+console.log(add(2,2));
+</pre>
+                </div>
+
+                <hr>
+
+                <!-- ES Modules -->
+                <div class="alert alert-success">
+                  <h4>2️⃣ What are ES Modules (ESM)?</h4>
+
+                  <p class="mb-2">
+                    ES Modules are the modern JavaScript module system. They use
+                    <code>export</code> and <code>import</code> keywords.
+                  </p>
+
+                  <h6>Export</h6>
+
+                  <pre class="bg-light border rounded p-3">export function add(a,b){
+    return a+b;
+}
+
+export function multiply(a,b){
+    return a*b;
+}
+</pre>
+
+                  <h6>Import</h6>
+
+                  <pre class="bg-light border rounded p-3">import { add, multiply } from "./math.js";
+
+console.log(add(5,5));
+</pre>
+                </div>
+
+                <hr>
+
+                <!-- Default Export -->
+                <div class="alert alert-warning">
+                  <h4>3️⃣ Default Export</h4>
+
+                  <ul>
+                    <li>
+                      Only <strong>one default export</strong> is allowed per
+                      file.
+                    </li>
+                    <li>Can be imported using <strong>any name</strong>.</li>
+                  </ul>
+
+                  <pre class="bg-light border rounded p-3">// Export
+export default function add(a,b){
+    return a+b;
+}
+
+// Import
+import adding from "./math.js";
+
+console.log(adding(2,2));
+</pre>
+                </div>
+
+                <hr>
+
+                <!-- Named Export -->
+                <div class="alert alert-info">
+                  <h4>4️⃣ Named Export</h4>
+
+                  <ul>
+                    <li>Multiple named exports are allowed.</li>
+                    <li>Must be imported using the exported name.</li>
+                  </ul>
+
+                  <pre class="bg-light border rounded p-3">// Export
+export function add(){}
+export function subtract(){}
+
+// Import
+import { add, subtract } from "./math.js";
+</pre>
+                </div>
+
+                <hr>
+
+                <!-- Alias -->
+                <div class="alert alert-secondary">
+                  <h4>5️⃣ Aliased (Renamed) Import</h4>
+
+                  <p>
+                    Use the <code>as</code> keyword to rename a named export
+                    while importing.
+                  </p>
+
+                  <pre class="bg-light border rounded p-3">import { subtract as s } from "./math.js";
+
+console.log(s(10,5));
+</pre>
+                </div>
+
+                <hr>
+
+                <!-- Import Everything -->
+                <div class="alert alert-dark">
+                  <h4>6️⃣ Import Entire Module</h4>
+
+                  <p>
+                    Import all exported members as a single object using
+                    <code>* as</code>.
+                  </p>
+
+                  <pre class="bg-light border rounded p-3">import * as math from "./math.js";
+
+console.log(math.add(2,2));
+console.log(math.subtract(5,2));
+console.log(math.multiply(4,2));
+</pre>
+                </div>
+
+                <hr>
+
+                <!-- Convert -->
+                <div class="alert alert-danger">
+                  <h4>7️⃣ How to Convert CommonJS to ES Modules?</h4>
+
+                  <p><strong>Step 1:</strong> Open <code>package.json</code></p>
+
+                  <pre class="bg-light border rounded p-3">{
+    "type":"module"
+}
+</pre>
+
+                  <p><strong>Step 2:</strong> Replace CommonJS syntax.</p>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>CommonJS</th>
+                        <th>ES Module</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>require()</td>
+                        <td>import</td>
+                      </tr>
+
+                      <tr>
+                        <td>module.exports</td>
+                        <td>export</td>
+                      </tr>
+
+                      <tr>
+                        <td>exports.name</td>
+                        <td>export const name</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <hr>
+
+                <!-- Comparison -->
+                <h4 class="text-primary">📊 CommonJS vs ES Modules</h4>
+
+                <table class="table table-bordered table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Feature</th>
+                      <th>CommonJS</th>
+                      <th>ES Modules</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Import</td>
+                      <td>require()</td>
+                      <td>import</td>
+                    </tr>
+
+                    <tr>
+                      <td>Export</td>
+                      <td>module.exports</td>
+                      <td>export</td>
+                    </tr>
+
+                    <tr>
+                      <td>Default in Node.js</td>
+                      <td>Yes (Older)</td>
+                      <td>Modern Standard</td>
+                    </tr>
+
+                    <tr>
+                      <td>Multiple Exports</td>
+                      <td>Yes</td>
+                      <td>Yes</td>
+                    </tr>
+
+                    <tr>
+                      <td>Default Export</td>
+                      <td>No</td>
+                      <td>Yes</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Interview Questions -->
+                <h4 class="text-success">🎯 Interview Quick Answers</h4>
+
+                <div class="list-group">
+                  <div class="list-group-item">
+                    <strong>Q. What is CommonJS?</strong><br>
+                    CommonJS is Node.js's traditional module system that uses
+                    <code>require()</code> for importing and
+                    <code>module.exports</code> for exporting.
+                  </div>
+
+                  <div class="list-group-item">
+                    <strong>Q. What is ES Module?</strong><br>
+                    ES Module (ESM) is the modern JavaScript module system that
+                    uses
+                    <code>import</code> and <code>export</code>.
+                  </div>
+
+                  <div class="list-group-item">
+                    <strong>Q. What is a Default Export?</strong><br>
+                    A module can have only one default export, and it can be
+                    imported using any name.
+                  </div>
+
+                  <div class="list-group-item">
+                    <strong>Q. What is a Named Export?</strong><br>
+                    A module can have multiple named exports, and they must be
+                    imported using their exported names.
+                  </div>
+
+                  <div class="list-group-item">
+                    <strong>Q. What is an Aliased Import?</strong><br>
+                    Aliased import uses the <code>as</code> keyword to rename a
+                    named export during import.
+                  </div>
+
+                  <div class="list-group-item">
+                    <strong>Q. How do you convert CommonJS to ES Modules?</strong><br>
+                    Add <code>"type":"module"</code> in
+                    <code>package.json</code> and replace
+                    <code>require()</code> with <code>import</code>, and
+                    <code>module.exports</code> with <code>export</code>.
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Quick Revision -->
+                <h4 class="text-danger">📝 Quick Revision</h4>
+
+                <ul>
+                  <li>
+                    CommonJS → <code>require()</code> +
+                    <code>module.exports</code>
+                  </li>
+                  <li>
+                    ES Modules → <code>import</code> + <code>export</code>
+                  </li>
+                  <li>Default export → Only one per file.</li>
+                  <li>Named export → Multiple per file.</li>
+                  <li>Default imports can use any variable name.</li>
+                  <li>Named imports require curly braces <code>{ }</code>.</li>
+                  <li>Rename named imports using <code>as</code>.</li>
+                  <li>
+                    Import entire module using
+                    <code>import * as moduleName</code>.
+                  </li>
+                  <li>
+                    Enable ES Modules by adding <code>"type":"module"</code> in
+                    <code>package.json</code>.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <h1>EXPRESS JS NOTES</h1>

@@ -1,0 +1,253 @@
+<section id="Idempotency" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Idempotency in REST API</h2>
+              </div>
+
+              <div class="card-body">
+                <h4 class="text-success">What is Idempotency?</h4>
+
+                <p>
+                  <strong>Idempotency</strong> means performing the
+                  <strong>same HTTP request multiple times</strong> produces the
+                  <strong>same final result</strong> as performing it once.
+                </p>
+
+                <div class="alert alert-info">
+                  <strong>Simple Definition</strong>
+
+                  <p class="mb-0">
+                    Sending the same request again and again should not change
+                    the final state of the resource.
+                  </p>
+                </div>
+
+                <hr>
+
+                <h4 class="text-success">Layman's Example</h4>
+
+                <div class="card bg-light border mb-3">
+                  <div class="card-body">
+                    <h6>🔒 Locking a Door</h6>
+
+                    <pre class="mb-0"><code>Lock Door
+
+↓
+
+Door is Locked
+
+↓
+
+Lock Again
+
+↓
+
+Still Locked
+
+↓
+
+Lock Again
+
+↓
+
+Still Locked</code></pre>
+
+                    <p class="mt-3 mb-0">
+                      No matter how many times you lock the door, the final
+                      state is always <strong>Locked</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <hr>
+
+                <h4 class="text-success">HTTP Methods &amp; Idempotency</h4>
+
+                <table class="table table-bordered table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>HTTP Method</th>
+                      <th>Idempotent?</th>
+                      <th>Reason</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><strong>GET</strong></td>
+
+                      <td class="text-success">✅ Yes</td>
+
+                      <td>Only reads data and does not modify it.</td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>POST</strong></td>
+
+                      <td class="text-danger">❌ No</td>
+
+                      <td>
+                        Creates a new resource every time the request is sent.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>PUT</strong></td>
+
+                      <td class="text-success">✅ Yes</td>
+
+                      <td>
+                        Replaces the resource with the same data each time.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>PATCH</strong></td>
+
+                      <td class="text-warning">⚠ Depends</td>
+
+                      <td>
+                        Depends on implementation. Some PATCH operations are
+                        idempotent, some are not.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>DELETE</strong></td>
+
+                      <td class="text-success">✅ Yes</td>
+
+                      <td>Repeating DELETE keeps the resource deleted.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <h4 class="text-success">Examples</h4>
+
+                <div class="row">
+                  <div class="col-lg-6 mb-4">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        PUT (Idempotent)
+                      </div>
+
+                      <div class="card-body">
+                        <pre><code>PUT /users/1
+
+{
+    "name":"Sainath"
+}</code></pre>
+
+                        <p>
+                          Sending this request 10 times will still leave the
+                          user's name as <strong>Sainath</strong>.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6 mb-4">
+                    <div class="card border-danger">
+                      <div class="card-header bg-danger text-white">
+                        POST (Not Idempotent)
+                      </div>
+
+                      <div class="card-body">
+                        <pre><code>POST /users
+
+{
+    "name":"Sainath"
+}</code></pre>
+
+                        <p>
+                          Sending this request 10 times creates
+                          <strong>10 different users</strong>.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-6 mb-4">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        DELETE (Idempotent)
+                      </div>
+
+                      <div class="card-body">
+                        <pre><code>DELETE /users/10</code></pre>
+
+                        <p>
+                          First request deletes the user. Sending it again keeps
+                          the user deleted.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6 mb-4">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">PATCH (Depends)</div>
+
+                      <div class="card-body">
+                        <pre><code>// Example 1
+{
+   "age":25
+}
+✅ Idempotent
+
+// Example 2
+age = age + 1
+❌ Not Idempotent</code></pre>
+
+                        <p>
+                          PATCH depends on how the update logic is implemented.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div class="alert alert-warning">
+                  <h5>Easy Trick to Remember</h5>
+
+                  <p class="mb-0">
+                    Ask yourself:
+
+                    <br><br>
+
+                    <strong>
+                      "If I send the same request 100 times, will the final data
+                      remain the same?"
+                    </strong>
+                  </p>
+
+                  <ul class="mt-3 mb-0">
+                    <li>✅ Yes → Idempotent</li>
+
+                    <li>❌ No → Not Idempotent</li>
+                  </ul>
+                </div>
+
+                <div class="alert alert-success">
+                  <h5>Interview Answer (30 Seconds)</h5>
+
+                  <p class="mb-0">
+                    <strong>Idempotency</strong> means sending the same HTTP
+                    request multiple times produces the same final result as
+                    sending it once. GET, PUT and DELETE are idempotent because
+                    repeating the request doesn't continue changing the
+                    resource. POST is not idempotent because it creates a new
+                    resource each time. PATCH depends on its implementation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- route params & query params -->

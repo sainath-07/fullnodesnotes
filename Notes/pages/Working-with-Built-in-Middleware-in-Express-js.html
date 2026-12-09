@@ -1,0 +1,278 @@
+<section id="Working with Built-in Middleware in Express.js" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Built-in Middleware in Express.js
+                </h2>
+
+                <!-- Introduction -->
+                <div class="alert alert-info">
+                  <strong>Interview Answer:</strong><br>
+                  Express.js provides built-in middleware to handle common tasks
+                  such as serving static files, reading JSON data, and accessing
+                  form data.
+                </div>
+
+                <!-- Table -->
+                <div class="table-responsive mb-5">
+                  <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Middleware</th>
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>express.static()</code></td>
+                        <td>
+                          Serves static files like HTML, CSS, JavaScript,
+                          images, videos, etc.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>express.json()</code></td>
+                        <td>
+                          Parses incoming JSON request body and stores it in
+                          <code>req.body</code>.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>express.urlencoded()</code></td>
+                        <td>
+                          Parses HTML form data
+                          (<code>application/x-www-form-urlencoded</code>) and
+                          stores it in <code>req.body</code>.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- express.static -->
+                <div class="mb-5">
+                  <h3 class="text-success">1. express.static()</h3>
+
+                  <h5>What is <code>express.static()</code>?</h5>
+
+                  <p>
+                    <code>express.static()</code> is a built-in middleware used
+                    to serve static files from a folder.
+                  </p>
+
+                  <h5>Why do we use it?</h5>
+
+                  <ul class="list-group mb-3">
+                    <li class="list-group-item">✔ CSS files</li>
+                    <li class="list-group-item">✔ JavaScript files</li>
+                    <li class="list-group-item">✔ Images</li>
+                    <li class="list-group-item">✔ HTML files</li>
+                    <li class="list-group-item">✔ Videos, PDFs, Fonts</li>
+                  </ul>
+
+                  <h5>How does it work?</h5>
+
+                  <p>
+                    Express exposes all files inside the specified folder so the
+                    browser can access them directly.
+                  </p>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+
+const app = express();
+
+app.use(express.static("public"));
+
+app.listen(3000);</code></pre>
+
+                  <h6>Folder Structure</h6>
+
+                  <pre class="bg-light border p-3 rounded"><code>project/
+│
+├── public/
+│   ├── style.css
+│   ├── app.js
+│   ├── logo.png
+│   └── index.html
+│
+└── index.js</code></pre>
+
+                  <div class="alert alert-warning">
+                    Browser can access:
+                    <br><code>http://localhost:3000/style.css</code>
+                    <br><code>http://localhost:3000/logo.png</code>
+                  </div>
+                </div>
+
+                <!-- express.json -->
+                <div class="mb-5">
+                  <h3 class="text-success">2. express.json()</h3>
+
+                  <h5>What is <code>express.json()</code>?</h5>
+
+                  <p>
+                    It is built-in middleware that reads incoming JSON request
+                    data and stores it in <code>req.body</code>.
+                  </p>
+
+                  <h5>Why do we use it?</h5>
+
+                  <ul class="list-group mb-3">
+                    <li class="list-group-item">
+                      ✔ Receive JSON data from frontend
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Access request body using <code>req.body</code>
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Commonly used in REST APIs
+                    </li>
+                  </ul>
+
+                  <h5>How does it work?</h5>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+
+const app = express();
+
+app.use(express.json());
+
+app.post("/user", (req, res) =&gt; {
+
+    console.log(req.body);
+
+    res.send(req.body);
+
+});
+
+app.listen(3000);</code></pre>
+
+                  <div class="alert alert-success">
+                    Example JSON:
+                    <pre class="mb-0"><code>{
+   "name":"Sainath",
+   "age":25
+}</code></pre>
+
+                    <hr>
+
+                    <strong>Output:</strong>
+
+                    <pre class="mb-0"><code>{
+   name: 'Sainath',
+   age: 25
+}</code></pre>
+                  </div>
+                </div>
+
+                <!-- express.urlencoded -->
+                <div>
+                  <h3 class="text-success">3. express.urlencoded()</h3>
+
+                  <h5>What is <code>express.urlencoded()</code>?</h5>
+
+                  <p>
+                    It is built-in middleware used to read data submitted from
+                    HTML forms.
+                  </p>
+
+                  <h5>Why do we use it?</h5>
+
+                  <ul class="list-group mb-3">
+                    <li class="list-group-item">✔ Read HTML form data</li>
+                    <li class="list-group-item">
+                      ✔ Store form values in <code>req.body</code>
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Handle POST form submissions
+                    </li>
+                  </ul>
+
+                  <h5>How does it work?</h5>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+
+const app = express();
+
+app.use(express.urlencoded({ extended: true }));
+
+app.post("/login", (req, res) =&gt; {
+
+    console.log(req.body);
+
+    res.send(req.body);
+
+});
+
+app.listen(3000);</code></pre>
+
+                  <div class="alert alert-secondary">
+                    If an HTML form submits:
+                    <pre class="mb-0"><code>name=Sainath
+email=test@gmail.com</code></pre>
+
+                    <hr>
+
+                    <strong>req.body</strong>
+
+                    <pre class="mb-0"><code>{
+   name: "Sainath",
+   email: "test@gmail.com"
+}</code></pre>
+                  </div>
+                </div>
+
+                <!-- Comparison -->
+                <div class="mt-5">
+                  <h3 class="text-primary">Quick Comparison</h3>
+
+                  <table class="table table-bordered table-striped">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Middleware</th>
+                        <th>Purpose</th>
+                        <th>Stores Data In</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><code>express.static()</code></td>
+                        <td>Serve CSS, JS, Images, HTML</td>
+                        <td>Browser Access</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>express.json()</code></td>
+                        <td>Read JSON Request Body</td>
+                        <td><code>req.body</code></td>
+                      </tr>
+
+                      <tr>
+                        <td><code>express.urlencoded()</code></td>
+                        <td>Read HTML Form Data</td>
+                        <td><code>req.body</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Interview Tip -->
+                <div class="alert alert-warning mt-4">
+                  <strong>Interview Tip:</strong><br>
+
+                  ✔ <code>express.static()</code> → Used to serve static files
+                  (CSS, JS, Images, HTML).<br>
+                  ✔ <code>express.json()</code> → Used to read JSON data from
+                  API requests.<br>
+                  ✔ <code>express.urlencoded()</code> → Used to read HTML form
+                  data.<br><br>
+
+                  Without <code>express.json()</code> or
+                  <code>express.urlencoded()</code>, <code>req.body</code> will
+                  be <strong>undefined</strong>.
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

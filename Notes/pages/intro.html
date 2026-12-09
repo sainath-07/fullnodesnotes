@@ -1,0 +1,633 @@
+<section class="container my-5">
+            <!-- Header -->
+            <div class="text-center mb-5">
+              <h1 class="fw-bold text-primary">
+                Node.js Definition - Easy Interview Notes
+              </h1>
+              <p class="lead">
+                Instead of memorizing one long definition, remember these six
+                simple points.
+              </p>
+            </div>
+
+            <!-- 1 -->
+            <div class="card shadow-sm border-primary mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">1. What is Node.js?</h3>
+              </div>
+              <div class="card-body">
+                <h5 class="text-success">Definition</h5>
+
+                <div class="alert alert-success">
+                  <strong>Node.js is a JavaScript Runtime Environment.</strong>
+                </div>
+
+                <h5 class="mt-4">Meaning</h5>
+
+                <ul class="list-group">
+                  <li class="list-group-item">
+                    It provides an environment to execute JavaScript code.
+                  </li>
+
+                  <li class="list-group-item">
+                    It is <strong>NOT</strong> a programming language.
+                  </li>
+
+                  <li class="list-group-item">
+                    It is <strong>NOT</strong> a framework.
+                  </li>
+
+                  <li class="list-group-item">
+                    It allows JavaScript to run outside the browser.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="card shadow-sm border-success mb-4">
+              <div class="card-header bg-success text-white">
+                <h3 class="mb-0">2. Where does Node.js Run?</h3>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-info">
+                  Node.js runs <strong>outside the browser</strong>.
+                </div>
+
+                <table class="table table-bordered table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Browser</th>
+                      <th>Node.js</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Chrome</td>
+                      <td>Terminal</td>
+                    </tr>
+
+                    <tr>
+                      <td>Edge</td>
+                      <td>Server</td>
+                    </tr>
+
+                    <tr>
+                      <td>Firefox</td>
+                      <td>Cloud</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="card shadow-sm border-warning mb-4">
+              <div class="card-header bg-warning">
+                <h3 class="mb-0">3. Built On?</h3>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-warning">
+                  <strong>Node.js is built on Google's V8 JavaScript Engine.</strong>
+                </div>
+
+                <h5>What is V8?</h5>
+
+                <ul class="list-group">
+                  <li class="list-group-item">
+                    V8 is Google's JavaScript Engine.
+                  </li>
+
+                  <li class="list-group-item">
+                    It converts JavaScript code into Machine Code.
+                  </li>
+
+                  <li class="list-group-item">
+                    Because of this, JavaScript executes very fast.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="card shadow-sm border-danger mb-4">
+              <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">4. Architecture</h3>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-danger">
+                  <strong>Node.js uses a Non-Blocking, Event-Driven
+                    Architecture.</strong>
+                </div>
+
+                <h5>Meaning</h5>
+
+                <ul class="list-group">
+                  <li class="list-group-item">
+                    It does not wait for slow operations like file reading or
+                    database queries.
+                  </li>
+
+                  <li class="list-group-item">
+                    It continues executing other tasks while waiting.
+                  </li>
+
+                  <li class="list-group-item">
+                    It can handle multiple users simultaneously.
+                  </li>
+
+                  <li class="list-group-item">
+                    This makes Node.js highly scalable and efficient.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="card shadow-sm border-info mb-4">
+              <div class="card-header bg-info">
+                <h3 class="mb-0">5. Why is Node.js Fast?</h3>
+              </div>
+
+              <div class="card-body">
+                <p>Node.js is fast because it uses:</p>
+
+                <ul class="list-group">
+                  <li class="list-group-item">🚀 Google's V8 Engine</li>
+
+                  <li class="list-group-item">🔄 Event Loop</li>
+
+                  <li class="list-group-item">⚡ Non-Blocking I/O</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="card shadow-sm border-secondary mb-5">
+              <div class="card-header bg-secondary text-white">
+                <h3 class="mb-0">6. Where is Node.js Used?</h3>
+              </div>
+
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <ul class="list-group">
+                      <li class="list-group-item">REST APIs</li>
+
+                      <li class="list-group-item">Backend Servers</li>
+
+                      <li class="list-group-item">Microservices</li>
+                    </ul>
+                  </div>
+
+                  <div class="col-md-6">
+                    <ul class="list-group">
+                      <li class="list-group-item">Chat Applications</li>
+
+                      <li class="list-group-item">Streaming Applications</li>
+
+                      <li class="list-group-item">Real-Time Applications</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EventEmitter -->
+            <div class="card shadow-lg border-dark mb-5">
+              <div class="card-header bg-dark text-white">
+                <h2 class="mb-0">Understanding EventEmitter Architecture</h2>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-danger">
+                  <h5>❌ Incorrect Statement</h5>
+
+                  <p class="mb-0">
+                    Node.js supports EventEmitter Architecture.
+                  </p>
+                </div>
+
+                <div class="alert alert-success">
+                  <h5>✅ Correct Statement</h5>
+
+                  <p class="mb-0">
+                    Node.js uses an <strong>Event-Driven Architecture</strong>,
+                    and the <strong>EventEmitter</strong> module is used to
+                    create and handle custom events.
+                  </p>
+                </div>
+
+                <h4 class="mt-4">Difference</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Concept</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Event-Driven Architecture</td>
+                      <td>
+                        Overall architecture used by Node.js to execute tasks
+                        without blocking the application.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>EventEmitter</td>
+                      <td>
+                        A built-in module that lets developers create and listen
+                        for custom events.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4 class="mt-4">Architecture Diagram</h4>
+
+                <pre class="bg-light p-3 border rounded">Node.js
+│
+├── Event-Driven Architecture ✅
+│
+├── Event Loop
+│
+├── Non-Blocking I/O
+│
+└── EventEmitter Module
+      ├── emit()
+      ├── on()
+      └── once()
+</pre>
+              </div>
+            </div>
+
+            <!-- Memory Trick -->
+            <div class="card shadow border-success">
+              <div class="card-header bg-success text-white">
+                <h2 class="mb-0">Easy Memory Trick</h2>
+              </div>
+
+              <div class="card-body">
+                <div class="display-5 fw-bold text-center text-primary mb-4">
+                  J &nbsp;&nbsp; V &nbsp;&nbsp; E &nbsp;&nbsp; N &nbsp;&nbsp; S
+                </div>
+
+                <table class="table table-bordered">
+                  <thead class="table-success">
+                    <tr>
+                      <th>Letter</th>
+                      <th>Remember</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><strong>J</strong></td>
+                      <td>JavaScript Runtime</td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>V</strong></td>
+                      <td>V8 Engine</td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>E</strong></td>
+                      <td>Event-Driven Architecture</td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>N</strong></td>
+                      <td>Non-Blocking I/O</td>
+                    </tr>
+
+                    <tr>
+                      <td><strong>S</strong></td>
+                      <td>Scalable Applications</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-primary mt-4">
+                  <h4>🎯 Interview Definition</h4>
+
+                  <p class="mb-0">
+                    <strong>
+                      Node.js is a JavaScript runtime environment built on
+                      Google's V8 JavaScript Engine. It uses a non-blocking,
+                      event-driven architecture to build fast and scalable
+                      server-side applications.
+                    </strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="intro" class="mb-5">
+            <div class="card shadow-sm">
+              <div class="card-header bg-primary text-white">
+                <h2>Introduction to Node.js</h2>
+              </div>
+              <div class="card-body">
+                <div class="alert alert-info">
+                  <b>Definition</b><br>
+                  Node.js is a JavaScript Runtime Environment that allows
+                  JavaScript code to run outside the browser. It is built on
+                  Google's V8 JavaScript Engine and is mainly used for
+                  backend/server-side development.
+                </div>
+
+                <h4>Key Points</h4>
+                <ul>
+                  <li>Runs JavaScript outside the browser.</li>
+                  <li>Built on Google Chrome's V8 Engine.</li>
+                  <li>Used for backend development.</li>
+                  <li>
+                    Can create APIs, web servers, chat applications and
+                    real-time applications.
+                  </li>
+                  <li>Uses JavaScript for both frontend and backend.</li>
+                </ul>
+
+                <div class="alert alert-success">
+                  <b>Interview Definition</b><br>
+                  Node.js is an open-source, cross-platform JavaScript runtime
+                  environment built on Google's V8 Engine that allows developers
+                  to execute JavaScript outside the browser for building fast
+                  and scalable server-side applications.
+                </div>
+
+                <hr id="runtime">
+
+                <h3>What is JavaScript Runtime Environment?</h3>
+                <p>
+                  A runtime environment is software that executes JavaScript
+                  code. Normally JavaScript runs inside a browser like Chrome or
+                  Firefox. Node.js provides an environment where JavaScript can
+                  run without a browser.
+                </p>
+
+                <div class="card bg-light">
+                  <div class="card-body">
+                    Browser → Executes JavaScript inside browser<br>
+                    Node.js → Executes JavaScript outside browser
+                  </div>
+                </div>
+
+                <hr id="flow">
+
+                <h3>Frontend → Backend → Database Flow</h3>
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="card border-primary">
+                      <div class="card-header">Frontend</div>
+                      <div class="card-body">
+                        User opens <code>https://www.abc.com</code> and clicks
+                        buttons or submits forms.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="card border-success">
+                      <div class="card-header">Backend</div>
+                      <div class="card-body">
+                        Receives the request, validates it, processes business
+                        logic and communicates with the database.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="card border-warning">
+                      <div class="card-header">Database</div>
+                      <div class="card-body">
+                        Stores application data and sends requested information
+                        back to the backend.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-secondary mt-3">
+                  Flow:<br>
+                  User → Frontend → Backend(Node.js) → Database → Backend →
+                  Frontend → User
+                </div>
+
+                <hr id="why">
+
+                <h3>Why Use Node.js?</h3>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Reason</th>
+                      <th>Explanation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Single Language</td>
+                      <td>JavaScript is used for both frontend and backend.</td>
+                    </tr>
+                    <tr>
+                      <td>High Performance</td>
+                      <td>
+                        Uses V8 Engine which converts JavaScript directly into
+                        machine code.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Non-Blocking I/O</td>
+                      <td>
+                        Doesn't wait for one task to finish before starting
+                        another task.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Highly Scalable</td>
+                      <td>Can handle thousands of users at the same time.</td>
+                    </tr>
+                    <tr>
+                      <td>NPM</td>
+                      <td>
+                        Provides millions of free packages that speed up
+                        development.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Real-Time Apps</td>
+                      <td>
+                        Excellent for chat apps, notifications, streaming and
+                        gaming servers.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr id="java">
+
+                <h3>
+                  Why do many companies still choose Java for Enterprise
+                  Applications?
+                </h3>
+
+                <div class="alert alert-warning">Imagine building houses.</div>
+
+                <ul>
+                  <li>
+                    <b>Node.js</b> is like building a small and fast house. It
+                    is quick and flexible.
+                  </li>
+                  <li>
+                    <b>Java</b> is like building a large hospital or airport. It
+                    takes longer but is very strong and organized.
+                  </li>
+                </ul>
+
+                <p>
+                  Large banks, insurance companies and government systems often
+                  choose Java because it has strong type checking, excellent
+                  multithreading, mature frameworks, and long-term stability for
+                  very large applications.
+                </p>
+
+                <p>
+                  Node.js is still widely used by companies such as Netflix,
+                  PayPal, Uber and LinkedIn for APIs, real-time services and
+                  microservices.
+                </p>
+
+                <hr id="works">
+
+                <h3>How Node.js Works</h3>
+
+                <ol>
+                  <li>JavaScript code is written.</li>
+                  <li>V8 Engine converts JavaScript into machine code.</li>
+                  <li>Node.js executes the code.</li>
+                  <li>
+                    Heavy tasks like file reading or database access are sent to
+                    the system.
+                  </li>
+                  <li>The Event Loop keeps checking completed tasks.</li>
+                  <li>
+                    Completed results are returned using callbacks, promises or
+                    async/await.
+                  </li>
+                </ol>
+
+                <div class="alert alert-primary">
+                  Node.js is <b>Single Threaded</b> but it can handle many users
+                  simultaneously using the <b>Event Loop</b> and asynchronous
+                  programming.
+                </div>
+
+                <hr id="v8">
+
+                <h3>What is V8 Engine?</h3>
+
+                <ul>
+                  <li>Developed by Google.</li>
+                  <li>Written in C++.</li>
+                  <li>Used in Google Chrome.</li>
+                  <li>Converts JavaScript directly into machine code.</li>
+                  <li>Makes JavaScript execution very fast.</li>
+                </ul>
+
+                <pre class="bg-dark text-white p-3 rounded">JavaScript Code
+       │
+       ▼
+   V8 Engine
+       │
+       ▼
+ Machine Code
+       │
+       ▼
+ CPU Executes
+</pre>
+
+                <hr id="io">
+
+                <h3>Blocking vs Non‑Blocking I/O</h3>
+
+                <p>
+                  <b>I/O</b> means Input/Output operations such as reading
+                  files, database queries and network requests.
+                </p>
+
+                <table class="table table-bordered">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Blocking I/O</th>
+                      <th>Non‑Blocking I/O</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Waits until current task finishes.</td>
+                      <td>
+                        Starts task and immediately continues with other work.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Slower for many users.</td>
+                      <td>Handles many requests efficiently.</td>
+                    </tr>
+                    <tr>
+                      <td>One task blocks the next task.</td>
+                      <td>
+                        Tasks complete later using Callback, Promise or
+                        Async/Await.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Example</h4>
+                <pre class="bg-light border p-3">Start Reading File
+Continue Other Work
+File Finished
+Display Data
+</pre>
+
+                <div class="alert alert-success">
+                  <b>Easy Remember:</b><br>
+                  Blocking I/O = Wait.<br>
+                  Non‑Blocking I/O = Don't wait. Do another task and come back
+                  later.
+                </div>
+
+                <div class="card mt-4">
+                  <div class="card-header bg-dark text-white">
+                    Quick Revision
+                  </div>
+                  <div class="card-body">
+                    <ul>
+                      <li>Node.js runs JavaScript outside the browser.</li>
+                      <li>Built on Google's V8 Engine.</li>
+                      <li>Uses a single thread with Event Loop.</li>
+                      <li>Supports asynchronous programming.</li>
+                      <li>Uses Non‑Blocking I/O for high performance.</li>
+                      <li>
+                        Best for APIs, chat apps, streaming and real-time
+                        applications.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <hr>

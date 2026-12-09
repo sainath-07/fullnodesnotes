@@ -1,0 +1,264 @@
+<section id="eventsnodejs">
+            <div class="container py-4">
+              <section>
+                <div class="hero">
+                  <h1>Node.js Events &amp; EventEmitter</h1>
+                  <p>
+                    Learn Events in simple English with real-life examples,
+                    execution flow, code explanation and interview questions.
+                  </p>
+                </div>
+
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <h2 class="section-title">
+                      1. Imagine Real Life First (Layman Example)
+                    </h2>
+                    <p><b>Restaurant Example</b></p>
+                    <div class="flow">
+                      Customer Orders Pizza │ ▼ Waiter receives order │ ▼ Waiter
+                      announces "Pizza Ordered" │ ▼ Chef starts cooking
+                    </div>
+                    <p><b>Mapping to Node.js</b></p>
+                    <table class="table table-bordered">
+                      <tbody><tr>
+                        <th>Restaurant</th>
+                        <th>Node.js</th>
+                      </tr>
+                      <tr>
+                        <td>Waiter announces order</td>
+                        <td>event.emit()</td>
+                      </tr>
+                      <tr>
+                        <td>Chef waiting for order</td>
+                        <td>event.on()</td>
+                      </tr>
+                      <tr>
+                        <td>Pizza Ordered</td>
+                        <td>Event Name</td>
+                      </tr>
+                      <tr>
+                        <td>Cooking Pizza</td>
+                        <td>Callback Function</td>
+                      </tr>
+                    </tbody></table>
+                    <div class="tip">
+                      <b>Remember:</b> emit() never performs the work. It only
+                      announces that something happened.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <h2 class="section-title">2. What is an Event?</h2>
+                    <p>
+                      An <b>Event</b> is simply a notification that tells the
+                      program <i>"Something happened"</i>.
+                    </p>
+                    <ul>
+                      <li>User logged in</li>
+                      <li>File uploaded</li>
+                      <li>Payment completed</li>
+                      <li>Email received</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <h2 class="section-title">3. What is EventEmitter?</h2>
+                    <p>
+                      EventEmitter is a built-in class from the
+                      <code>events</code> module. It stores listeners and calls
+                      them whenever an event is emitted.
+                    </p>
+                    <pre><code>const EventEmitter = require("events");
+const event = new EventEmitter();</code></pre>
+                    <p><b>Explanation</b></p>
+                    <ul>
+                      <li>require("events") loads Node's built-in module.</li>
+                      <li>
+                        new EventEmitter() creates your own event manager.
+                      </li>
+                      <li>
+                        This manager can register, trigger and remove events.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <h2 class="section-title">4. Code Flow (Step by Step)</h2>
+                    <pre><code>event.on("greet",()=&gt;{
+    console.log("Hello");
+});
+
+event.emit("greet");</code></pre>
+
+                    <div class="flow">
+                      Program Starts │ Create EventEmitter │ Register greet
+                      listener │ (No output yet) │ emit("greet") │ Find all
+                      greet listeners │ Execute callback │ Console prints Hello
+                    </div>
+
+                    <div class="warn">
+                      <b>Important:</b> on() DOES NOT execute the callback. It
+                      only registers it. The callback runs only after emit() is
+                      called.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <h2 class="section-title">5. Your Examples (Improved)</h2>
+
+                    <h4>Example 1 - Basic on() + emit()</h4>
+                    <pre><code>const EventEmitter=require("events");
+const event=new EventEmitter();
+
+// Register listener.
+// Nothing is printed yet.
+event.on("greet",()=&gt;{
+   console.log("Greet Event Triggered");
+});
+
+// emit() triggers the event.
+// Output:
+// Greet Event Triggered
+event.emit("greet");</code></pre>
+
+                    <h4>Example 2 - once()</h4>
+                    <pre><code>// once() listener runs only one time.
+
+event.once("greet",()=&gt;{
+   console.log("Runs only once");
+});
+
+event.emit("greet");
+event.emit("greet");</code></pre>
+                    <p>Output</p>
+                    <pre><code>Runs only once</code></pre>
+
+                    <h4>Example 3 - Passing Arguments</h4>
+                    <pre><code>const callback=(name,age)=&gt;{
+ console.log(`Hello ${name} ${age}`);
+};
+
+event.on("greet",callback);
+
+event.emit("greet","Sainath",25);</code></pre>
+
+                    <h4>Example 4 - Multiple emit()</h4>
+                    <pre><code>// One listener
+// Two emits
+// Callback executes twice.</code></pre>
+
+                    <h4>Example 5 - Multiple Listeners</h4>
+                    <div class="flow">
+                      2 Listeners Listener A Listener B emit() ↓ A B emit() ↓ A
+                      B Total callback executions = 4
+                    </div>
+
+                    <h4>Example 6 - removeListener()</h4>
+                    <pre><code>const removeFun=()=&gt;{
+ console.log("Hello");
+};
+
+event.on("greet",removeFun);
+
+// Removes only this listener.
+event.removeListener("greet",removeFun);
+
+event.emit("greet"); // No output</code></pre>
+                  </div>
+                </div>
+
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <h2 class="section-title">6. Internal Working</h2>
+                    <p>
+                      Internally EventEmitter maintains something similar to:
+                    </p>
+                    <pre><code>{
+ greet:[
+   callback1,
+   callback2
+ ],
+ login:[
+   callback1
+ ]
+}</code></pre>
+
+                    <div class="flow">
+                      emit("greet") ↓ Find greet ↓ Loop through callbacks ↓
+                      callback1() ↓ callback2()
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <h2 class="section-title">7. Important Methods</h2>
+                    <table class="table table-striped table-bordered">
+                      <tbody><tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                        <th>Returns</th>
+                      </tr>
+                      <tr>
+                        <td>on()</td>
+                        <td>Register listener</td>
+                        <td>EventEmitter</td>
+                      </tr>
+                      <tr>
+                        <td>emit()</td>
+                        <td>Trigger event</td>
+                        <td>true/false</td>
+                      </tr>
+                      <tr>
+                        <td>once()</td>
+                        <td>Run only once</td>
+                        <td>EventEmitter</td>
+                      </tr>
+                      <tr>
+                        <td>removeListener()</td>
+                        <td>Remove one listener</td>
+                        <td>EventEmitter</td>
+                      </tr>
+                      <tr>
+                        <td>off()</td>
+                        <td>Alias of removeListener()</td>
+                        <td>EventEmitter</td>
+                      </tr>
+                      <tr>
+                        <td>removeAllListeners()</td>
+                        <td>Remove all listeners</td>
+                        <td>EventEmitter</td>
+                      </tr>
+                      <tr>
+                        <td>listenerCount()</td>
+                        <td>Count listeners</td>
+                        <td>Number</td>
+                      </tr>
+                    </tbody></table>
+                  </div>
+                </div>
+
+                <div class="alert alert-success">
+                  <h4>Quick Revision</h4>
+                  <ul>
+                    <li>Event = Something happened.</li>
+                    <li>emit() = Announces the event.</li>
+                    <li>on() = Waits for the event.</li>
+                    <li>once() = Executes only the first time.</li>
+                    <li>EventEmitter = Manages all events and listeners.</li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- default events -->

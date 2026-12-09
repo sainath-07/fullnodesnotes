@@ -1,0 +1,260 @@
+<section id="EJS-TEMPLATE-ENGINE" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Template Engine (EJS) - Interview Quick Revision
+                  <small class="fs-6">
+                    <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+
+                <!-- What is Template Engine -->
+                <div class="mb-4">
+                  <h4>What is a Template Engine?</h4>
+                  <p>
+                    A <strong>Template Engine</strong> is a tool that generates
+                    dynamic HTML pages by combining HTML with data received from
+                    the server.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>Simple Definition:</strong><br>
+                    It allows us to display dynamic content inside HTML without
+                    writing HTML using <code>res.send()</code>.
+                  </div>
+                </div>
+
+                <!-- EJS -->
+                <div class="mb-4">
+                  <h4>What is EJS?</h4>
+
+                  <p>
+                    <strong>EJS (Embedded JavaScript)</strong> is a lightweight
+                    and easy-to-use template engine for
+                    <strong>Node.js</strong> and <strong>Express.js</strong>.
+                  </p>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      ✔ EJS stands for <strong>Embedded JavaScript</strong>.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Used to create dynamic HTML pages.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Lightweight and beginner friendly.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Mostly used with Node.js and Express applications.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Commonly follows the MVC architecture.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Why EJS -->
+                <div class="mb-4">
+                  <h4>Why is EJS Used?</h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      ✔ Render dynamic HTML from the server.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Pass data from Express to HTML.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Reduce duplicate HTML code.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Display variables, loops and conditions inside HTML.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Popular Template Engines -->
+                <div class="mb-4">
+                  <h4>Popular Template Engines</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Template Engine</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>EJS</td>
+                        <td>Embedded JavaScript (Most popular for Express)</td>
+                      </tr>
+
+                      <tr>
+                        <td>Pug</td>
+                        <td>Uses indentation instead of HTML tags</td>
+                      </tr>
+
+                      <tr>
+                        <td>Handlebars</td>
+                        <td>
+                          Logic-less template engine with reusable templates
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Installation -->
+                <div class="mb-4">
+                  <h4>Install EJS</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>npm install ejs</code></pre>
+                </div>
+
+                <!-- Setup -->
+                <div class="mb-4">
+                  <h4>Configure EJS</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.set("view engine", "ejs");</code></pre>
+
+                  <div class="alert alert-success">
+                    Express automatically looks for <strong>.ejs</strong> files
+                    inside the <strong>views</strong> folder.
+                  </div>
+                </div>
+
+                <!-- Folder Structure -->
+                <div class="mb-4">
+                  <h4>Folder Structure</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>project/
+│
+├── views/
+│     └── index.ejs
+│
+├── app.js
+├── package.json
+</code></pre>
+                </div>
+
+                <!-- Express Example -->
+                <div class="mb-4">
+                  <h4>Express + EJS Example</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+
+const app = express();
+
+// Set EJS Template Engine
+app.set("view engine", "ejs");
+
+// Home Route
+app.get("/", (req, res) =&gt; {
+    res.render("index", {
+        title: "Home Page"
+    });
+});
+
+// Dynamic Route
+app.get("/user/:username", (req, res) =&gt; {
+
+    const username = req.params.username;
+
+    res.render("index", {
+        title: `User name is ${username}`
+    });
+
+});
+
+app.listen(3000, () =&gt; {
+    console.log("Server running on PORT:3000");
+});</code></pre>
+                </div>
+
+                <!-- index.ejs -->
+                <div class="mb-4">
+                  <h4>views/index.ejs</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;EJS Example&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;&lt;%= title %&gt;&lt;/h1&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre>
+                </div>
+
+                <!-- Output -->
+                <div class="mb-4">
+                  <h4>Output</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>URL</th>
+                        <th>Output</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>http://localhost:3000/</td>
+                        <td>Home Page</td>
+                      </tr>
+
+                      <tr>
+                        <td>http://localhost:3000/user/sainath</td>
+                        <td>User name is sainath</td>
+                      </tr>
+
+                      <tr>
+                        <td>http://localhost:3000/user/john</td>
+                        <td>User name is john</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Interview Points -->
+                <div class="alert alert-warning">
+                  <h5>Interview Quick Points</h5>
+
+                  <ul class="mb-0">
+                    <li>Template Engine generates dynamic HTML.</li>
+                    <li>
+                      EJS stands for <strong>Embedded JavaScript</strong>.
+                    </li>
+                    <li>Install using <code>npm install ejs</code>.</li>
+                    <li>
+                      Configure using <code>app.set("view engine","ejs")</code>.
+                    </li>
+                    <li>
+                      Express automatically loads files from the
+                      <strong>views</strong> folder.
+                    </li>
+                    <li>
+                      <code>res.render()</code> is used to render an EJS file.
+                    </li>
+                    <li>
+                      <code>&lt;%= variable %&gt;</code> displays dynamic data
+                      in HTML.
+                    </li>
+                    <li>
+                      Commonly used in Node.js + Express MVC applications.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

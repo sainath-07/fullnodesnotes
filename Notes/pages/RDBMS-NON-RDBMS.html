@@ -1,0 +1,390 @@
+<section id="RDBMS-NON-RDBMS" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  MongoDB &amp; NoSQL - Interview Quick Revision
+                  <small class="fs-6">
+                    <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+
+                <!-- MongoDB -->
+                <div class="mb-4">
+                  <h4>What is MongoDB?</h4>
+
+                  <p>
+                    <strong>MongoDB</strong> is a <strong>NoSQL</strong>,
+                    <strong>document-oriented database</strong> that stores data
+                    in <strong>BSON (Binary JSON)</strong> format instead of
+                    rows and tables.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>Interview Answer:</strong><br>
+                    MongoDB is a NoSQL database that stores data as flexible
+                    documents instead of tables and rows.
+                  </div>
+                </div>
+
+                <!-- JSON vs BSON -->
+                <div class="mb-4">
+                  <h4>JSON vs BSON</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>JSON</th>
+                        <th>BSON</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>JavaScript Object Notation.</td>
+                        <td>Binary JSON.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Human readable.</td>
+                        <td>Machine optimized.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Text format.</td>
+                        <td>Binary format.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Supports basic data types.</td>
+                        <td>
+                          Supports additional data types like Date, ObjectId,
+                          Decimal128, Binary.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Used for data exchange.</td>
+                        <td>Used internally by MongoDB.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Structure -->
+                <div class="mb-4">
+                  <h4>MongoDB Structure</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>Database
+   │
+   ├── Collection
+   │      │
+   │      ├── Document
+   │      ├── Document
+   │      └── Document</code></pre>
+
+                  <table class="table table-bordered mt-3">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>RDBMS</th>
+                        <th>MongoDB</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Database</td>
+                        <td>Database</td>
+                      </tr>
+
+                      <tr>
+                        <td>Table</td>
+                        <td>Collection</td>
+                      </tr>
+
+                      <tr>
+                        <td>Row</td>
+                        <td>Document</td>
+                      </tr>
+
+                      <tr>
+                        <td>Column</td>
+                        <td>Field</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Document Example -->
+                <div class="mb-4">
+                  <h4>Document Store Example</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>{
+    "_id": "6856ab2345",
+
+    "name": "Sainath",
+
+    "age": 25,
+
+    "email": "sainath@gmail.com",
+
+    "skills": [
+        "JavaScript",
+        "React",
+        "Node.js"
+    ],
+
+    "address": {
+        "city": "Hyderabad",
+        "state": "Telangana"
+    }
+}</code></pre>
+
+                  <div class="alert alert-success">
+                    A document is similar to a JavaScript object.
+                  </div>
+                </div>
+
+                <!-- NoSQL -->
+                <div class="mb-4">
+                  <h4>What is NoSQL?</h4>
+
+                  <p>
+                    <strong>NoSQL</strong> means <strong>Not Only SQL</strong>.
+                    It is a type of database designed to store unstructured,
+                    semi-structured, or flexible data.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>Interview Answer:</strong><br>
+                    NoSQL databases store data without requiring a fixed table
+                    schema.
+                  </div>
+                </div>
+
+                <!-- Why NoSQL -->
+                <div class="mb-4">
+                  <h4>Why does NoSQL exist?</h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      ✔ Handle huge amounts of data.
+                    </li>
+
+                    <li class="list-group-item">✔ Support flexible schema.</li>
+
+                    <li class="list-group-item">
+                      ✔ Better horizontal scalability.
+                    </li>
+
+                    <li class="list-group-item">
+                      ✔ Faster for modern web and mobile applications.
+                    </li>
+
+                    <li class="list-group-item">
+                      ✔ Easily stores nested JSON-like data.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- RDBMS vs NoSQL -->
+                <div class="mb-4">
+                  <h4>Difference between RDBMS and NoSQL</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>RDBMS</th>
+                        <th>NoSQL</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Stores data in tables.</td>
+                        <td>
+                          Stores data in documents, key-value, columns, or
+                          graphs.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Fixed schema.</td>
+                        <td>Flexible schema.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Uses SQL queries.</td>
+                        <td>Uses database-specific queries.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Relationships through joins.</td>
+                        <td>Generally avoids joins.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Vertical scaling.</td>
+                        <td>Horizontal scaling.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Examples: MySQL, PostgreSQL.</td>
+                        <td>Examples: MongoDB, Cassandra, Redis.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Benefits -->
+                <div class="mb-4">
+                  <h4>Benefits of NoSQL Database</h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">✔ Flexible schema.</li>
+
+                    <li class="list-group-item">✔ High performance.</li>
+
+                    <li class="list-group-item">✔ Easy horizontal scaling.</li>
+
+                    <li class="list-group-item">
+                      ✔ Stores large volumes of data.
+                    </li>
+
+                    <li class="list-group-item">
+                      ✔ Suitable for real-time applications.
+                    </li>
+
+                    <li class="list-group-item">
+                      ✔ Supports nested documents.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Types -->
+                <div class="mb-4">
+                  <h4>Types of NoSQL Databases</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><strong>Key-Value</strong></td>
+                        <td>Stores data as key and value pairs.</td>
+                        <td>Redis</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Document</strong></td>
+                        <td>Stores JSON/BSON documents.</td>
+                        <td>MongoDB</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Column</strong></td>
+                        <td>Stores data in columns instead of rows.</td>
+                        <td>Cassandra</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Graph</strong></td>
+                        <td>Stores relationships between data.</td>
+                        <td>Neo4j</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Interview -->
+                <div class="alert alert-warning">
+                  <h4>Interview Quick Answers</h4>
+
+                  <table class="table table-bordered mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Question</th>
+                        <th>Short Answer</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>What is MongoDB?</td>
+                        <td>A NoSQL document-oriented database.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What format does MongoDB store data in?</td>
+                        <td>BSON (Binary JSON).</td>
+                      </tr>
+
+                      <tr>
+                        <td>What is BSON?</td>
+                        <td>
+                          A binary version of JSON used internally by MongoDB.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>What is NoSQL?</td>
+                        <td>
+                          A database with flexible schema that is not limited to
+                          SQL tables.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Why use NoSQL?</td>
+                        <td>
+                          For scalability, flexibility, and high performance.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Collection is similar to?</td>
+                        <td>A table in RDBMS.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Document is similar to?</td>
+                        <td>A row (record) in RDBMS.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Name four types of NoSQL databases.</td>
+                        <td>Key-Value, Document, Column, and Graph.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- One Minute Revision -->
+                <div class="alert alert-success mt-4">
+                  <h4>One Minute Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>✔ MongoDB is a NoSQL database.</li>
+
+                    <li>✔ Stores data as BSON documents.</li>
+
+                    <li>✔ Database → Collection → Document → Field.</li>
+
+                    <li>✔ No fixed schema.</li>
+
+                    <li>✔ JSON is text; BSON is binary.</li>
+
+                    <li>✔ NoSQL supports horizontal scaling.</li>
+
+                    <li>✔ Types: Key-Value, Document, Column, Graph.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

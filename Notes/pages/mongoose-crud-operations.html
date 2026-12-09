@@ -1,0 +1,324 @@
+<section id="mongoose-crud-operations" class="container py-5">
+            <h1 class="text-center mb-4">
+              Basic CRUD with Express.js &amp; Mongoose
+              <small class="fs-6">
+                <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+              </small>
+            </h1>
+
+            <div class="alert alert-primary">
+              This guide shows the basic CRUD flow using Express.js and
+              Mongoose. It is intended for beginners.
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                Project Structure
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>project/
+│
+├── server.js
+├── config/
+│     └── db.js
+├── models/
+│     └── Student.js
+└── routes/
+      └── studentRoutes.js</code></pre>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                Install Packages
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>npm init -y
+npm install express mongoose
+npm install --save-dev nodemon</code></pre>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                config/db.js
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>import mongoose from "mongoose";
+
+const MONGO_URL = "YOUR_MONGODB_URL";
+
+const connectDB = async () =&gt; {
+  try {
+    await mongoose.connect(MONGO_URL);
+    console.log("MongoDB Connected");
+  } catch (error) {
+    console.log(error.message);
+    process.exit(1);
+  }
+};
+
+export default connectDB;</code></pre>
+              </div>
+            </div>
+
+            <div class="card shadow-sm border-0 my-4">
+              <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                  What does <code>1</code> mean in <code>process.exit(1)</code>?
+                </h4>
+              </div>
+
+              <div class="card-body">
+                <p>
+                  The number passed to <code>process.exit()</code> is called the
+                  <strong>exit code</strong>.
+                </p>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Exit Code</th>
+                        <th>Meaning</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><strong>0</strong></td>
+                        <td>Program completed successfully.</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>1</strong></td>
+                        <td>Program exited because of an error.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <hr>
+
+                <h5 class="text-success">
+                  Example: <code>process.exit(0)</code>
+                </h5>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>process.exit(0);</code></pre>
+
+                <div class="alert alert-success">
+                  <strong>Meaning:</strong><br>
+                  "Everything finished successfully."
+                </div>
+
+                <hr>
+
+                <h5 class="text-danger">
+                  Example: <code>process.exit(1)</code>
+                </h5>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>process.exit(1);</code></pre>
+
+                <div class="alert alert-danger">
+                  <strong>Meaning:</strong><br>
+                  "Something went wrong. Stop the application."
+                </div>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                models/Student.js
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>import mongoose from "mongoose";
+
+const studentSchema = new mongoose.Schema({
+  name:{ type:String, required:true },
+  age:{ type:Number, required:true },
+  course:{ type:String, required:true }
+},{ timestamps:true });
+
+const Student = mongoose.model("Student", studentSchema);
+
+export default Student;</code></pre>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                routes/studentRoutes.js
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>import express from "express";
+import Student from "../models/Student.js";
+import mongoose from "mongoose";
+
+const router = express.Router();
+
+// CREATE
+router.post("/", async (req,res)=&gt;{
+  try{
+    const student = await Student.create(req.body);
+    res.status(201).json(student);
+  }catch(err){
+    res.status(500).json({message:err.message});
+  }
+});
+
+// READ ALL
+router.get("/", async(req,res)=&gt;{
+  const students = await Student.find();
+  res.json(students);
+});
+
+// READ ONE
+router.get("/:id", async(req,res)=&gt;{
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({
+      message: "Invalid ID",
+    });
+  }
+  const student = await Student.findById(req.params.id);
+  if(!student) return res.status(404).json({message:"Student not found"});
+  res.json(student);
+});
+
+// UPDATE
+// For both PUT and PATCH we use same findByIdAndUpdate method.
+
+router.put("/:id", async(req,res)=&gt;{
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({
+      message: "Invalid ID",
+    });
+  }
+  const student = await Student.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    {new:true}
+  );
+  if(!student) return res.status(404).json({message:"Student not found"});
+  res.json(student);
+});
+
+// DELETE
+router.delete("/:id", async(req,res)=&gt;{
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({
+      message: "Invalid ID",
+    });
+  }
+  const student = await Student.findByIdAndDelete(req.params.id);
+  if(!student) return res.status(404).json({message:"Student not found"});
+  res.json({message:"Student deleted successfully"});
+});
+
+export default router;</code></pre>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                server.js
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>import express from "express";
+import connectDB from "./config/db.js";
+import studentRoutes from "./routes/studentRoutes.js";
+
+const app = express();
+
+app.use(express.json());
+
+connectDB();
+
+app.use("/students", studentRoutes);
+
+app.listen(3000, ()=&gt;{
+  console.log("Server running on port 3000");
+});</code></pre>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                HTTP Methods
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>URL</th>
+                      <th>Mongoose Method</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>POST</td>
+                      <td>/students</td>
+                      <td>Student.create()</td>
+                    </tr>
+                    <tr>
+                      <td>GET</td>
+                      <td>/students</td>
+                      <td>Student.find()</td>
+                    </tr>
+                    <tr>
+                      <td>GET</td>
+                      <td>/students/:id</td>
+                      <td>Student.findById()</td>
+                    </tr>
+                    <tr>
+                      <td>PUT</td>
+                      <td>/students/:id</td>
+                      <td>Student.findByIdAndUpdate()</td>
+                    </tr>
+                    <tr>
+                      <td>DELETE</td>
+                      <td>/students/:id</td>
+                      <td>Student.findByIdAndDelete()</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                Sample JSON
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>{
+  "name":"Sainath",
+  "age":24,
+  "course":"MERN Stack"
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="card my-2">
+              <div class="card-header fw-bold bg-primary text-white">
+                CRUD Flow
+              </div>
+              <div class="card-body bg-dark text-light p-3 rounded">
+                <pre><code>Client (Postman)
+      │
+      ▼
+Express Route
+      │
+      ▼
+Mongoose Model
+      │
+      ▼
+MongoDB
+      │
+      ▼
+Response</code></pre>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- mongodb atlas -->

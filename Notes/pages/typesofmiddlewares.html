@@ -1,0 +1,955 @@
+<section id="typesofmiddlewares" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Types of Middleware in Express.js
+                  <small class="fs-6">
+                    <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+
+                <!-- Introduction -->
+
+                <div class="alert alert-info">
+                  <strong>Interview Answer:</strong><br>
+
+                  Middleware is a function that executes between the client
+                  request and the server response. Express provides different
+                  types of middleware, each designed for a specific purpose.
+                </div>
+
+                <!-- Comparison Table -->
+
+                <h4 class="text-success mb-3">Middleware Comparison</h4>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Middleware</th>
+                        <th>When to Use</th>
+                        <th>Example</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><strong>Application Middleware</strong></td>
+                        <td>Execute for every incoming request.</td>
+                        <td>Logging, Authentication, JSON Parsing</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Route Middleware</strong></td>
+                        <td>Execute only for a specific route.</td>
+                        <td>Protect Admin APIs</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Router Middleware</strong></td>
+                        <td>Execute for all routes inside one router.</td>
+                        <td>Admin Router Authentication</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Built-in Middleware</strong></td>
+                        <td>Provided by Express.js.</td>
+                        <td>express.json(), express.static()</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Third-party Middleware</strong></td>
+                        <td>Installed using npm.</td>
+                        <td>cors, morgan, helmet, multer</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Custom 404 Middleware</strong></td>
+                        <td>When no route matches the request.</td>
+                        <td>Page Not Found</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Error Handling Middleware</strong></td>
+                        <td>Handle runtime errors.</td>
+                        <td>Database Error, API Error</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Application Middleware -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">1. Application-Level Middleware</h4>
+
+                  <p>
+                    Runs for <strong>every incoming request</strong> before the
+                    route handler executes.
+                  </p>
+
+                  <div class="alert alert-secondary">
+                    <strong>Common Uses</strong>
+
+                    <ul class="mb-0 mt-2">
+                      <li>Logging Requests</li>
+                      <li>Authentication</li>
+                      <li>JSON Parsing</li>
+                      <li>Form Data Parsing</li>
+                      <li>Serving Static Files</li>
+                    </ul>
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.use(express.json());
+
+app.use((req, res, next) =&gt; {
+
+    console.log(req.method);
+
+    next();
+
+});</code></pre>
+                </div>
+
+                <!-- Route -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">2. Route Middleware</h4>
+
+                  <p>Executes only for the route where it is applied.</p>
+
+                  <div class="alert alert-secondary">
+                    <strong>Common Uses</strong>
+
+                    <ul class="mb-0 mt-2">
+                      <li>Admin Authentication</li>
+                      <li>User Authorization</li>
+                      <li>Role Verification</li>
+                    </ul>
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.get(
+
+    "/admin",
+
+    authMiddleware,
+
+    (req, res) =&gt; {
+
+        res.send("Admin Dashboard");
+
+    }
+
+);</code></pre>
+                </div>
+
+                <!-- Router -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">3. Router-Level Middleware</h4>
+
+                  <p>Executes for every route inside a specific router.</p>
+
+                  <div class="alert alert-secondary">
+                    <strong>Example</strong>
+
+                    <ul class="mb-0 mt-2">
+                      <li>/admin/dashboard</li>
+
+                      <li>/admin/users</li>
+
+                      <li>/admin/settings</li>
+                    </ul>
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>router.use(authMiddleware);</code></pre>
+                </div>
+
+                <!-- Built In -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">4. Built-in Middleware</h4>
+
+                  <p>Middleware provided by Express.js.</p>
+
+                  <ul class="mb-0 mt-2">
+                    <li>✔ Built-in middleware are provided by Express.js.</li>
+
+                    <li>✔ Registered using <code>app.use()</code>.</li>
+
+                    <li>
+                      ✔ <code>express.json()</code> → Parses JSON request body.
+                    </li>
+
+                    <li>
+                      ✔ <code>express.urlencoded()</code> → Parses HTML form
+                      data.
+                    </li>
+
+                    <li>
+                      ✔ <code>express.static()</code> → Serves static files.
+                    </li>
+
+                    <li>
+                      ✔ No need to call <code>next()</code> manually because
+                      Express handles it internally.
+                    </li>
+                  </ul>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Middleware</th>
+
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>express.static()</td>
+
+                        <td>Serve CSS, Images, JavaScript, HTML</td>
+                      </tr>
+
+                      <tr>
+                        <td>express.json()</td>
+
+                        <td>Read JSON Request Body</td>
+                      </tr>
+
+                      <tr>
+                        <td>express.urlencoded()</td>
+
+                        <td>Read HTML Form Data</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Third Party -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">5. Third-party Middleware</h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      Installed from <strong>npm</strong> packages.
+                    </li>
+
+                    <li class="list-group-item">
+                      Registered using <code>app.use()</code>.
+                    </li>
+
+                    <li class="list-group-item">
+                      Adds extra features that are not built into Express.js.
+                    </li>
+
+                    <li class="list-group-item">
+                      <strong>Logging (Morgan):</strong> Records incoming HTTP
+                      requests such as URL, method, status code, and response
+                      time.
+                    </li>
+
+                    <li class="list-group-item">
+                      <strong>Security (Helmet):</strong> Adds HTTP security
+                      headers to protect the application from common web
+                      attacks.
+                    </li>
+
+                    <li class="list-group-item">
+                      <strong>CORS (cors):</strong> Allows or restricts requests
+                      from different domains (Cross-Origin Resource Sharing).
+                    </li>
+
+                    <li class="list-group-item">
+                      <strong>Rate Limiting (express-rate-limit):</strong>
+                      Limits the number of requests from a client within a
+                      specified time to prevent abuse and DDoS attacks.
+                    </li>
+
+                    <li class="list-group-item">
+                      Works at the <strong>Application Level</strong> or
+                      <strong>Router Level</strong>.
+                    </li>
+
+                    <li class="list-group-item">
+                      If you create custom logic inside a third-party
+                      middleware, call
+                      <code>next()</code> to pass control to the next middleware
+                      or route handler.
+                    </li>
+                  </ul>
+
+                  <p>Installed using npm to add extra functionality.</p>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Middleware</th>
+
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>morgan</td>
+
+                        <td>Request Logging</td>
+                      </tr>
+
+                      <tr>
+                        <td>cors</td>
+
+                        <td>Cross-Origin Requests</td>
+                      </tr>
+
+                      <tr>
+                        <td>helmet</td>
+
+                        <td>Security Headers</td>
+                      </tr>
+
+                      <tr>
+                        <td>multer</td>
+
+                        <td>File Uploads</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- 404 -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">6. Custom 404 Middleware</h4>
+
+                  <p>
+                    Executes only when no route matches the incoming request.
+                  </p>
+
+                  <div class="alert alert-warning">
+                    <strong>Important:</strong>
+
+                    Place it <strong>after all routes</strong>.
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.use((req, res) =&gt; {
+
+    res.status(404).send("404 - Page Not Found");
+
+});</code></pre>
+                </div>
+
+                <!-- Error -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">7. Error Handling Middleware</h4>
+
+                  <p>
+                    Handles runtime errors and sends a custom error response.
+                  </p>
+
+                  <div class="alert alert-danger">
+                    <strong>Characteristics</strong>
+
+                    <ul class="mb-0 mt-2">
+                      <li>Has 4 parameters.</li>
+
+                      <li>Registered using <code>app.use()</code>.</li>
+
+                      <li>Sends custom error response.</li>
+
+                      <li>Prevents application crashes.</li>
+
+                      <li>Can log or process errors before responding.</li>
+                    </ul>
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.use((err, req, res, next) =&gt; {
+
+    console.error(err);
+
+    res.status(500).send("Internal Server Error");
+
+});</code></pre>
+
+                  <div class="alert alert-info">
+                    <strong>How to Identify?</strong><br>
+
+                    A middleware function having **4 parameters**
+
+                    <code>(err, req, res, next)</code>
+
+                    is recognized by Express as an
+
+                    <strong>Error Handling Middleware.</strong>
+                  </div>
+                </div>
+
+                <!-- Flow -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">Middleware Flow</h4>
+
+                  <pre class="border bg-light p-3 rounded"><code>Client Request
+      │
+      ▼
+Application Middleware
+      │
+      ▼
+Route Middleware
+      │
+      ▼
+Router Middleware
+      │
+      ▼
+Route Handler
+      │
+      ├────────► Success Response
+      │
+      └────────► Error
+                     │
+                     ▼
+          Error Handling Middleware
+
+If no route matches:
+
+Client Request
+      │
+      ▼
+No Matching Route
+      │
+      ▼
+Custom 404 Middleware
+      │
+      ▼
+404 Response</code></pre>
+                </div>
+
+                <!-- Interview Tip -->
+
+                <div class="alert alert-success mt-5">
+                  <strong>Quick Revision</strong>
+
+                  <ul class="mb-0 mt-2">
+                    <li>
+                      <strong>Application Middleware</strong> → Runs for every
+                      request.
+                    </li>
+
+                    <li>
+                      <strong>Route Middleware</strong> → Runs for one specific
+                      route.
+                    </li>
+
+                    <li>
+                      <strong>Router Middleware</strong> → Runs for all routes
+                      inside one router.
+                    </li>
+
+                    <li>
+                      <strong>Built-in Middleware</strong> → Provided by Express
+                      (<code>express.json()</code>,
+                      <code>express.static()</code>).
+                    </li>
+
+                    <li>
+                      <strong>Third-party Middleware</strong> → Installed using
+                      npm (<code>cors</code>, <code>helmet</code>,
+                      <code>morgan</code>, <code>multer</code>).
+                    </li>
+
+                    <li>
+                      <strong>Custom 404 Middleware</strong> → Executes when no
+                      route matches.
+                    </li>
+
+                    <li>
+                      <strong>Error Handling Middleware</strong> → Handles
+                      runtime errors and has 4 parameters (<code>err, req, res, next</code>).
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- Layman Examples -->
+
+          <div class="mt-5">
+            <h4 class="text-success">Middleware in Layman's Terms</h4>
+
+            <table class="table table-bordered table-hover">
+              <thead class="table-primary">
+                <tr>
+                  <th>Middleware</th>
+                  <th>Layman Example</th>
+                  <th>When to Use</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><strong>Application Middleware</strong></td>
+
+                  <td>
+                    Security guard standing at the
+                    <strong>main entrance</strong> of a shopping mall. Every
+                    visitor must pass through the guard.
+                  </td>
+
+                  <td>
+                    When every request should execute the same logic (logging,
+                    authentication, JSON parsing, etc.).
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Route Middleware</strong></td>
+
+                  <td>
+                    A security guard standing only at the
+                    <strong>Bank Locker Room</strong>. Only people entering that
+                    room are checked.
+                  </td>
+
+                  <td>
+                    Protect only specific routes such as
+                    <code>/admin</code> or <code>/profile</code>.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Router Middleware</strong></td>
+
+                  <td>
+                    A security guard standing at the entrance of the
+                    <strong>Admin Building</strong>. Anyone entering that
+                    building is checked.
+                  </td>
+
+                  <td>
+                    Apply middleware to all routes inside one router (e.g., all
+                    <code>/admin</code> routes).
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Built-in Middleware</strong></td>
+
+                  <td>
+                    Ready-made facilities like elevators, parking, and washrooms
+                    already available in a mall.
+                  </td>
+
+                  <td>
+                    Use Express's built-in features such as
+                    <code>express.json()</code>,
+                    <code>express.urlencoded()</code>, and
+                    <code>express.static()</code>.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Third-party Middleware</strong></td>
+
+                  <td>
+                    Hiring an external company for
+                    <strong>security, cleaning, or CCTV</strong>.
+                  </td>
+
+                  <td>
+                    Add extra features using npm packages like
+                    <code>cors</code>, <code>helmet</code>, <code>morgan</code>,
+                    or <code>multer</code>.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Custom 404 Middleware</strong></td>
+
+                  <td>
+                    A visitor asks for
+                    <strong>Room 999</strong>, but the building has only Rooms
+                    1–100. The receptionist says,
+                    <strong>"Sorry, this room doesn't exist."</strong>
+                  </td>
+
+                  <td>
+                    Show a custom "Page Not Found" message when no route
+                    matches.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Error Handling Middleware</strong></td>
+
+                  <td>
+                    The elevator suddenly stops working. Instead of creating
+                    panic, the maintenance team arrives and safely handles the
+                    problem.
+                  </td>
+
+                  <td>
+                    Catch runtime errors and send a proper error response
+                    instead of crashing the application.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- interview question on middleware -->
+          <section class="container my-5">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Express.js Middleware Interview Questions
+                </h2>
+
+                <div class="alert alert-info">
+                  <strong>Interview Tip:</strong><br>
+                  These questions cover beginner to advanced middleware concepts
+                  and are commonly asked in Service-Based, Product-Based, and
+                  FAANG interviews.
+                </div>
+
+                <div class="accordion" id="middlewareQuestions">
+                  <!-- Question 1 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        1. What is middleware in Express.js?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        Middleware is a function that executes between the
+                        request and response. It has access to <code>req</code>,
+                        <code>res</code>, and <code>next()</code>.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 2 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        2. Why do we use middleware?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Middleware is used for authentication, authorization,
+                        logging, validation, parsing request data, serving
+                        static files, and error handling.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 3 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        3. Explain the middleware lifecycle.
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Client Request → Middleware → Route Handler → Response
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 4 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                        4. What is the purpose of next()?
+                      </button>
+                    </h2>
+
+                    <div id="q4" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        <code>next()</code> transfers control to the next
+                        middleware or route handler.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 5 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                        5. What happens if next() is not called?
+                      </button>
+                    </h2>
+
+                    <div id="q5" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        The request remains pending unless a response is sent.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 6 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q6">
+                        6. What are the different types of middleware?
+                      </button>
+                    </h2>
+
+                    <div id="q6" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Application, Route, Router, Built-in, Third-party,
+                        Custom, and Error Handling middleware.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 7 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q7">
+                        7. Difference between Application-Level and Route-Level
+                        Middleware?
+                      </button>
+                    </h2>
+
+                    <div id="q7" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Application middleware runs for every request, whereas
+                        Route middleware runs only for a specific route.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 8 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q8">
+                        8. Difference between Route Middleware and Router
+                        Middleware?
+                      </button>
+                    </h2>
+
+                    <div id="q8" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Route middleware works for one route, while Router
+                        middleware works for all routes inside a router.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 9 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q9">
+                        9. What is Built-in Middleware?
+                      </button>
+                    </h2>
+
+                    <div id="q9" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Ready-made middleware provided by Express.js such as
+                        <code>express.json()</code>,
+                        <code>express.urlencoded()</code>, and
+                        <code>express.static()</code>.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 10 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q10">
+                        10. What is Third-party Middleware?
+                      </button>
+                    </h2>
+
+                    <div id="q10" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Middleware installed from npm such as Morgan, Cors,
+                        Helmet, Multer, and Express Rate Limit.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 11 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q11">
+                        11. Why do we use express.json()?
+                      </button>
+                    </h2>
+
+                    <div id="q11" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        To parse incoming JSON data and make it available in
+                        <code>req.body</code>.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 12 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q12">
+                        12. Why do we use express.urlencoded()?
+                      </button>
+                    </h2>
+
+                    <div id="q12" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        To parse HTML form data submitted using
+                        <code>application/x-www-form-urlencoded</code>.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 13 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q13">
+                        13. Why do we use express.static()?
+                      </button>
+                    </h2>
+
+                    <div id="q13" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        To serve static files such as CSS, JavaScript, Images,
+                        Fonts, and HTML.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 14 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q14">
+                        14. Why should Custom 404 Middleware be placed at the
+                        bottom?
+                      </button>
+                    </h2>
+
+                    <div id="q14" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Express checks routes from top to bottom. The 404
+                        middleware should run only after no route matches.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 15 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q15">
+                        15. How do you identify Error Handling Middleware?
+                      </button>
+                    </h2>
+
+                    <div id="q15" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Error handling middleware has four parameters:
+                        <code>(err, req, res, next)</code>.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 16 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q16">
+                        16. Why does Error Handling Middleware have four
+                        parameters?
+                      </button>
+                    </h2>
+
+                    <div id="q16" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Express recognizes middleware with four parameters as an
+                        error handler.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 17 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q17">
+                        17. Can middleware send a response without calling
+                        next()?
+                      </button>
+                    </h2>
+
+                    <div id="q17" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Yes. If middleware sends a response using
+                        <code>res.send()</code>, <code>res.json()</code>, or
+                        <code>res.end()</code>, calling <code>next()</code> is
+                        not required.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 18 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q18">
+                        18. Can we use multiple middleware on a single route?
+                      </button>
+                    </h2>
+
+                    <div id="q18" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Yes. Multiple middleware execute sequentially in the
+                        order they are registered.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 19 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q19">
+                        19. Difference between app.use() and app.get()?
+                      </button>
+                    </h2>
+
+                    <div id="q19" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        <code>app.use()</code> registers middleware, while
+                        <code>app.get()</code> handles GET requests for a
+                        specific route.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 20 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q20">
+                        20. Can we use app.use() for a specific path?
+                      </button>
+                    </h2>
+
+                    <div id="q20" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Yes. Example:
+                        <code>app.use("/admin", authMiddleware)</code>. The
+                        middleware executes only for routes starting with
+                        <code>/admin</code>.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>

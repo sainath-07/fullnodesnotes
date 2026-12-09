@@ -1,0 +1,463 @@
+<section id="dotenv" class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  🔐 dotenv in Express.js (Complete Interview Notes)
+                  <small class="fs-6">
+                    <a class="text-white" href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Introduction -->
+
+                <div class="alert alert-info">
+                  <h4>What is dotenv?</h4>
+
+                  <p class="mb-0">
+                    <strong>dotenv</strong> is a Node.js package used to load
+                    environment variables from a <code>.env</code> file into
+                    <code>process.env</code>. It helps keep sensitive
+                    information like API keys, database URLs, JWT secret keys,
+                    and port numbers outside the source code.
+                  </p>
+                </div>
+
+                <hr>
+
+                <!-- Why dotenv -->
+
+                <h3 class="text-primary">Why do we use dotenv?</h3>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">
+                    ✔ Store sensitive information securely.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Avoid hardcoding secrets in source code.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Use different configurations for Development, Testing and
+                    Production.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Improve application security.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Easy to change environment values without modifying code.
+                  </li>
+                </ul>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  We use <strong>dotenv</strong> to load environment variables
+                  from a <code>.env</code> file so sensitive information is not
+                  hardcoded in the application.
+                </div>
+
+                <hr>
+
+                <!-- Installation -->
+
+                <h3 class="text-success">Installation</h3>
+
+                <pre class="bg-dark text-white p-3 rounded">npm install dotenv
+</pre>
+
+                <hr>
+
+                <!-- Folder Structure -->
+
+                <h3 class="text-primary">Project Structure</h3>
+
+                <pre class="bg-dark text-white p-3 rounded">project/
+
+│── node_modules/
+│── app.js
+│── package.json
+│── .env
+</pre>
+
+                <hr>
+
+                <!-- .env -->
+
+                <h3 class="text-primary">Example .env File</h3>
+
+                <pre class="bg-dark text-white p-3 rounded">PORT=3000
+APP_NAME=Express Tutorial
+SECRET_KEY=mysecretkey123
+</pre>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  The <code>.env</code> file stores environment variables that
+                  can be accessed using <code>process.env</code>.
+                </div>
+
+                <hr>
+
+                <!-- Step 1 -->
+
+                <h2 class="text-danger">Step 1 - Import Required Modules</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">import express from "express";
+import dotenv from "dotenv";
+
+const app = express();
+</pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Module</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>express</td>
+                      <td>Create Express server.</td>
+                    </tr>
+
+                    <tr>
+                      <td>dotenv</td>
+                      <td>Load environment variables.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  <code>dotenv</code> is imported to load variables from the
+                  <code>.env</code> file.
+                </div>
+
+                <hr>
+
+                <!-- Step 2 -->
+
+                <h2 class="text-danger">Step 2 - Load Environment Variables</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">dotenv.config();
+</pre>
+
+                <p>
+                  This line reads the <code>.env</code> file and stores all
+                  variables inside <code>process.env</code>.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  <code>dotenv.config()</code> loads all variables from the
+                  <code>.env</code> file into <code>process.env</code>.
+                </div>
+
+                <hr>
+
+                <!-- Step 3 -->
+
+                <h2 class="text-danger">Step 3 - Read Environment Variables</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">const PORT = process.env.PORT;
+const APP_NAME = process.env.APP_NAME;
+const SECRET_KEY = process.env.SECRET_KEY;
+</pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th>Variable</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>PORT</td>
+                      <td>Application running port.</td>
+                    </tr>
+
+                    <tr>
+                      <td>APP_NAME</td>
+                      <td>Application name.</td>
+                    </tr>
+
+                    <tr>
+                      <td>SECRET_KEY</td>
+                      <td>JWT or encryption secret key.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  <code>process.env</code> is an object that stores all
+                  environment variables.
+                </div>
+
+                <hr>
+
+                <!-- Step 4 -->
+
+                <h2 class="text-danger">Step 4 - Create Route</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">app.get("/", (req, res) =&gt; {
+
+    res.send(`
+        &lt;h1&gt;Welcome&lt;/h1&gt;
+        &lt;p&gt;Port : ${PORT}&lt;/p&gt;
+        &lt;p&gt;App Name : ${APP_NAME}&lt;/p&gt;
+        &lt;p&gt;Secret Key : ${SECRET_KEY}&lt;/p&gt;
+    `);
+
+});
+</pre>
+
+                <p>
+                  This route displays the values stored inside the environment
+                  variables.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  Environment variables can be accessed anywhere using
+                  <code>process.env</code>.
+                </div>
+
+                <hr>
+
+                <!-- Step 5 -->
+
+                <h2 class="text-danger">Step 5 - Start Server</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">app.listen(3000, () =&gt; {
+    console.log("Server is running on port:3000");
+});
+</pre>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  Starts the Express server on port 3000.
+                </div>
+
+                <hr>
+
+                <!-- Complete Example -->
+
+                <h2 class="text-primary">Complete Example</h2>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">import express from "express";
+import dotenv from "dotenv";
+
+const app = express();
+
+// Load all environment variables
+dotenv.config();
+
+const PORT = process.env.PORT;
+const APP_NAME = process.env.APP_NAME;
+const SECRET_KEY = process.env.SECRET_KEY;
+
+app.get("/", (req, res) =&gt; {
+
+    res.send(`
+        &lt;h1&gt;Welcome to Home Page&lt;/h1&gt;
+        &lt;p&gt;Port : ${PORT}&lt;/p&gt;
+        &lt;p&gt;App Name : ${APP_NAME}&lt;/p&gt;
+        &lt;p&gt;Secret Key : ${SECRET_KEY}&lt;/p&gt;
+    `);
+
+});
+
+app.listen(3000, () =&gt; {
+    console.log("Server is running on port:3000");
+});
+</pre>
+
+                <hr>
+
+                <!-- Advantages -->
+
+                <h2 class="text-success">Advantages of dotenv</h2>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">✔ Keeps passwords secure.</li>
+
+                  <li class="list-group-item">
+                    ✔ No need to hardcode secrets.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Easy configuration management.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Supports multiple environments.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Prevents accidental exposure on GitHub.
+                  </li>
+                </ul>
+
+                <hr>
+
+                <!-- Best Practices -->
+
+                <h2 class="text-success">Best Practices</h2>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">
+                    Never commit the <code>.env</code> file to GitHub.
+                  </li>
+
+                  <li class="list-group-item">
+                    Add <code>.env</code> to <code>.gitignore</code>.
+                  </li>
+
+                  <li class="list-group-item">
+                    Store passwords, API keys and secret keys in the
+                    <code>.env</code> file.
+                  </li>
+
+                  <li class="list-group-item">
+                    Keep different <code>.env</code> files for Development and
+                    Production if required.
+                  </li>
+                </ul>
+
+                <hr>
+
+                <!-- Common Interview Questions -->
+
+                <h2 class="text-primary">Common Interview Questions</h2>
+
+                <div class="accordion" id="faq">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        1. What is dotenv?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        dotenv is a package that loads environment variables
+                        from a .env file into process.env.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        2. Why do we use dotenv?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        To securely store sensitive information like API keys,
+                        passwords and secret keys.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        3. What does dotenv.config() do?
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        It loads variables from the .env file into process.env.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                        4. What is process.env?
+                      </button>
+                    </h2>
+
+                    <div id="q4" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        process.env is an object that stores all environment
+                        variables.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                        5. Why should we add .env to .gitignore?
+                      </button>
+                    </h2>
+
+                    <div id="q5" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        To prevent secret keys and passwords from being uploaded
+                        to GitHub.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Quick Revision -->
+
+                <div class="alert alert-primary">
+                  <h4>🚀 Quick Interview Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>dotenv is used to manage environment variables.</li>
+
+                    <li>Install using <code>npm install dotenv</code>.</li>
+
+                    <li>
+                      Create a <code>.env</code> file in the project root.
+                    </li>
+
+                    <li>Load variables using <code>dotenv.config()</code>.</li>
+
+                    <li>Access values using <code>process.env</code>.</li>
+
+                    <li>Never hardcode passwords or secret keys.</li>
+
+                    <li>Add <code>.env</code> to <code>.gitignore</code>.</li>
+
+                    <li>
+                      Store API keys, JWT secrets and database URLs in
+                      <code>.env</code>.
+                    </li>
+
+                    <li>
+                      Use different environment variables for Development and
+                      Production.
+                    </li>
+
+                    <li>
+                      dotenv improves security and makes configuration
+                      management easier.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- Gmail integration -->

@@ -1,0 +1,161 @@
+<section id="expressjs" class="container my-5">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Express.js Interview Quick Revision
+                </h2>
+
+                <!-- What is Express.js -->
+                <div class="mb-5">
+                  <h4 class="text-success">1. What is Express.js?</h4>
+
+                  <p>
+                    <strong>Express.js</strong> is a fast, lightweight, and
+                    flexible web framework built on top of Node.js. It helps
+                    developers build web applications and REST APIs with less
+                    code.
+                  </p>
+
+                  <div class="alert alert-info mb-0">
+                    <strong>Interview Answer:</strong><br>
+                    Express.js is a minimal Node.js framework that provides
+                    features like routing, middleware, request handling, and
+                    response handling, making backend development faster and
+                    easier.
+                  </div>
+                </div>
+
+                <!-- Why Express -->
+                <div class="mb-5">
+                  <h4 class="text-success">
+                    2. Why Express.js Instead of Node.js?
+                  </h4>
+
+                  <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Node.js</th>
+                        <th>Express.js</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Runtime Environment</td>
+                        <td>Web Framework</td>
+                      </tr>
+                      <tr>
+                        <td>Need to manually create routes</td>
+                        <td>Simple routing methods like app.get()</td>
+                      </tr>
+                      <tr>
+                        <td>More boilerplate code</td>
+                        <td>Less code, faster development</td>
+                      </tr>
+                      <tr>
+                        <td>Need to manually parse requests</td>
+                        <td>Built-in middleware support</td>
+                      </tr>
+                      <tr>
+                        <td>Suitable for low-level development</td>
+                        <td>Best for APIs and web applications</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="alert alert-warning mb-0">
+                    <strong>Interview Answer:</strong><br>
+                    We use Express.js because it reduces boilerplate code and
+                    provides built-in features like routing, middleware, request
+                    handling, and response handling, making backend development
+                    faster than using only Node.js.
+                  </div>
+                </div>
+
+                <!-- Alternatives -->
+                <div class="mb-5">
+                  <h4 class="text-success">3. Alternatives to Express.js</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Framework</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>NestJS</td>
+                        <td>
+                          Enterprise-level framework built with TypeScript.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Fastify</td>
+                        <td>High-performance framework focused on speed.</td>
+                      </tr>
+                      <tr>
+                        <td>Koa.js</td>
+                        <td>
+                          Created by the Express team with modern async support.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Hapi.js</td>
+                        <td>Rich framework for large-scale applications.</td>
+                      </tr>
+                      <tr>
+                        <td>Sails.js</td>
+                        <td>
+                          MVC framework similar to Laravel or Ruby on Rails.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="alert alert-secondary mb-0">
+                    <strong>Most Popular:</strong> Express.js, NestJS, Fastify,
+                    and Koa.js.
+                  </div>
+                </div>
+
+                <!-- Basic Example -->
+                <div>
+                  <h4 class="text-success">
+                    4. Basic Express.js GET Method (ES Module)
+                  </h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>// package.json
+{
+  "type": "module"
+}
+
+// index.js
+import express from "express";
+
+const app = express();
+
+app.get("/", (req, res) =&gt; {
+    res.send("Welcome to Express.js");
+});
+
+app.get("/about", (req, res) =&gt; {
+    res.send("About Page");
+});
+
+app.listen(3000, () =&gt; {
+    console.log("Server running on http://localhost:3000");
+});
+</code></pre>
+
+                  <div class="alert alert-success">
+                    <strong>Output:</strong>
+                    <ul class="mb-0">
+                      <li><code>GET /</code> → Welcome to Express.js</li>
+                      <li><code>GET /about</code> → About Page</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

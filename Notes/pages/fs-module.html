@@ -1,0 +1,468 @@
+<section id="fs-module">
+            <div class="card shadow mb-4">
+              <div class="card-header bg-dark text-white">
+                <h2>Node.js File System (fs) Module</h2>
+              </div>
+              <div class="card-body">
+                <div class="alert alert-info">
+                  <b>fs (File System)</b> is a built-in Node.js module used to
+                  create, read, update, append, rename and delete files and
+                  folders.
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Read File</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.readFile("text.txt", "utf8", (error, data) =&gt; {
+
+    if (error) {
+        console.log("Error:", error);
+        return;
+    }
+
+    console.log(data);
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+try {
+
+    const data = fs.readFileSync("text.txt", "utf8");
+
+    console.log(data);
+
+} catch (error) {
+
+    console.log("Error:", error);
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Write File</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.writeFile("data.txt", "Hello Node.js", (error) =&gt; {
+
+    if (error) {
+        console.log(error);
+        return;
+    }
+
+    console.log("File created successfully");
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+try {
+
+    fs.writeFileSync("data.txt", "Hello Node.js");
+
+    console.log("File created successfully");
+
+} catch (error) {
+
+    console.log(error);
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Append File</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.appendFile("data.txt", "\nNew Line", (error) =&gt; {
+
+    if (error) return console.log(error);
+
+    console.log("Content appended");
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+try {
+
+    fs.appendFileSync("data.txt", "\nNew Line");
+
+    console.log("Content appended");
+
+} catch (error) {
+
+    console.log(error);
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Delete File</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.unlink("data.txt", (error) =&gt; {
+
+    if (error) return console.log(error);
+
+    console.log("File deleted");
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+try {
+
+    fs.unlinkSync("data.txt");
+
+    console.log("File deleted");
+
+} catch (error) {
+
+    console.log(error);
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Rename File</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.rename("data.txt","new_data.txt",(error)=&gt;{
+
+    if(error) return console.log(error);
+
+    console.log("File renamed");
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+try {
+
+    fs.renameSync("data.txt","new_data.txt");
+
+    console.log("File renamed");
+
+} catch(error){
+
+    console.log(error);
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Create Folder</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.mkdir("demo",(error)=&gt;{
+
+    if(error) return console.log(error);
+
+    console.log("Folder created");
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+try {
+
+    fs.mkdirSync("demo");
+
+    console.log("Folder created");
+
+} catch(error){
+
+    console.log(error);
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Delete Folder</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.rmdir("demo",(error)=&gt;{
+
+    if(error) return console.log(error);
+
+    console.log("Folder deleted");
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+try {
+
+    fs.rmdirSync("demo");
+
+    console.log("Folder deleted");
+
+} catch(error){
+
+    console.log(error);
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Check File Exists</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-success">
+                      <div class="card-header bg-success text-white">
+                        <b>Async Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+fs.access("data.txt",(error)=&gt;{
+
+    if(error){
+        console.log("File does not exist");
+    }else{
+        console.log("File exists");
+    }
+
+});</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="card border-warning">
+                      <div class="card-header bg-warning">
+                        <b>Sync Method</b>
+                      </div>
+                      <div class="card-body">
+                        <pre class="bg-dark text-white p-3 rounded"><code>const fs = require("fs");
+
+if(fs.existsSync("data.txt")){
+
+    console.log("File exists");
+
+}else{
+
+    console.log("File does not exist");
+
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header bg-secondary text-white">
+                <h3>Async vs Sync</h3>
+              </div>
+              <div class="card-body">
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Async</th>
+                      <th>Sync</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Non-blocking</td>
+                      <td>Blocking</td>
+                    </tr>
+                    <tr>
+                      <td>Uses callbacks</td>
+                      <td>Uses try...catch</td>
+                    </tr>
+                    <tr>
+                      <td>Recommended for production</td>
+                      <td>Useful for scripts and learning</td>
+                    </tr>
+                    <tr>
+                      <td>Allows multiple requests</td>
+                      <td>Waits for current task to finish</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        doesnot returns data,we generally pass 3rd argument as
+                        callback for accessing data
+                      </td>
+                      <td>returns data, we dont pass any callback</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="alert alert-success">
+                  <b>Interview Tip:</b> Prefer asynchronous methods in
+                  Express.js and real-world APIs because they don't block the
+                  Event Loop.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- interview question -->

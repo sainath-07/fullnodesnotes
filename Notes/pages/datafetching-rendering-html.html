@@ -1,0 +1,354 @@
+<section id="datafetching-rendering-html" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Data Fetching and Rendering with EJS - Interview Quick
+                  Revision
+                </h2>
+
+                <!-- Introduction -->
+                <div class="mb-4">
+                  <h4>What is Data Fetching in EJS?</h4>
+
+                  <p>
+                    Data Fetching means retrieving data from an API or database
+                    and displaying it inside an EJS template.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>Interview Answer:</strong><br>
+                    EJS receives data from the Express server through
+                    <code>res.render()</code> and displays it dynamically in
+                    HTML.
+                  </div>
+                </div>
+
+                <!-- Why -->
+                <div class="mb-4">
+                  <h4>Why do we fetch data?</h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      ✔ Display dynamic data from APIs.
+                    </li>
+
+                    <li class="list-group-item">
+                      ✔ Show database records on web pages.
+                    </li>
+
+                    <li class="list-group-item">
+                      ✔ Avoid hardcoding HTML data.
+                    </li>
+
+                    <li class="list-group-item">
+                      ✔ Build dynamic web applications.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Flow -->
+                <div class="mb-4">
+                  <h4>Data Fetching Flow</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>Browser
+    │
+    ▼
+Express Route
+    │
+    ▼
+Fetch Data from API
+    │
+    ▼
+Convert Response to JSON
+    │
+    ▼
+res.render("user", { output })
+    │
+    ▼
+user.ejs
+    │
+    ▼
+Dynamic HTML
+    │
+    ▼
+Browser</code></pre>
+                </div>
+
+                <!-- Express Code -->
+                <div class="mb-4">
+                  <h4>Express Server Example</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+import fetch from "node-fetch";
+
+const app = express();
+
+app.set("view engine", "ejs");
+
+app.get("/", async (req, res) =&gt; {
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        const output = await response.json();
+
+        res.render("user", { output });
+
+    } catch (error) {
+
+        console.error(error.message);
+
+    }
+
+});
+
+app.listen(3000, () =&gt; {
+
+    console.log("Server running on PORT 3000");
+
+});</code></pre>
+                </div>
+
+                <!-- EJS -->
+                <div class="mb-4">
+                  <h4>views/user.ejs</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;Users&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;Users Page&lt;/h1&gt;
+
+    &lt;% if(output &amp;&amp; output.length &gt; 0){ %&gt;
+
+        &lt;ul&gt;
+
+            &lt;% output.forEach((item)=&gt;{ %&gt;
+
+                &lt;li&gt;ID : &lt;%= item.id %&gt;&lt;/li&gt;
+
+                &lt;li&gt;Name : &lt;%= item.name %&gt;&lt;/li&gt;
+
+                &lt;li&gt;Email : &lt;%= item.email %&gt;&lt;/li&gt;
+
+                &lt;br&gt;
+
+            &lt;% }) %&gt;
+
+        &lt;/ul&gt;
+
+    &lt;% } else { %&gt;
+
+        &lt;p&gt;No Users Found&lt;/p&gt;
+
+    &lt;% } %&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <!-- Important Methods -->
+                <div class="mb-4">
+                  <h4>Important Methods Used</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><code>fetch()</code></td>
+                        <td>Requests data from an API.</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>await response.json()</code></td>
+                        <td>Converts API response into JavaScript object.</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>res.render()</code></td>
+                        <td>Sends data to the EJS template.</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>forEach()</code></td>
+                        <td>Loops through all users.</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>&lt;%= %&gt;</code></td>
+                        <td>Displays dynamic values.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Output -->
+                <div class="mb-4">
+                  <h4>Sample Output</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+
+                        <td>Leanne Graham</td>
+
+                        <td>leanne@gmail.com</td>
+                      </tr>
+
+                      <tr>
+                        <td>2</td>
+
+                        <td>Ervin Howell</td>
+
+                        <td>ervin@gmail.com</td>
+                      </tr>
+
+                      <tr>
+                        <td>3</td>
+
+                        <td>Clementine Bauch</td>
+
+                        <td>clementine@gmail.com</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Interview Questions -->
+                <div class="alert alert-warning">
+                  <h4>Interview Quick Answers</h4>
+
+                  <table class="table table-bordered mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Question</th>
+
+                        <th>Short Answer</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>How do you fetch API data in Express?</td>
+
+                        <td>
+                          Using <code>fetch()</code> with
+                          <code>async/await</code>.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Why is <code>await response.json()</code> used?</td>
+
+                        <td>
+                          To convert the API response into a JavaScript object.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>How do you send data to an EJS page?</td>
+
+                        <td>
+                          Using <code>res.render("page", { data })</code>.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>How do you loop through data in EJS?</td>
+
+                        <td>
+                          Using JavaScript loops like <code>forEach()</code>.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>How do you display a variable in EJS?</td>
+
+                        <td>Using <code>&lt;%= variable %&gt;</code>.</td>
+                      </tr>
+
+                      <tr>
+                        <td>How do you check if data exists in EJS?</td>
+
+                        <td>Using an <code>if</code> condition.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What happens if no data is available?</td>
+
+                        <td>
+                          The <code>else</code> block displays a fallback
+                          message like "No Users Found".
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Can EJS display API data?</td>
+
+                        <td>
+                          Yes. Express fetches the data and passes it to EJS
+                          using <code>res.render()</code>.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Quick Revision -->
+                <div class="alert alert-success mt-4">
+                  <h4>One Minute Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>✔ <code>fetch()</code> → Gets data from API.</li>
+
+                    <li>
+                      ✔ <code>await response.json()</code> → Converts response
+                      to JSON.
+                    </li>
+
+                    <li>✔ <code>res.render()</code> → Sends data to EJS.</li>
+
+                    <li>✔ <code>&lt;%= %&gt;</code> → Displays data.</li>
+
+                    <li>✔ <code>forEach()</code> → Loops through array.</li>
+
+                    <li>
+                      ✔ <code>if...else</code> → Displays data or fallback
+                      message.
+                    </li>
+
+                    <li>✔ EJS generates dynamic HTML on the server.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- nosql vs sql -->

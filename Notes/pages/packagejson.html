@@ -1,0 +1,440 @@
+<section id="packagejson" class="container my-5">
+            <!-- ========================================================= -->
+            <!-- package.json & npm Commands -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-success text-white py-3">
+                <h2 class="mb-0">package.json &amp; npm Commands</h2>
+                <p class="mb-0 mt-2">
+                  <strong>package.json</strong> is one of the most important
+                  files in every Node.js project. It stores project information,
+                  dependencies, scripts, and configuration.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ========================================================= -->
+                <!-- What is package.json -->
+                <!-- ========================================================= -->
+
+                <div class="card mb-4 border-primary">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. What is package.json?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>package.json</strong> is a configuration file that
+                      contains information about a Node.js project.
+                    </p>
+
+                    <p>It stores:</p>
+
+                    <ul>
+                      <li>Project Name</li>
+
+                      <li>Project Version</li>
+
+                      <li>Description</li>
+
+                      <li>Author Details</li>
+
+                      <li>Project Entry File</li>
+
+                      <li>Dependencies</li>
+
+                      <li>Dev Dependencies</li>
+
+                      <li>NPM Scripts</li>
+
+                      <li>License Information</li>
+                    </ul>
+
+                    <div class="alert alert-info">
+                      <strong>Interview Answer:</strong><br>
+                      package.json is the main configuration file of a Node.js
+                      project. It stores project metadata, dependencies,
+                      scripts, and other project settings.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- Structure -->
+                <!-- ========================================================= -->
+
+                <div class="card mb-4 border-success">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. Basic Structure of package.json</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>{
+  "name": "my-project",
+  "version": "1.0.0",
+  "description": "Demo Project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "author": "Sainath",
+  "license": "ISC"
+}</code></pre>
+
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Property</th>
+                          <th>Purpose</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><code>name</code></td>
+                          <td>Project name</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>version</code></td>
+                          <td>Current project version</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>description</code></td>
+                          <td>Project description</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>main</code></td>
+                          <td>Main entry file (usually index.js)</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>scripts</code></td>
+                          <td>Custom npm commands</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>dependencies</code></td>
+                          <td>Packages required in production</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>devDependencies</code></td>
+                          <td>Packages required only during development</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- npm Commands -->
+                <!-- ========================================================= -->
+
+                <div class="card mb-4 border-warning">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. Common npm Commands</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Command</th>
+                          <th>Purpose</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><code>npm init</code></td>
+                          <td>Create package.json interactively.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm init -y</code></td>
+                          <td>Create package.json with default values.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm install</code></td>
+                          <td>
+                            Install all dependencies listed in package.json.
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm install express</code></td>
+                          <td>Install Express package.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm install &lt;package&gt;</code></td>
+                          <td>Install any npm package.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm install --save-dev nodemon</code></td>
+                          <td>Install package as development dependency.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm uninstall express</code></td>
+                          <td>Remove a package.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm update</code></td>
+                          <td>Update installed packages.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm list</code></td>
+                          <td>Show installed packages.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm run dev</code></td>
+                          <td>
+                            Run the <code>dev</code> script from package.json.
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm start</code></td>
+                          <td>Run the <code>start</code> script.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>npm -v</code></td>
+                          <td>Display npm version.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- Install Dependencies -->
+                <!-- ========================================================= -->
+
+                <div class="card mb-4 border-info">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">4. Install All Dependencies</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>npm install</code></pre>
+
+                    <p>
+                      This command reads the
+                      <strong>package.json</strong> file and installs all
+                      packages listed under <code>dependencies</code> and
+                      <code>devDependencies</code>.
+                    </p>
+
+                    <div class="alert alert-success">
+                      <strong>Returns:</strong>
+
+                      <ul class="mb-0">
+                        <li>
+                          Creates <code>node_modules</code> folder (if it
+                          doesn't exist).
+                        </li>
+
+                        <li>Downloads all required packages.</li>
+
+                        <li>
+                          Uses package-lock.json to install the exact package
+                          versions.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- Dependencies -->
+                <!-- ========================================================= -->
+
+                <div class="card mb-4 border-danger">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">5. dependencies vs devDependencies</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>dependencies</th>
+
+                          <th>devDependencies</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>Required to run the application.</td>
+
+                          <td>Required only during development.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Installed in production.</td>
+
+                          <td>Usually not installed in production.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Example: express, mongoose, axios, react</td>
+
+                          <td>Example: nodemon, eslint, prettier, jest</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="alert alert-warning">
+                      <strong>Easy Remember:</strong>
+
+                      <ul class="mb-0">
+                        <li>
+                          <strong>dependencies</strong> → Needed to run your
+                          application.
+                        </li>
+
+                        <li>
+                          <strong>devDependencies</strong> → Needed only while
+                          developing the application.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- package.json vs package-lock.json -->
+                <!-- ========================================================= -->
+
+                <div class="card border-secondary">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">6. package.json vs package-lock.json</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>package.json</th>
+
+                          <th>package-lock.json</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>Stores project information.</td>
+
+                          <td>
+                            Stores the exact versions of installed packages.
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Created using <code>npm init</code>.</td>
+
+                          <td>
+                            Automatically created after
+                            <code>npm install</code>.
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>
+                            Can contain version ranges like
+                            <code>^4.18.2</code>.
+                          </td>
+
+                          <td>Stores the exact installed version.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Used to install project dependencies.</td>
+
+                          <td>
+                            Ensures everyone installs the same package
+                            versions.in all different environment like
+                            dev,test,prod
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="alert alert-primary">
+                      <strong>Main Purpose</strong>
+
+                      <ul class="mb-0">
+                        <li>
+                          <strong>package.json</strong> → Stores project
+                          details, scripts, and dependency information.
+                        </li>
+
+                        <li>
+                          <strong>package-lock.json</strong> → Locks package
+                          versions to make installations consistent across all
+                          machines.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- Quick Revision -->
+                <!-- ========================================================= -->
+
+                <div class="alert alert-success mt-4">
+                  <h4>Quick Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>
+                      📦 <strong>package.json</strong> → Project configuration
+                      file.
+                    </li>
+
+                    <li>
+                      📦 <strong>package-lock.json</strong> → Locks exact
+                      package versions.
+                    </li>
+
+                    <li>
+                      📥 <code>npm install</code> → Installs all project
+                      dependencies.
+                    </li>
+
+                    <li>
+                      ⚙️ <strong>dependencies</strong> → Required in production.
+                    </li>
+
+                    <li>
+                      🛠️ <strong>devDependencies</strong> → Required only during
+                      development.
+                    </li>
+
+                    <li>
+                      🚀 <code>npm run &lt;script&gt;</code> → Executes custom
+                      scripts from package.json.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- built in variable  and function -->

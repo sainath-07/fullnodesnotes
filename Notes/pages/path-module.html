@@ -1,0 +1,330 @@
+<section id="path-module" class="mb-5">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">7. Node.js Path Module</h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Introduction -->
+
+                <div class="alert alert-info">
+                  <h4>What is the Path Module?</h4>
+
+                  <p class="mb-2">
+                    The <strong>path</strong> module is a built-in Node.js
+                    module used to work with file and folder paths.
+                  </p>
+
+                  <p class="mb-0">
+                    It helps us join paths, find file names, get extensions,
+                    resolve absolute paths and much more.
+                  </p>
+                </div>
+
+                <h3 class="text-primary">Import Path Module</h3>
+
+                <pre class="bg-dark text-white rounded p-3"><code>const path = require("path");</code></pre>
+
+                <hr>
+
+                <h3 class="text-primary">Current Folder &amp; Current File</h3>
+
+                <pre class="bg-dark text-white rounded p-3"><code>const path = require("path");
+
+console.log(__dirname);
+
+console.log(__filename);
+</code></pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Variable</th>
+
+                      <th>Returns</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><code>__dirname</code></td>
+
+                      <td>Returns the current folder path.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>__filename</code></td>
+
+                      <td>
+                        Returns the complete file path including the file name.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- basename -->
+
+                <div class="card mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4>1. path.basename()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>Purpose:</strong> Returns only the last part of a
+                      path (usually the file name).
+                    </p>
+
+                    <pre class="bg-dark text-white rounded p-3"><code>const filePath = "/user/sainath/index.js";
+
+console.log(path.basename(filePath));
+
+console.log(path.basename(filePath, ".js"));
+</code></pre>
+
+                    <div class="alert alert-warning">
+                      <strong>Output</strong>
+
+                      <pre class="mb-0"><code>index.js
+
+index
+</code></pre>
+                    </div>
+
+                    <div class="alert alert-success mb-0">
+                      <strong>Easy Remember</strong>
+
+                      <br>
+
+                      basename() returns the last endpoint of the path. Usually
+                      the file name. if filename is not found return folder name
+                    </div>
+                  </div>
+                </div>
+
+                <!-- dirname -->
+
+                <div class="card mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4>2. path.dirname()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>Purpose:</strong> Returns only the directory path
+                      by removing the file name.
+                    </p>
+
+                    <pre class="bg-dark text-white rounded p-3"><code>const filePath = "/user/sainath/index.js";
+
+console.log(path.dirname(filePath));
+</code></pre>
+
+                    <div class="alert alert-warning">
+                      <pre class="mb-0"><code>/user/sainath
+</code></pre>
+                    </div>
+
+                    <div class="alert alert-success mb-0">
+                      dirname() removes the filename and returns only the folder
+                      path.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- extname -->
+
+                <div class="card mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4>3. path.extname()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>Purpose:</strong> Returns only the file extension.
+                    </p>
+
+                    <pre class="bg-dark text-white rounded p-3"><code>console.log(path.extname(filePath));
+</code></pre>
+
+                    <div class="alert alert-warning">
+                      <pre class="mb-0"><code>.js
+</code></pre>
+                    </div>
+
+                    <div class="alert alert-success mb-0">
+                      extname() returns only the extension like
+                      <code>.js</code>, <code>.html</code>, <code>.css</code>,
+                      <code>.png</code> etc.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- join -->
+
+                <div class="card mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4>4. path.join()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>Purpose:</strong> Joins multiple folder or file
+                      names into one path.
+                    </p>
+
+                    <pre class="bg-dark text-white rounded p-3"><code>console.log(
+
+    path.join("desktop","sainath","app.js")
+
+);
+</code></pre>
+
+                    <div class="alert alert-warning">
+                      <pre class="mb-0"><code>desktop/sainath/app.js
+</code></pre>
+                    </div>
+
+                    <div class="alert alert-success mb-0">
+                      join() simply joins the given path parts. It does not
+                      start from the root folder.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- resolve -->
+
+                <div class="card mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4>5. path.resolve()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>Purpose:</strong> Returns an absolute path from
+                      the current working directory.
+                    </p>
+
+                    <pre class="bg-dark text-white rounded p-3"><code>console.log(
+
+path.resolve("desktop","sainath","app.js")
+
+);
+</code></pre>
+
+                    <div class="alert alert-warning">
+                      <pre class="mb-0"><code>C:\Users\Sainath\Desktop\project\desktop\sainath\app.js
+</code></pre>
+                    </div>
+
+                    <div class="alert alert-success mb-0">
+                      resolve() starts from the current project folder and
+                      creates the full absolute path.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- parse -->
+
+                <div class="card mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4>6. path.parse()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>Purpose:</strong> Breaks a file path into
+                      different parts.
+                    </p>
+
+                    <pre class="bg-dark text-white rounded p-3"><code>console.log(path.parse(filePath));
+</code></pre>
+
+                    <div class="alert alert-warning">
+                      <pre class="mb-0"><code>{
+ root: '/',
+ dir: '/user/sainath',
+ base: 'index.js',
+ ext: '.js',
+ name: 'index'
+}
+</code></pre>
+                    </div>
+
+                    <table class="table table-bordered mt-3">
+                      <thead class="table-primary">
+                        <tr>
+                          <th>Property</th>
+
+                          <th>Description</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>root</td>
+
+                          <td>Root directory.</td>
+                        </tr>
+
+                        <tr>
+                          <td>dir</td>
+
+                          <td>Folder path.</td>
+                        </tr>
+
+                        <tr>
+                          <td>base</td>
+
+                          <td>File name with extension.</td>
+                        </tr>
+
+                        <tr>
+                          <td>ext</td>
+
+                          <td>Extension.</td>
+                        </tr>
+
+                        <tr>
+                          <td>name</td>
+
+                          <td>File name without extension.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div class="card border-success">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Quick Revision</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li><code>basename()</code> → Returns filename.</li>
+
+                      <li><code>dirname()</code> → Returns folder path.</li>
+
+                      <li><code>extname()</code> → Returns file extension.</li>
+
+                      <li><code>join()</code> → Joins path segments.</li>
+
+                      <li><code>resolve()</code> → Returns absolute path.</li>
+
+                      <li>
+                        <code>parse()</code> → Splits a path into an object.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- events -->

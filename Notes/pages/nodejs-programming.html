@@ -1,0 +1,376 @@
+<section id="nodejs-programming" class="mb-5">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">3. Ways to Run JavaScript in Node.js</h2>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-info">
+                  <strong>Node.js provides multiple ways to write and execute
+                    JavaScript code.</strong><br>
+                  As a beginner, it is important to know all three methods
+                  because they are commonly asked in interviews.
+                </div>
+
+                <h3 class="text-primary">
+                  There are 3 Ways to Run JavaScript in Node.js
+                </h3>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                      <tr>
+                        <th width="8%">S.No</th>
+                        <th width="30%">Method</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Browser Console (<code>console.log()</code>)</td>
+                        <td>
+                          Execute JavaScript inside the browser using Developer
+                          Tools.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>2</td>
+                        <td>Node REPL</td>
+                        <td>
+                          Execute JavaScript directly from the Command Prompt or
+                          Terminal.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>3</td>
+                        <td>Running JavaScript Files</td>
+                        <td>
+                          Create a <code>.js</code> file and execute it using
+                          the Node.js runtime.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <hr>
+
+                <!-- Method 1 -->
+
+                <h3 class="text-primary">1. Browser Console (console.log())</h3>
+
+                <p>
+                  Before learning Node.js, we usually execute JavaScript inside
+                  the browser. Every modern browser provides Developer Tools
+                  where we can write JavaScript.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Steps:</strong>
+
+                  <ol class="mb-0 mt-2">
+                    <li>Open Google Chrome.</li>
+
+                    <li>
+                      Press <kbd>F12</kbd> or <kbd>Ctrl + Shift + I</kbd>.
+                    </li>
+
+                    <li>Open the <strong>Console</strong> tab.</li>
+
+                    <li>Write JavaScript code.</li>
+                  </ol>
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded">console.log("Hello World");
+
+let name = "Sainath";
+
+console.log(name);
+</pre>
+
+                <div class="alert alert-success">
+                  This method is mainly used for learning JavaScript and
+                  debugging browser applications.
+                </div>
+
+                <hr>
+
+                <!-- Method 2 -->
+
+                <h3 class="text-primary">2. REPL (Read Eval Print Loop)</h3>
+
+                <p>
+                  REPL is an interactive environment provided by Node.js. It
+                  allows you to execute JavaScript code line by line without
+                  creating a file.
+                </p>
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <h5>REPL Full Form</h5>
+
+                    <ul>
+                      <li><strong>R</strong> → Read</li>
+
+                      <li><strong>E</strong> → Evaluate</li>
+
+                      <li><strong>P</strong> → Print</li>
+
+                      <li><strong>L</strong> → Loop</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="alert alert-info">
+                  <strong>How to Open REPL?</strong>
+
+                  <ol class="mb-0 mt-2">
+                    <li>Open Command Prompt or Terminal.</li>
+
+                    <li>Type <code>node</code>.</li>
+
+                    <li>Press Enter.</li>
+
+                    <li>Now the terminal becomes a JavaScript environment.</li>
+                  </ol>
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded">C:\Users\User&gt; node
+
+&gt;
+
+&gt; console.log("Hello")
+
+Hello
+
+&gt; 10 + 20
+
+30
+
+&gt; let age = 22
+
+undefined
+
+&gt; age
+
+22
+</pre>
+
+                <div class="alert alert-danger">
+                  <strong>How to Exit REPL?</strong>
+
+                  <ul class="mb-0">
+                    <li>Press <kbd>Ctrl + C</kbd> two times.</li>
+
+                    <li>Or type <code>.exit</code> and press Enter.</li>
+                  </ul>
+                </div>
+
+                <div class="alert alert-success">
+                  <strong>When do we use REPL?</strong>
+
+                  <ul class="mb-0">
+                    <li>Quick testing of JavaScript code.</li>
+
+                    <li>Learning JavaScript concepts.</li>
+
+                    <li>Debugging small pieces of code.</li>
+
+                    <li>Practicing Node.js commands.</li>
+                  </ul>
+                </div>
+
+                <hr>
+
+                <!-- Method 3 -->
+
+                <h3 class="text-primary">3. Running JavaScript Files (.js)</h3>
+
+                <p>
+                  This is the most common and recommended way to write Node.js
+                  programs. We create JavaScript files in an IDE such as Visual
+                  Studio Code, Amazon Kiro, Cursor, or WebStorm and execute them
+                  using Node.js.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Steps:</strong>
+
+                  <ol class="mb-0 mt-2">
+                    <li>Create a file named <code>app.js</code>.</li>
+
+                    <li>Write JavaScript code.</li>
+
+                    <li>Open Terminal.</li>
+
+                    <li>Navigate to the project folder.</li>
+
+                    <li>Run the file using <code>node filename.js</code>.</li>
+                  </ol>
+                </div>
+
+                <h5>Example</h5>
+
+                <pre class="bg-dark text-white p-3 rounded">// app.js
+
+console.log("Welcome to Node.js");
+
+let city = "Hyderabad";
+
+console.log(city);
+</pre>
+
+                <h5>Run the File</h5>
+
+                <pre class="bg-dark text-white p-3 rounded">node app.js
+</pre>
+
+                <h5>Output</h5>
+
+                <pre class="bg-light border p-3 rounded">Welcome to Node.js
+
+Hyderabad
+</pre>
+
+                <hr>
+
+                <!-- Comparison -->
+
+                <h3 class="text-primary">Comparison</h3>
+
+                <table class="table table-bordered table-striped">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Method</th>
+
+                      <th>Best Used For</th>
+
+                      <th>Recommended?</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Browser Console</td>
+
+                      <td>Learning JavaScript</td>
+
+                      <td>⭐⭐⭐</td>
+                    </tr>
+
+                    <tr>
+                      <td>REPL</td>
+
+                      <td>Quick Testing</td>
+
+                      <td>⭐⭐⭐⭐</td>
+                    </tr>
+
+                    <tr>
+                      <td>.js Files</td>
+
+                      <td>Real Projects</td>
+
+                      <td>⭐⭐⭐⭐⭐</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <h3 class="text-primary">Interview Questions</h3>
+
+                <div class="accordion" id="replQuestions">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        What are the different ways to run JavaScript in
+                        Node.js?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        JavaScript can be executed using the Browser Console,
+                        Node REPL, and JavaScript (.js) files.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        What is REPL?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        REPL stands for
+                        <strong>Read, Evaluate, Print, Loop</strong>. It is an
+                        interactive Node.js shell that allows developers to
+                        execute JavaScript code line by line.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        How do you exit the Node REPL?
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Press <strong>Ctrl + C</strong> twice or type
+                        <code>.exit</code> and press Enter.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div class="card border-success mt-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Quick Revision</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>JavaScript can be executed in 3 different ways.</li>
+
+                      <li>
+                        Browser Console is used inside Chrome Developer Tools.
+                      </li>
+
+                      <li>REPL allows executing JavaScript line by line.</li>
+
+                      <li>REPL stands for Read, Evaluate, Print, Loop.</li>
+
+                      <li>
+                        Exit REPL using <code>Ctrl + C</code> twice or
+                        <code>.exit</code>.
+                      </li>
+
+                      <li>
+                        Running <code>.js</code> files is the standard way to
+                        build Node.js applications.
+                      </li>
+
+                      <li>
+                        Use <code>node filename.js</code> to execute a
+                        JavaScript file.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

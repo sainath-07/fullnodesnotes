@@ -1,0 +1,3983 @@
+<section id="httpmodule" class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 1 : HTTP MODULE BASICS -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">Part 1 - HTTP Module Basics</h2>
+
+                <p class="mb-0 mt-2">
+                  The HTTP module is one of the core modules in Node.js used to
+                  create web servers and handle HTTP communication between
+                  clients and servers.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- =============================================== -->
+                <!-- What is HTTP Module -->
+                <!-- =============================================== -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. What is HTTP Module?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      The <strong>HTTP</strong> module is a built-in Node.js
+                      module used to create HTTP servers and handle HTTP
+                      requests and responses.
+                    </p>
+
+                    <p>
+                      Since it is a built-in module, there is
+                      <strong>no need to install it</strong>
+                      using npm.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>const http = require("http");</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Returns the built-in HTTP module.</li>
+
+                        <li>
+                          Provides methods like <code>createServer()</code>,
+                          <code>request()</code>, <code>get()</code> and more.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                      <strong>Interview Answer</strong>
+
+                      <p class="mb-0">
+                        The HTTP module is a built-in Node.js module used to
+                        create web servers and handle HTTP communication between
+                        the client and server.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =============================================== -->
+                <!-- Why Use HTTP Module -->
+                <!-- =============================================== -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. Why do we use HTTP Module?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      We use the HTTP module whenever we want our application to
+                      communicate with clients (browser, mobile app, another
+                      server) over the HTTP protocol.
+                    </p>
+
+                    <ul>
+                      <li>Create Backend Servers</li>
+
+                      <li>Create REST APIs</li>
+
+                      <li>Handle Browser Requests</li>
+
+                      <li>Send Responses</li>
+                    </ul>
+
+                    <div class="alert alert-warning">
+                      <strong>Easy Remember</strong>
+
+                      <p class="mb-0">
+                        Browser sends Request ➜ HTTP Module receives it ➜ Node
+                        processes it ➜ Sends Response back.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =============================================== -->
+                <!-- Where Used -->
+                <!-- =============================================== -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                      3. Where is HTTP Module used in Real Projects?
+                    </h4>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <ul>
+                          <li>REST APIs</li>
+
+                          <li>Backend Servers</li>
+
+                          <li>Authentication APIs</li>
+
+                          <li>E-commerce Websites</li>
+
+                          <li>Food Delivery Apps</li>
+
+                          <li>Banking Applications</li>
+                        </ul>
+                      </div>
+
+                      <div class="col-md-6">
+                        <ul>
+                          <li>Hospital Systems</li>
+
+                          <li>Admin Dashboards</li>
+
+                          <li>Inventory Systems</li>
+
+                          <li>Microservices</li>
+
+                          <li>File Servers</li>
+
+                          <li>Streaming Servers</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =============================================== -->
+                <!-- What Can Build -->
+                <!-- =============================================== -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">
+                      4. What Can We Build Using HTTP Module?
+                    </h4>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <ul>
+                          <li>HTTP Server</li>
+
+                          <li>REST APIs</li>
+
+                          <li>Static Websites</li>
+
+                          <li>JSON APIs</li>
+
+                          <li>File Server</li>
+
+                          <li>Image Server</li>
+                        </ul>
+                      </div>
+
+                      <div class="col-md-6">
+                        <ul>
+                          <li>Download Server</li>
+
+                          <li>Video Streaming Server</li>
+
+                          <li>Audio Streaming Server</li>
+
+                          <li>Health Check API</li>
+
+                          <li>Simple Backend Applications</li>
+
+                          <li>Proxy Server</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div class="alert alert-primary">
+                      <strong>Interview Tip</strong>
+
+                      <p class="mb-0">
+                        HTTP Module is not only used for creating REST APIs. It
+                        can build many types of backend applications.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- =============================================== -->
+                <!-- How It Works -->
+                <!-- =============================================== -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">5. How HTTP Module Works</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>
+Browser / Mobile App
+        │
+        ▼
+HTTP Request
+        │
+        ▼
+Node.js HTTP Server
+        │
+        ▼
+Check Route (req.url)
+        │
+        ▼
+Business Logic
+        │
+        ▼
+Send Response (res)
+        │
+        ▼
+Browser
+</code></pre>
+
+                    <p>
+                      The client sends an HTTP request. The Node.js server
+                      receives the request, processes it, and sends the response
+                      back to the client.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- =============================================== -->
+                <!-- Quick Revision -->
+                <!-- =============================================== -->
+
+                <div class="alert alert-success">
+                  <h4>Quick Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>📌 HTTP is a built-in Node.js module.</li>
+
+                    <li>📌 Used to create web servers and REST APIs.</li>
+
+                    <li>📌 No installation required.</li>
+
+                    <li>📌 Handles HTTP requests and responses.</li>
+
+                    <li>📌 Used in almost every backend application.</li>
+                  </ul>
+                </div>
+
+                <!-- =============================================== -->
+                <!-- Interview Questions -->
+                <!-- =============================================== -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>Is HTTP module built into Node.js?</strong>
+
+                        <br>
+
+                        ✅ Yes. It is a core module and doesn't require
+                        installation.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can we build only REST APIs using the HTTP
+                          module?</strong>
+
+                        <br>
+
+                        ✅ No. We can build web servers, file servers, streaming
+                        servers, proxy servers, health check APIs, and more.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Does the HTTP module require Express?</strong>
+
+                        <br>
+
+                        ✅ No. Express itself is built on top of the HTTP
+                        module.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Is Express faster than the HTTP module?</strong>
+
+                        <br>
+
+                        ✅ The HTTP module has less overhead because it is lower
+                        level. Express adds features and convenience on top of
+                        it.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can we build a complete backend using only the HTTP
+                          module?</strong>
+
+                        <br>
+
+                        ✅ Yes. Express makes development easier, but it is not
+                        mandatory.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 2 : Creating HTTP Server -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">Part 2 - Creating an HTTP Server</h2>
+
+                <p class="mb-0 mt-2">
+                  The HTTP module provides the
+                  <strong>createServer()</strong> method to create a web server
+                  that listens for client requests and sends responses.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ============================================ -->
+                <!-- require -->
+                <!-- ============================================ -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. Import HTTP Module</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>const http = require("http");</code></pre>
+
+                    <p>
+                      Imports the built-in HTTP module into your application.
+                    </p>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Returns the HTTP module object.</li>
+                        <li>
+                          Provides methods like <code>createServer()</code>,
+                          <code>request()</code>, <code>get()</code>.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- createServer -->
+                <!-- ============================================ -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. createServer()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>const server = http.createServer((req, res) =&gt; {
+
+});</code></pre>
+
+                    <p>
+                      Creates a new HTTP server. Whenever a client sends a
+                      request, this callback function executes automatically.
+                    </p>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Returns an HTTP Server object.</li>
+
+                        <li>
+                          You can start it using <code>server.listen()</code>.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- req -->
+                <!-- ============================================ -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">3. Request Object (req)</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      The <strong>req</strong> object contains information sent
+                      by the client.
+                    </p>
+
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Property</th>
+
+                          <th>Description</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><code>req.url</code></td>
+
+                          <td>Requested URL</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>req.method</code></td>
+
+                          <td>HTTP Method</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>req.headers</code></td>
+
+                          <td>Request Headers</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="alert alert-info">
+                      <strong>Remember</strong>
+
+                      <p class="mb-0">
+                        <strong>req</strong> means
+                        <strong>Client ➜ Server</strong>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- res -->
+                <!-- ============================================ -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">4. Response Object (res)</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      The <strong>res</strong> object is used to send data back
+                      to the client.
+                    </p>
+
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Method</th>
+
+                          <th>Purpose</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><code>write()</code></td>
+
+                          <td>Write response body</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>writeHead()</code></td>
+
+                          <td>Send headers &amp; status code</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>end()</code></td>
+
+                          <td>Finish response</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="alert alert-warning">
+                      <strong>Remember</strong>
+
+                      <p class="mb-0">
+                        <strong>res</strong> means
+                        <strong>Server ➜ Client</strong>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- listen -->
+                <!-- ============================================ -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">5. server.listen()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>server.listen(3000, () =&gt; {
+    console.log("Server Running");
+});</code></pre>
+
+                    <p>
+                      Starts the server and listens for incoming requests on the
+                      specified port.
+                    </p>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Returns the Server object.</li>
+
+                        <li>Allows method chaining if required.</li>
+                      </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                      <strong>How It Works</strong>
+
+                      <pre class="bg-dark text-light p-3 rounded"><code>Port 3000
+
+↓
+
+Waiting...
+
+↓
+
+Browser sends request
+
+↓
+
+Node accepts request
+
+↓
+
+createServer() callback executes</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Code Flow -->
+                <!-- ============================================ -->
+
+                <div class="card border-secondary mb-4">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">6. Complete Server Flow</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>const http = require("http")
+
+        │
+
+        ▼
+
+http.createServer()
+
+        │
+
+        ▼
+
+Creates Server Object
+
+        │
+
+        ▼
+
+server.listen(3000)
+
+        │
+
+        ▼
+
+Waiting...
+
+        │
+
+        ▼
+
+Client Request
+
+        │
+
+        ▼
+
+(req,res) Callback
+
+        │
+
+        ▼
+
+Send Response
+
+        │
+
+        ▼
+
+Browser</code></pre>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Important Note -->
+                <!-- ============================================ -->
+
+                <div class="alert alert-primary">
+                  <h5>Important Note</h5>
+
+                  <p>
+                    <strong>createServer()</strong> only creates the server. It
+                    <strong>does NOT</strong> start the server. The server
+                    starts only after calling <code>server.listen()</code>.
+                  </p>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Common Mistakes -->
+                <!-- ============================================ -->
+
+                <div class="alert alert-danger">
+                  <h5>Common Mistakes</h5>
+
+                  <ul class="mb-0">
+                    <li>❌ Forgetting to call <code>server.listen()</code>.</li>
+
+                    <li>❌ Forgetting <code>res.end()</code>.</li>
+
+                    <li>❌ Using a port already in use.</li>
+
+                    <li>
+                      ❌ Sending response without setting proper Content-Type.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Interview Questions -->
+                <!-- ============================================ -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>What does createServer() return?</strong>
+
+                        <br>
+
+                        ✅ It returns an HTTP Server object.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Does createServer() start the server?</strong>
+
+                        <br>
+
+                        ❌ No. It only creates the server.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>When does the callback inside createServer()
+                          execute?</strong>
+
+                        <br>
+
+                        ✅ Whenever a client sends an HTTP request.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What happens if listen() is not called?</strong>
+
+                        <br>
+
+                        ✅ The server never starts.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What do req and res represent?</strong>
+
+                        <br>
+
+                        ✅ req = Client Request<br>
+                        ✅ res = Server Response
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can multiple clients access the same server?</strong>
+
+                        <br>
+
+                        ✅ Yes.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 3 : Node.js Routing -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">Part 3 - Node.js Routing</h2>
+
+                <p class="mb-0 mt-2">
+                  Routing decides which code should execute based on the
+                  requested URL.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ====================================== -->
+                <!-- What is Routing -->
+                <!-- ====================================== -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. What is Routing?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      Routing is the process of matching the requested URL and
+                      sending the appropriate response back to the client.
+                    </p>
+
+                    <p>
+                      In the HTTP module, routing is usually done using
+                      <code>req.url</code>.
+                    </p>
+
+                    <div class="alert alert-info">
+                      <strong>Interview Answer</strong>
+
+                      <p class="mb-0">
+                        Routing means deciding which code should run based on
+                        the requested URL.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Why Routing -->
+                <!-- ====================================== -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. Why do we need Routing?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      Different URLs should return different responses. Routing
+                      helps organize application logic.
+                    </p>
+
+                    <ul>
+                      <li>/ → Home Page</li>
+
+                      <li>/about → About Page</li>
+
+                      <li>/products → Product List</li>
+
+                      <li>/users → User List</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- req.url -->
+                <!-- ====================================== -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. req.url</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <code>req.url</code> returns the URL requested by the
+                      client.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>console.log(req.url);</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>/</li>
+
+                        <li>/about</li>
+
+                        <li>/products</li>
+
+                        <li>/login</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Example -->
+                <!-- ====================================== -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">4. Basic Routing Example</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>if(req.url === "/"){
+
+    res.end("Home Page");
+
+}
+else if(req.url === "/about"){
+
+    res.end("About Page");
+
+}
+else if(req.url === "/products"){
+
+    res.end("Products");
+
+}</code></pre>
+
+                    <p>
+                      Node checks each condition one by one. When a matching
+                      route is found, that response is sent.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Route Flow -->
+                <!-- ====================================== -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">5. Routing Flow</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>Browser
+
+↓
+
+GET /products
+
+↓
+
+req.url
+
+↓
+
+"/products"
+
+↓
+
+Match Route
+
+↓
+
+Send Products Response
+
+↓
+
+Browser</code></pre>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Default Route -->
+                <!-- ====================================== -->
+
+                <div class="card border-secondary mb-4">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">6. Default Route</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>The default route usually handles the home page.</p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>if(req.url === "/"){
+
+    res.end("Welcome Home");
+
+}</code></pre>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- 404 -->
+                <!-- ====================================== -->
+
+                <div class="card border-dark mb-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">7. 404 Route</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>If no route matches, return a 404 response.</p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>else{
+
+    res.writeHead(404,{
+        "Content-Type":"text/plain"
+    });
+
+    res.end("404 Page Not Found");
+
+}</code></pre>
+
+                    <div class="alert alert-warning">
+                      Always keep a default 404 route for unknown URLs.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Real Project -->
+                <!-- ====================================== -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">8. Real Project Routes</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Route</th>
+
+                          <th>Purpose</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>/login</td>
+
+                          <td>User Login</td>
+                        </tr>
+
+                        <tr>
+                          <td>/register</td>
+
+                          <td>Create Account</td>
+                        </tr>
+
+                        <tr>
+                          <td>/products</td>
+
+                          <td>Display Products</td>
+                        </tr>
+
+                        <tr>
+                          <td>/orders</td>
+
+                          <td>User Orders</td>
+                        </tr>
+
+                        <tr>
+                          <td>/cart</td>
+
+                          <td>Shopping Cart</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Common Mistakes -->
+                <!-- ====================================== -->
+
+                <div class="alert alert-danger">
+                  <h5>Common Mistakes</h5>
+
+                  <ul class="mb-0">
+                    <li>❌ Forgetting a default 404 route.</li>
+
+                    <li>❌ Using the wrong route name.</li>
+
+                    <li>❌ Calling <code>res.end()</code> multiple times.</li>
+
+                    <li>
+                      ❌ Missing <code>return</code> after sending a response
+                      (in more complex code).
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Quick Revision -->
+                <!-- ====================================== -->
+
+                <div class="alert alert-success mt-4">
+                  <h5>Quick Revision</h5>
+
+                  <ul class="mb-0">
+                    <li>📌 Routing matches URLs.</li>
+
+                    <li>📌 <code>req.url</code> returns the requested path.</li>
+
+                    <li>📌 Every route sends its own response.</li>
+
+                    <li>📌 Keep a default 404 route.</li>
+                  </ul>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- Interview Questions -->
+                <!-- ====================================== -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>What is Routing?</strong>
+
+                        <br>
+
+                        ✅ Routing decides which response should be returned for
+                        a requested URL.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Which property is used for routing in the HTTP
+                          module?</strong>
+
+                        <br>
+
+                        ✅ <code>req.url</code>
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What happens if no route matches?</strong>
+
+                        <br>
+
+                        ✅ Return a 404 response.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can two routes have the same URL?</strong>
+
+                        <br>
+
+                        ✅ No. Only the first matching route should handle the
+                        request.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Does Node.js provide routing automatically?</strong>
+
+                        <br>
+
+                        ❌ No. We implement routing manually using
+                        <code>req.url</code>. Frameworks like Express provide
+                        built-in routing.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What is the difference between Node Routing and
+                          Express Routing?</strong>
+
+                        <br>
+
+                        ✅ Node uses <code>if/else</code> or
+                        <code>switch</code>. Express provides methods like
+                        <code>app.get()</code>, <code>app.post()</code>, etc.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 4 : HTTP METHODS -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">Part 4 - HTTP Methods</h2>
+
+                <p class="mb-0 mt-2">
+                  HTTP Methods tell the server what action the client wants to
+                  perform on a resource.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ============================================== -->
+                <!-- What is HTTP Method -->
+                <!-- ============================================== -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. What is an HTTP Method?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      An HTTP Method tells the server
+                      <strong>what operation should be performed</strong>
+                      on the requested resource.
+                    </p>
+
+                    <div class="alert alert-info">
+                      <strong>Interview Answer</strong>
+
+                      <p class="mb-0">
+                        HTTP Methods define the type of action a client wants to
+                        perform, such as reading, creating, updating, or
+                        deleting data.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- HTTP Methods -->
+                <!-- ============================================== -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. Common HTTP Methods</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                      <thead class="table-dark">
+                        <tr>
+                          <th width="18%">Method</th>
+
+                          <th width="25%">Purpose</th>
+
+                          <th>Example</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><strong>GET</strong></td>
+
+                          <td>Read data</td>
+
+                          <td>Get all products</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>POST</strong></td>
+
+                          <td>Create new data</td>
+
+                          <td>Create a new user</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>PUT</strong></td>
+
+                          <td>Replace entire data</td>
+
+                          <td>Replace user details</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>PATCH</strong></td>
+
+                          <td>Update partial data</td>
+
+                          <td>Update only email</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>DELETE</strong></td>
+
+                          <td>Delete data</td>
+
+                          <td>Delete a product</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>HEAD</strong></td>
+
+                          <td>Return only headers</td>
+
+                          <td>Check file information</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>OPTIONS</strong></td>
+
+                          <td>Return supported methods</td>
+
+                          <td>Check allowed HTTP methods</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- req.method -->
+                <!-- ============================================== -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. req.method</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <code>req.method</code> returns the HTTP method used by
+                      the client.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>console.log(req.method);</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>GET</li>
+
+                        <li>POST</li>
+
+                        <li>PUT</li>
+
+                        <li>PATCH</li>
+
+                        <li>DELETE</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- Example -->
+                <!-- ============================================== -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">4. Example</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>if(req.method === "GET"){
+
+    res.end("Fetching Data");
+
+}
+
+else if(req.method === "POST"){
+
+    res.end("Creating User");
+
+}</code></pre>
+
+                    <p>
+                      Node checks the HTTP method and executes the matching
+                      block of code.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- Real Examples -->
+                <!-- ============================================== -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">5. Real Project Examples</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>API</th>
+
+                          <th>Method</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>/products</td>
+
+                          <td>GET</td>
+                        </tr>
+
+                        <tr>
+                          <td>/users</td>
+
+                          <td>POST</td>
+                        </tr>
+
+                        <tr>
+                          <td>/users/10</td>
+
+                          <td>PUT</td>
+                        </tr>
+
+                        <tr>
+                          <td>/users/10</td>
+
+                          <td>PATCH</td>
+                        </tr>
+
+                        <tr>
+                          <td>/users/10</td>
+
+                          <td>DELETE</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- PUT vs PATCH -->
+                <!-- ============================================== -->
+
+                <div class="card border-secondary mb-4">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">6. PUT vs PATCH</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>PUT</th>
+
+                          <th>PATCH</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>Replaces the entire resource.</td>
+
+                          <td>Updates only selected fields.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Send complete object.</td>
+
+                          <td>Send only modified fields.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Used for full updates.</td>
+
+                          <td>Used for partial updates.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- Safe & Unsafe -->
+                <!-- ============================================== -->
+
+                <div class="card border-dark mb-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">7. Safe vs Unsafe Methods</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Safe Methods</th>
+
+                          <th>Unsafe Methods</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>GET, HEAD, OPTIONS</td>
+
+                          <td>POST, PUT, PATCH, DELETE</td>
+                        </tr>
+
+                        <tr>
+                          <td>Do not modify server data.</td>
+
+                          <td>Modify server data.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- Quick Revision -->
+                <!-- ============================================== -->
+
+                <div class="alert alert-success">
+                  <h5>Quick Revision</h5>
+
+                  <ul class="mb-0">
+                    <li>GET → Read</li>
+
+                    <li>POST → Create</li>
+
+                    <li>PUT → Replace</li>
+
+                    <li>PATCH → Partial Update</li>
+
+                    <li>DELETE → Delete</li>
+
+                    <li>HEAD → Headers Only</li>
+
+                    <li>OPTIONS → Supported Methods</li>
+                  </ul>
+                </div>
+
+                <!-- ============================================== -->
+                <!-- Interview Questions -->
+                <!-- ============================================== -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>Which property returns the HTTP method?</strong>
+
+                        <br>
+
+                        ✅ <code>req.method</code>
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Difference between PUT and PATCH?</strong>
+
+                        <br>
+
+                        ✅ PUT replaces the entire resource. PATCH updates only
+                        selected fields.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Which method should be used to fetch data?</strong>
+
+                        <br>
+
+                        ✅ GET
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Which method creates new data?</strong>
+
+                        <br>
+
+                        ✅ POST
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Which method deletes data?</strong>
+
+                        <br>
+
+                        ✅ DELETE
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can GET modify data?</strong>
+
+                        <br>
+
+                        ❌ No. GET should only retrieve data.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Which methods are considered safe?</strong>
+
+                        <br>
+
+                        ✅ GET, HEAD, OPTIONS
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What does OPTIONS return?</strong>
+
+                        <br>
+
+                        ✅ It returns the HTTP methods supported by the server
+                        for a resource.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 5 : RESPONSE OBJECT -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">Part 5 - Response Object (res)</h2>
+
+                <p class="mb-0 mt-2">
+                  The <strong>Response (res)</strong> object is used to send
+                  data from the server back to the client.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ============================================ -->
+                <!-- Response Object -->
+                <!-- ============================================ -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. What is Response Object?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      The <strong>res</strong> object represents the server's
+                      response. It sends data, status codes, and headers back to
+                      the client.
+                    </p>
+
+                    <div class="alert alert-info">
+                      <strong>Interview Answer</strong>
+
+                      <p class="mb-0">
+                        The response object is used to send HTTP responses from
+                        the server to the client.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- write() -->
+                <!-- ============================================ -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. res.write()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      Writes data to the response body. It does
+                      <strong>not</strong> end the response.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.write("Hello");
+res.write(" World");</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Writes data to the response stream.</li>
+
+                        <li>
+                          Returns <code>true</code> or
+                          <code>false</code> depending on buffer availability.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- writeHead -->
+                <!-- ============================================ -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. res.writeHead()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      Sends the HTTP status code and response headers before
+                      sending the response body.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.writeHead(200,{
+   "Content-Type":"application/json"
+});</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Returns the response object (<code>res</code>).</li>
+
+                        <li>Allows method chaining.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- end -->
+                <!-- ============================================ -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">4. res.end()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      Ends the response and sends it to the client. After
+                      calling <code>end()</code>, no more data can be written.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.end();</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Ends the HTTP response.</li>
+
+                        <li>The browser receives the complete response.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- statusCode -->
+                <!-- ============================================ -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">5. res.statusCode</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>Sets the HTTP status code for the response.</p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.statusCode = 404;</code></pre>
+
+                    <p>Common Status Codes</p>
+
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Status</th>
+
+                          <th>Meaning</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>200</td>
+                          <td>Success</td>
+                        </tr>
+                        <tr>
+                          <td>201</td>
+                          <td>Created</td>
+                        </tr>
+                        <tr>
+                          <td>204</td>
+                          <td>No Content</td>
+                        </tr>
+                        <tr>
+                          <td>400</td>
+                          <td>Bad Request</td>
+                        </tr>
+                        <tr>
+                          <td>401</td>
+                          <td>Unauthorized</td>
+                        </tr>
+                        <tr>
+                          <td>403</td>
+                          <td>Forbidden</td>
+                        </tr>
+                        <tr>
+                          <td>404</td>
+                          <td>Not Found</td>
+                        </tr>
+                        <tr>
+                          <td>500</td>
+                          <td>Internal Server Error</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- setHeader -->
+                <!-- ============================================ -->
+
+                <div class="card border-secondary mb-4">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">6. res.setHeader()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      Adds or updates a single response header before sending
+                      the response.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.setHeader("Content-Type","text/html");</code></pre>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Comparison -->
+                <!-- ============================================ -->
+
+                <div class="card border-dark mb-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">7. Comparison</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Method</th>
+
+                          <th>Purpose</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><code>write()</code></td>
+
+                          <td>Writes response body.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>writeHead()</code></td>
+
+                          <td>Sends headers and status code.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>setHeader()</code></td>
+
+                          <td>Adds a single response header.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>end()</code></td>
+
+                          <td>Ends the response.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Flow -->
+                <!-- ============================================ -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">8. Response Flow</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>Client Request
+
+↓
+
+writeHead()
+
+↓
+
+write()
+
+↓
+
+write()
+
+↓
+
+end()
+
+↓
+
+Browser Receives Response</code></pre>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Common Mistakes -->
+                <!-- ============================================ -->
+
+                <div class="alert alert-danger">
+                  <h5>Common Mistakes</h5>
+
+                  <ul class="mb-0">
+                    <li>❌ Forgetting <code>res.end()</code>.</li>
+
+                    <li>
+                      ❌ Calling <code>write()</code> after <code>end()</code>.
+                    </li>
+
+                    <li>❌ Calling <code>writeHead()</code> twice.</li>
+
+                    <li>❌ Setting headers after sending the response.</li>
+                  </ul>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Interview Questions -->
+                <!-- ============================================ -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>What happens if <code>res.end()</code> is not
+                          called?</strong><br>
+                        ✅ Browser keeps waiting because the response never
+                        finishes.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can <code>write()</code> be called multiple
+                          times?</strong><br>
+                        ✅ Yes, until <code>res.end()</code> is called.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can we call <code>write()</code> after
+                          <code>end()</code>?</strong><br>
+                        ❌ No. It throws an error because the response has
+                        already ended.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can <code>writeHead()</code> be called twice?</strong><br>
+                        ❌ No. Headers can only be sent once.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Difference between <code>write()</code> and
+                          <code>end()</code>?</strong><br>
+                        ✅ <code>write()</code> sends data.<br>
+                        ✅ <code>end()</code> finishes the response.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Difference between <code>writeHead()</code> and
+                          <code>setHeader()</code>?</strong><br>
+                        ✅ <code>writeHead()</code> sends status code +
+                        headers.<br>
+                        ✅ <code>setHeader()</code> sets individual headers.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can <code>end()</code> send data?</strong><br>
+                        ✅ Yes.
+                      </li>
+
+                      <pre class="bg-dark text-light p-3 rounded"><code>res.end("Hello World");</code></pre>
+
+                      <br>
+
+                      <li>
+                        <strong>What happens if headers are set after
+                          <code>write()</code>?</strong><br>
+                        ❌ Error: Headers already sent.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+
+                <!-- ============================================ -->
+                <!-- Quick Revision -->
+                <!-- ============================================ -->
+
+                <div class="alert alert-success mt-4">
+                  <h4>Quick Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>📌 <code>writeHead()</code> → Status + Headers</li>
+
+                    <li>📌 <code>write()</code> → Response Body</li>
+
+                    <li>📌 <code>setHeader()</code> → Single Header</li>
+
+                    <li>📌 <code>end()</code> → Finish Response</li>
+
+                    <li>📌 Always call <code>res.end()</code>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 6 : Response Methods Comparison -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Part 6 - Response Methods Comparison</h2>
+
+                <p class="mb-0 mt-2">
+                  These response methods are one of the most frequently asked
+                  interview topics. Understanding when to use each method helps
+                  you build proper HTTP responses.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ======================================== -->
+                <!-- write vs end -->
+                <!-- ======================================== -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. write() vs end()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>write()</th>
+
+                          <th>end()</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>Writes response body.</td>
+
+                          <td>Ends the response.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Can be called multiple times.</td>
+
+                          <td>Called only once.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Doesn't finish response.</td>
+
+                          <td>Finishes response.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Browser keeps waiting.</td>
+
+                          <td>Browser receives complete response.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ======================================== -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. writeHead() vs setHeader()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>writeHead()</th>
+
+                          <th>setHeader()</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>Sends headers immediately.</td>
+
+                          <td>Sets one header.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Also sends status code.</td>
+
+                          <td>Status code must be set separately.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Usually called once.</td>
+
+                          <td>Can be called multiple times.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ======================================== -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. statusCode vs writeHead()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>statusCode</th>
+
+                          <th>writeHead()</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>Sets only status code.</td>
+
+                          <td>Sets status code + headers.</td>
+                        </tr>
+
+                        <tr>
+                          <td>Separate statement.</td>
+
+                          <td>One method call.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ======================================== -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">4. Which is Better?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul>
+                      <li>
+                        ✅ Use <code>writeHead()</code> when sending headers and
+                        status together.
+                      </li>
+
+                      <li>
+                        ✅ Use <code>setHeader()</code> when setting individual
+                        headers.
+                      </li>
+
+                      <li>
+                        ✅ Use <code>write()</code> when sending response in
+                        multiple chunks.
+                      </li>
+
+                      <li>✅ Always finish using <code>end()</code>.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- ======================================== -->
+                <!-- Output Prediction -->
+                <!-- ======================================== -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">5. Output Prediction</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <h6>Question 1</h6>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.write("Hello");
+res.write(" World");
+res.end();</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Output</strong>
+
+                      <pre>Hello World</pre>
+                    </div>
+
+                    <hr>
+
+                    <h6>Question 2</h6>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.end("Hello World");</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Output</strong>
+
+                      <pre>Hello World</pre>
+                    </div>
+
+                    <hr>
+
+                    <h6>Question 3</h6>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.end("Hello");
+res.write("World");</code></pre>
+
+                    <div class="alert alert-danger">
+                      <strong>Answer</strong>
+
+                      Error
+
+                      <br>
+
+                      Cannot write after response has ended.
+                    </div>
+
+                    <hr>
+
+                    <h6>Question 4</h6>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.writeHead(200);
+res.writeHead(404);</code></pre>
+
+                    <div class="alert alert-danger">
+                      <strong>Answer</strong>
+
+                      Error
+
+                      <br>
+
+                      Headers already sent.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ======================================== -->
+                <!-- Common Mistakes -->
+                <!-- ======================================== -->
+
+                <div class="alert alert-warning">
+                  <h5>Common Mistakes</h5>
+
+                  <ul class="mb-0">
+                    <li>❌ Forgetting <code>end()</code>.</li>
+
+                    <li>
+                      ❌ Calling <code>write()</code> after <code>end()</code>.
+                    </li>
+
+                    <li>❌ Calling <code>writeHead()</code> twice.</li>
+
+                    <li>❌ Setting headers after response is sent.</li>
+                  </ul>
+                </div>
+
+                <!-- ======================================== -->
+                <!-- Interview Questions -->
+                <!-- ======================================== -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>Can <code>write()</code> be called without
+                          <code>end()</code>?</strong><br>
+                        ✅ Yes, but the browser keeps waiting because the
+                        response isn't finished.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can <code>end()</code> send data?</strong><br>
+                        ✅ Yes. Example: <code>res.end("Hello")</code>.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Which method sends status code?</strong><br>
+                        ✅ <code>writeHead()</code> or <code>statusCode</code>.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can <code>setHeader()</code> set multiple
+                          headers?</strong><br>
+                        ✅ Yes, by calling it multiple times.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Why is <code>end()</code> mandatory?</strong><br>
+                        ✅ It tells Node.js that the response is complete and
+                        can be sent to the client.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+
+                <!-- ======================================== -->
+
+                <div class="alert alert-success mt-4">
+                  <h5>Quick Revision</h5>
+
+                  <ul class="mb-0">
+                    <li>📌 <code>write()</code> → Write response body.</li>
+
+                    <li>📌 <code>end()</code> → Finish response.</li>
+
+                    <li>📌 <code>writeHead()</code> → Status + Headers.</li>
+
+                    <li>📌 <code>setHeader()</code> → Add one header.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 7 : CONTENT TYPES -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">Part 7 - Content-Type &amp; Data Formats</h2>
+
+                <p class="mb-0 mt-2">
+                  Content-Type tells the client (browser or application) what
+                  type of data the server is sending.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ======================================= -->
+                <!-- What is Content-Type -->
+                <!-- ======================================= -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. What is Content-Type?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>Content-Type</strong> is an HTTP response header
+                      that tells the client what kind of data the server is
+                      sending.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.writeHead(200,{
+    "Content-Type":"application/json"
+})</code></pre>
+
+                    <div class="alert alert-info">
+                      <strong>Interview Answer</strong>
+
+                      <p class="mb-0">
+                        Content-Type tells the browser how to read and display
+                        the response.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- Why -->
+                <!-- ======================================= -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. Why do we use Content-Type?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul>
+                      <li>Tell browser what data is being sent.</li>
+
+                      <li>Display HTML correctly.</li>
+
+                      <li>Parse JSON correctly.</li>
+
+                      <li>Render images, videos and PDFs properly.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- Default -->
+                <!-- ======================================= -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. Default Request &amp; Response Format</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Request</th>
+
+                          <th>Response</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            Raw HTTP Request
+
+                            <br>
+
+                            URL
+
+                            <br>
+
+                            Method
+
+                            <br>
+
+                            Headers
+
+                            <br>
+
+                            Body
+                          </td>
+
+                          <td>
+                            Plain Text
+
+                            <br>
+
+                            (if Content-Type is not specified)
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="alert alert-warning">
+                      Node.js does <strong>not</strong> automatically parse
+                      JSON.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- Data Formats -->
+                <!-- ======================================= -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">4. Common Content Types</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Content-Type</th>
+
+                          <th>Purpose</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>text/plain</td>
+                          <td>Plain Text</td>
+                        </tr>
+
+                        <tr>
+                          <td>text/html</td>
+                          <td>HTML Pages</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/json</td>
+                          <td>JSON Data</td>
+                        </tr>
+
+                        <tr>
+                          <td>text/css</td>
+                          <td>CSS Files</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/javascript</td>
+                          <td>JavaScript Files</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/xml</td>
+                          <td>XML Data</td>
+                        </tr>
+
+                        <tr>
+                          <td>text/csv</td>
+                          <td>CSV Files</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/pdf</td>
+                          <td>PDF Files</td>
+                        </tr>
+
+                        <tr>
+                          <td>image/png</td>
+                          <td>PNG Image</td>
+                        </tr>
+
+                        <tr>
+                          <td>image/jpeg</td>
+                          <td>JPEG Image</td>
+                        </tr>
+
+                        <tr>
+                          <td>image/webp</td>
+                          <td>WEBP Image</td>
+                        </tr>
+
+                        <tr>
+                          <td>image/svg+xml</td>
+                          <td>SVG Image</td>
+                        </tr>
+
+                        <tr>
+                          <td>audio/mpeg</td>
+                          <td>MP3 Audio</td>
+                        </tr>
+
+                        <tr>
+                          <td>video/mp4</td>
+                          <td>MP4 Video</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/zip</td>
+                          <td>ZIP File</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/octet-stream</td>
+                          <td>Binary File Download</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- JSON -->
+                <!-- ======================================= -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">5. Sending JSON</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.writeHead(200,{
+   "Content-Type":"application/json"
+});
+
+res.end(JSON.stringify({
+    name:"Sainath",
+    age:25
+}));</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Why JSON.stringify()?</strong>
+
+                      <p class="mb-0">
+                        HTTP responses send strings or buffers. JavaScript
+                        objects must be converted into JSON strings before
+                        sending.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- Browser -->
+                <!-- ======================================= -->
+
+                <div class="card border-secondary mb-4">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">6. Browser Behaviour</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>If Content-Type is...</th>
+
+                          <th>Browser Will...</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>text/html</td>
+
+                          <td>Render HTML Page</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/json</td>
+
+                          <td>Display JSON</td>
+                        </tr>
+
+                        <tr>
+                          <td>image/png</td>
+
+                          <td>Display Image</td>
+                        </tr>
+
+                        <tr>
+                          <td>application/pdf</td>
+
+                          <td>Open PDF</td>
+                        </tr>
+
+                        <tr>
+                          <td>Missing Content-Type</td>
+
+                          <td>Treat response as plain text</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- Mistakes -->
+                <!-- ======================================= -->
+
+                <div class="alert alert-danger">
+                  <h5>Common Mistakes</h5>
+
+                  <ul class="mb-0">
+                    <li>❌ Forgetting to set Content-Type.</li>
+
+                    <li>❌ Sending Object without JSON.stringify().</li>
+
+                    <li>❌ Using wrong Content-Type.</li>
+
+                    <li>❌ Sending HTML as application/json.</li>
+                  </ul>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- Interview Questions -->
+                <!-- ======================================= -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>What is Content-Type?</strong>
+
+                        <br>
+
+                        ✅ It tells the client what type of data is being sent.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What is the default response type in Node.js?</strong>
+
+                        <br>
+
+                        ✅ Plain text if Content-Type is not specified.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Does Node automatically parse JSON?</strong>
+
+                        <br>
+
+                        ❌ No.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Why do we use JSON.stringify()?</strong>
+
+                        <br>
+
+                        ✅ To convert JavaScript objects into JSON strings
+                        before sending them.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What happens if HTML is sent with
+                          application/json?</strong>
+
+                        <br>
+
+                        ✅ The browser treats it as JSON instead of rendering
+                        HTML.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can we send images using the HTTP module?</strong>
+
+                        <br>
+
+                        ✅ Yes, by setting the correct Content-Type and sending
+                        the image data.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What happens if Content-Type is missing?</strong>
+
+                        <br>
+
+                        ✅ Most browsers treat the response as plain text.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+
+                <!-- ======================================= -->
+                <!-- Quick Revision -->
+                <!-- ======================================= -->
+
+                <div class="alert alert-success mt-4">
+                  <h4>Quick Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>
+                      📌 Content-Type tells the browser how to interpret the
+                      response.
+                    </li>
+
+                    <li>
+                      📌 Default response is plain text when Content-Type is not
+                      specified.
+                    </li>
+
+                    <li>📌 Use <code>application/json</code> for JSON APIs.</li>
+
+                    <li>
+                      📌 Convert JavaScript objects using
+                      <code>JSON.stringify()</code>.
+                    </li>
+
+                    <li>
+                      📌 Always choose the correct Content-Type for the data
+                      being sent.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 8 : COMPLETE HTTP SERVER EXPLANATION -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">
+                  Part 8 - Complete HTTP Server Code Explanation
+                </h2>
+
+                <p class="mb-0 mt-2">
+                  Let's understand how a complete HTTP server works from top to
+                  bottom.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ========================================= -->
+                <!-- Complete Code -->
+                <!-- ========================================= -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Complete HTTP Server</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>const http = require("http");
+
+const server = http.createServer((req, res) =&gt; {
+
+    if(req.url === "/"){
+
+        res.writeHead(200,{
+            "Content-Type":"text/plain"
+        });
+
+        res.write("Hello World");
+
+        res.end();
+
+    }
+
+});
+
+server.listen(3000,()=&gt;{
+
+    console.log("Server Running");
+
+});</code></pre>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+                <!-- Step 1 -->
+                <!-- ========================================= -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Step 1 - Import HTTP Module</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>const http = require("http");</code></pre>
+
+                    <p>Imports the built-in HTTP module.</p>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <p class="mb-0">Returns the HTTP module object.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Step 2 - Create Server</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>const server = http.createServer((req,res)=&gt;{
+
+});</code></pre>
+
+                    <p>Creates a new HTTP server.</p>
+
+                    <p>
+                      Whenever a client sends a request, Node automatically
+                      executes this callback.
+                    </p>
+
+                    <div class="alert alert-info">
+                      <strong>Remember</strong>
+
+                      <p class="mb-0">You never call this callback manually.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">Step 3 - Check Route</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>if(req.url === "/"){ }</code></pre>
+
+                    <p>Checks which URL the client requested.</p>
+
+                    <div class="alert alert-success">
+                      <strong>Example</strong>
+
+                      <ul class="mb-0">
+                        <li>/</li>
+
+                        <li>/about</li>
+
+                        <li>/products</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Step 4 - Send Status &amp; Header</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.writeHead(200,{
+   "Content-Type":"text/plain"
+});</code></pre>
+
+                    <p>Sends the status code and response headers.</p>
+
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Value</th>
+
+                          <th>Meaning</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>200</td>
+
+                          <td>Request Successful</td>
+                        </tr>
+
+                        <tr>
+                          <td>Content-Type</td>
+
+                          <td>Type of response</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-secondary mb-4">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">Step 5 - Send Response Body</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.write("Hello World");</code></pre>
+
+                    <p>Sends the actual response body to the browser.</p>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-dark mb-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Step 6 - End Response</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.end();</code></pre>
+
+                    <p>Finishes the response and sends it to the client.</p>
+
+                    <div class="alert alert-warning">
+                      Without <code>res.end()</code>, the browser keeps loading
+                      forever.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Step 7 - Start Server</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>server.listen(3000,()=&gt;{
+
+    console.log("Server Running");
+
+});</code></pre>
+
+                    <p>Starts the server and waits for client requests.</p>
+
+                    <div class="alert alert-success">
+                      Browser can access:
+
+                      <pre class="mb-0">http://localhost:3000</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-dark mb-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Complete Execution Flow</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>require("http")
+
+↓
+
+createServer()
+
+↓
+
+Server Created
+
+↓
+
+listen(3000)
+
+↓
+
+Waiting...
+
+↓
+
+Browser Request
+
+↓
+
+req.url
+
+↓
+
+Match Route
+
+↓
+
+writeHead()
+
+↓
+
+write()
+
+↓
+
+end()
+
+↓
+
+Browser Receives Response</code></pre>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="alert alert-danger">
+                  <h5>Common Mistakes</h5>
+
+                  <ul class="mb-0">
+                    <li>❌ Forgetting <code>res.end()</code>.</li>
+
+                    <li>❌ Using wrong Content-Type.</li>
+
+                    <li>❌ Starting two servers on same port.</li>
+
+                    <li>❌ Forgetting <code>server.listen()</code>.</li>
+
+                    <li>
+                      ❌ Calling <code>writeHead()</code> after
+                      <code>write()</code>.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>Which method actually starts the server?</strong>
+
+                        <br>
+
+                        ✅ <code>server.listen()</code>
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Does createServer() automatically start the
+                          server?</strong>
+
+                        <br>
+
+                        ❌ No.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Who calls the callback inside createServer()?</strong>
+
+                        <br>
+
+                        ✅ Node.js automatically calls it whenever a request
+                        arrives.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>What happens if no route matches?</strong>
+
+                        <br>
+
+                        ✅ Return 404.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Why is res.end() mandatory?</strong>
+
+                        <br>
+
+                        ✅ It tells Node that the response is complete.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Can multiple users access the server at the same
+                          time?</strong>
+
+                        <br>
+
+                        ✅ Yes. Node.js can handle multiple concurrent requests
+                        using its event-driven architecture.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+
+                <!-- ========================================= -->
+
+                <div class="alert alert-success mt-4">
+                  <h4>Quick Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>📌 require() → Import HTTP Module</li>
+
+                    <li>📌 createServer() → Create Server</li>
+
+                    <li>📌 listen() → Start Server</li>
+
+                    <li>📌 req → Client Request</li>
+
+                    <li>📌 res → Server Response</li>
+
+                    <li>📌 writeHead() → Status + Headers</li>
+
+                    <li>📌 write() → Response Body</li>
+
+                    <li>📌 end() → Finish Response</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ========================================================= -->
+            <!-- PART 9 : HTTP MODULE INTERVIEW QUESTIONS -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-dark text-white py-3">
+                <h2 class="mb-0">Part 9 - HTTP Module Interview Questions</h2>
+                <p class="mb-0 mt-2">
+                  Most Frequently Asked Node.js HTTP Module Interview Questions
+                  (2–4 Years Experience)
+                </p>
+              </div>
+
+              <div class="card-body">
+                <div class="accordion" id="httpInterview">
+                  <!-- Question 1 -->
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        1. Is the HTTP module built into Node.js?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        <strong>Answer:</strong>
+
+                        Yes. It is a core module, so no installation is
+                        required.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 2 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        2. What does createServer() return?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        It returns an HTTP Server object.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 3 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        3. Does createServer() start the server?
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        No. It only creates the server. The server starts only
+                        after calling
+                        <code>listen()</code>.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 4 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                        4. Who executes the callback inside createServer()?
+                      </button>
+                    </h2>
+
+                    <div id="q4" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Node.js automatically executes the callback whenever an
+                        HTTP request arrives.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 5 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                        5. What happens if listen() is not called?
+                      </button>
+                    </h2>
+
+                    <div id="q5" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        The server is created but never starts listening for
+                        requests.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 6 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q6">
+                        6. What happens if res.end() is not called?
+                      </button>
+                    </h2>
+
+                    <div id="q6" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        The browser keeps waiting because the response never
+                        finishes.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 7 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q7">
+                        7. Can write() be called multiple times?
+                      </button>
+                    </h2>
+
+                    <div id="q7" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Yes. It can be called multiple times before
+                        <code>res.end()</code>.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 8 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q8">
+                        8. Can writeHead() be called twice?
+                      </button>
+                    </h2>
+
+                    <div id="q8" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        No. Headers are sent only once.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 9 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q9">
+                        9. What happens if write() is called after end()?
+                      </button>
+                    </h2>
+
+                    <div id="q9" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Node throws an error because the response has already
+                        ended.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 10 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q10">
+                        10. Why do we use JSON.stringify()?
+                      </button>
+                    </h2>
+
+                    <div id="q10" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        HTTP responses send strings or buffers. Objects must be
+                        converted into JSON strings.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 11 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q11">
+                        11. Does Node automatically parse JSON?
+                      </button>
+                    </h2>
+
+                    <div id="q11" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        No. The HTTP module receives raw request data.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 12 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q12">
+                        12. Why do we use Content-Type?
+                      </button>
+                    </h2>
+
+                    <div id="q12" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        It tells the browser how to interpret the response.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 13 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q13">
+                        13. Difference between req and res?
+                      </button>
+                    </h2>
+
+                    <div id="q13" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        req contains client request information. res sends data
+                        back to the client.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 14 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q14">
+                        14. Can one Node server handle multiple users?
+                      </button>
+                    </h2>
+
+                    <div id="q14" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Yes. Node.js uses an event-driven, non-blocking
+                        architecture.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 15 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q15">
+                        15. What happens if two applications use the same port?
+                      </button>
+                    </h2>
+
+                    <div id="q15" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        The second application throws an
+                        <strong>EADDRINUSE</strong> error because the port is
+                        already in use.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 16 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q16">
+                        16. Can we build REST APIs without Express?
+                      </button>
+                    </h2>
+
+                    <div id="q16" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Yes. Express is built on top of the HTTP module, but it
+                        is not mandatory.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 17 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q17">
+                        17. What is the default response type?
+                      </button>
+                    </h2>
+
+                    <div id="q17" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Plain text if Content-Type is not specified.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 18 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q18">
+                        18. Why is writeHead() called before write()?
+                      </button>
+                    </h2>
+
+                    <div id="q18" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Headers must be sent before sending the response body.
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 19 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q19">
+                        19. Which property is mainly used for routing?
+                      </button>
+                    </h2>
+
+                    <div id="q19" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        <code>req.url</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Question 20 -->
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q20">
+                        20. Which property tells us whether the request is GET
+                        or POST?
+                      </button>
+                    </h2>
+
+                    <div id="q20" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        <code>req.method</code>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+
+                <div class="alert alert-success mt-4">
+                  <h4>Quick Interview Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>✅ createServer() → Creates Server</li>
+
+                    <li>✅ listen() → Starts Server</li>
+
+                    <li>✅ req → Request</li>
+
+                    <li>✅ res → Response</li>
+
+                    <li>✅ writeHead() → Headers + Status</li>
+
+                    <li>✅ write() → Response Body</li>
+
+                    <li>✅ end() → Finish Response</li>
+
+                    <li>✅ req.url → Route</li>
+
+                    <li>✅ req.method → HTTP Method</li>
+
+                    <li>✅ Content-Type → Data Format</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- ============================================= -->
+            <!-- PART 10 : HTTP STATUS CODES -->
+            <!-- ============================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Part 10 - HTTP Status Codes</h2>
+
+                <p class="mb-0 mt-2">
+                  HTTP Status Codes tell the client whether the request was
+                  successful, failed, or needs further action.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ============================================= -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. What are HTTP Status Codes?</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      HTTP Status Codes are
+                      <strong>3-digit numbers</strong> returned by the server.
+                      They tell the client whether the request was successful or
+                      not.
+                    </p>
+
+                    <div class="alert alert-info">
+                      <strong>Interview Answer</strong>
+
+                      <p class="mb-0">
+                        HTTP Status Codes indicate the result of an HTTP
+                        request.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ============================================= -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. Status Code Categories</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Range</th>
+
+                          <th>Meaning</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>1xx</td>
+
+                          <td>Informational</td>
+                        </tr>
+
+                        <tr>
+                          <td>2xx</td>
+
+                          <td>Success</td>
+                        </tr>
+
+                        <tr>
+                          <td>3xx</td>
+
+                          <td>Redirection</td>
+                        </tr>
+
+                        <tr>
+                          <td>4xx</td>
+
+                          <td>Client Error</td>
+                        </tr>
+
+                        <tr>
+                          <td>5xx</td>
+
+                          <td>Server Error</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================= -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. Most Common Status Codes</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Status</th>
+
+                          <th>Meaning</th>
+
+                          <th>Real-Time Example</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><strong>200 OK</strong></td>
+
+                          <td>Request Successful</td>
+
+                          <td>Fetch products</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>201 Created</strong></td>
+
+                          <td>Resource Created</td>
+
+                          <td>Create User</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>204 No Content</strong></td>
+
+                          <td>Success but nothing to return</td>
+
+                          <td>Delete User</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>400 Bad Request</strong></td>
+
+                          <td>Invalid request</td>
+
+                          <td>Missing required field</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>401 Unauthorized</strong></td>
+
+                          <td>User not authenticated</td>
+
+                          <td>Missing JWT Token</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>403 Forbidden</strong></td>
+
+                          <td>No permission</td>
+
+                          <td>Normal user accessing Admin page</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>404 Not Found</strong></td>
+
+                          <td>Resource doesn't exist</td>
+
+                          <td>Wrong API URL</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>409 Conflict</strong></td>
+
+                          <td>Duplicate resource</td>
+
+                          <td>Email already exists</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>422 Unprocessable Entity</strong></td>
+
+                          <td>Validation failed</td>
+
+                          <td>Invalid email format</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>500 Internal Server Error</strong></td>
+
+                          <td>Unexpected server error</td>
+
+                          <td>Database crashed</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>502 Bad Gateway</strong></td>
+
+                          <td>Invalid upstream response</td>
+
+                          <td>API Gateway Error</td>
+                        </tr>
+
+                        <tr>
+                          <td><strong>503 Service Unavailable</strong></td>
+
+                          <td>Server temporarily unavailable</td>
+
+                          <td>Maintenance Mode</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ============================================= -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">4. How to Send Status Codes</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded"><code>res.writeHead(200,{
+    "Content-Type":"application/json"
+});
+
+res.end(JSON.stringify({
+    message:"Success"
+}));</code></pre>
+
+                    <p>Here,</p>
+
+                    <ul>
+                      <li><strong>200</strong> → Status Code</li>
+
+                      <li><strong>Content-Type</strong> → Response Header</li>
+
+                      <li>
+                        <strong>JSON.stringify()</strong> → Converts object into
+                        JSON
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- ============================================= -->
+
+                <div class="alert alert-warning">
+                  <h5>Common Mistakes</h5>
+
+                  <ul class="mb-0">
+                    <li>❌ Returning 200 for every response.</li>
+
+                    <li>❌ Returning 500 for validation errors.</li>
+
+                    <li>❌ Returning 404 for authentication failure.</li>
+
+                    <li>❌ Using 201 when updating data.</li>
+                  </ul>
+                </div>
+
+                <!-- ============================================= -->
+
+                <div class="card border-dark mt-4">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Tricky Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>
+                        <strong>When should we use 200?</strong>
+
+                        <br>
+
+                        ✅ Successful request with response data.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>When should we use 201?</strong>
+
+                        <br>
+
+                        ✅ After successfully creating a new resource.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>When should we use 204?</strong>
+
+                        <br>
+
+                        ✅ Successful request but no response body is needed.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>401 vs 403?</strong>
+
+                        <br>
+
+                        ✅ 401 → User not authenticated.
+
+                        <br>
+
+                        ✅ 403 → User authenticated but doesn't have permission.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>400 vs 422?</strong>
+
+                        <br>
+
+                        ✅ 400 → Bad request format.
+
+                        <br>
+
+                        ✅ 422 → Request format is correct but validation
+                        failed.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>When should we return 500?</strong>
+
+                        <br>
+
+                        ✅ Unexpected server-side errors.
+                      </li>
+
+                      <br>
+
+                      <li>
+                        <strong>Why shouldn't every API return 200?</strong>
+
+                        <br>
+
+                        ✅ Clients rely on status codes to understand whether
+                        the request succeeded or failed.
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+
+                <!-- ============================================= -->
+
+                <div class="alert alert-success mt-4">
+                  <h4>Quick Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>✅ 200 → Success</li>
+
+                    <li>✅ 201 → Created</li>
+
+                    <li>✅ 204 → No Content</li>
+
+                    <li>✅ 400 → Bad Request</li>
+
+                    <li>✅ 401 → Unauthorized</li>
+
+                    <li>✅ 403 → Forbidden</li>
+
+                    <li>✅ 404 → Not Found</li>
+
+                    <li>✅ 409 → Conflict</li>
+
+                    <li>✅ 422 → Validation Failed</li>
+
+                    <li>✅ 500 → Internal Server Error</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- nodemon setup -->

@@ -1,0 +1,631 @@
+<section id="CallbackHell" class="container my-5">
+            <div class="card shadow p-4">
+              <h2 class="text-primary mb-4">
+                Callback &amp; Callback Hell (Quick Notes)
+              </h2>
+
+              <!-- 1. What is Callback -->
+              <h5>1. What is Callback?</h5>
+              <p>
+                A <strong>callback function</strong> is a function passed as an
+                argument to another function and executed later.
+              </p>
+
+              <!-- Example -->
+              <pre class="bg-light p-3 rounded">// function greet(name, fun){
+//     console.log("hello: " + name)
+//     fun()
+// }
+
+// function callme(){
+//     console.log("i am callbackfunction")
+// }
+
+// greet("sainath", callme)
+    </pre>
+
+              <!-- 2. Callback Hell -->
+              <h5 class="mt-4">2. What is Callback Hell?</h5>
+              <p>
+                Callback Hell happens when multiple callbacks are nested inside
+                each other, making code hard to read and maintain.
+              </p>
+
+              <!-- Example -->
+              <pre class="bg-light p-3 rounded">// const fs = require("fs")
+
+// fs.readFile("data1.txt","utf8",(error,data1)=&gt;{
+//     fs.readFile("data2.txt","utf8",(error,data2)=&gt;{
+//         fs.readFile("data3.txt","utf8",(error,data3)=&gt;{
+//             console.log(data1, data2, data3)
+//         })
+//     })
+// })
+    </pre>
+
+              <!-- 3. Avoid Callback Hell -->
+              <h5 class="mt-4">3. How to Avoid Callback Hell?</h5>
+              <ul>
+                <li>Use <strong>Promises</strong></li>
+                <li>Use <strong>Async/Await</strong></li>
+                <li>Split code into reusable functions</li>
+              </ul>
+
+              <!-- Example -->
+              <pre class="bg-light p-3 rounded">// const fs = require("fs")
+
+// const readMultipleFiledata = async () =&gt; {
+//   try {
+//     const data1 = await fs.readFileSync("data1.txt","utf8")
+//     const data2 = await fs.readFileSync("data2.txt","utf8")
+//     const data3 = await fs.readFileSync("data3.txt","utf8")
+
+//     console.log({ data1, data2, data3 })
+//   } catch (error) {
+//     console.log("Error:", error)
+//   }
+// }
+
+// readMultipleFiledata()
+    </pre>
+
+              <!-- 4. Layman Example -->
+              <h5 class="mt-4">4. Layman Example</h5>
+              <p>Imagine ordering food:</p>
+              <ul>
+                <li>You order → restaurant prepares → delivery comes</li>
+                <li>Each step depends on previous → like callbacks</li>
+                <li>If too many steps → confusion = callback hell</li>
+              </ul>
+
+              <!-- 5. Tricky Interview Questions -->
+              <h5 class="mt-4">5. Tricky Interview Questions</h5>
+
+              <div class="accordion" id="callbackInterview">
+                <!-- Q1 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                      Q1. What is a callback function?
+                    </button>
+                  </h2>
+
+                  <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+                      <p>
+                        A callback is a function passed as an argument to
+                        another function. It is executed after a particular task
+                        is completed.
+                      </p>
+
+                      <strong>Example:</strong>
+                      <p>
+                        <code>greet("Sainath", callMe)</code> passes
+                        <code>callMe()</code> as a callback to execute later.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                      Q2. Why do we use callbacks?
+                    </button>
+                  </h2>
+
+                  <div id="q2" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <ul>
+                        <li>To execute code after another task finishes.</li>
+                        <li>Used in asynchronous operations.</li>
+                        <li>
+                          Common with file handling, API calls and database
+                          operations.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                      Q3. What is Callback Hell?
+                    </button>
+                  </h2>
+
+                  <div id="q3" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <p>
+                        Callback Hell occurs when callbacks are nested inside
+                        multiple callbacks, making the code difficult to read,
+                        debug and maintain.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                      Q4. Why is Callback Hell considered a problem?
+                    </button>
+                  </h2>
+
+                  <div id="q4" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <ul>
+                        <li>Hard to read.</li>
+                        <li>Difficult to debug.</li>
+                        <li>Error handling becomes complicated.</li>
+                        <li>Code maintenance becomes difficult.</li>
+                        <li>Creates deeply nested code (Pyramid of Doom).</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                      Q5. How do you avoid Callback Hell?
+                    </button>
+                  </h2>
+
+                  <div id="q5" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <ul>
+                        <li>Promises</li>
+                        <li>Async/Await</li>
+                        <li>Breaking code into reusable functions</li>
+                        <li>
+                          Using Promise.all() when multiple async tasks can run
+                          together
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scenario 1 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q6">
+                      Scenario 1: Read 10 files one after another. Which
+                      approach would you use?
+                    </button>
+                  </h2>
+
+                  <div id="q6" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <p>
+                        I would avoid nested callbacks and use
+                        <strong>Promises with async/await</strong>. It keeps the
+                        code clean, readable and easier to maintain.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scenario 2 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q7">
+                      Scenario 2: You inherit a project full of nested
+                      callbacks. What will you do?
+                    </button>
+                  </h2>
+
+                  <div id="q7" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <ol>
+                        <li>Understand the existing flow.</li>
+                        <li>Convert callback functions into Promises.</li>
+                        <li>Replace nested callbacks with async/await.</li>
+                        <li>Add proper try/catch error handling.</li>
+                        <li>Test the functionality after refactoring.</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scenario 3 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q8">
+                      Scenario 3: Three independent APIs need to be called. Will
+                      you use callbacks?
+                    </button>
+                  </h2>
+
+                  <div id="q8" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <p>
+                        No. Since the APIs are independent, I would use
+                        <strong>Promise.all()</strong> so they execute in
+                        parallel, improving performance.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scenario 4 -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q9">
+                      Scenario 4: When are callbacks still useful?
+                    </button>
+                  </h2>
+
+                  <div id="q9" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <ul>
+                        <li>Event listeners</li>
+                        <li>Array methods (map, filter, reduce, forEach)</li>
+                        <li>Timer functions (setTimeout, setInterval)</li>
+                        <li>Some Node.js APIs that still use callbacks</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Follow-up -->
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q10">
+                      Follow-up: Can Callback Hell happen with Promises?
+                    </button>
+                  </h2>
+
+                  <div id="q10" class="accordion-collapse collapse" data-bs-parent="#callbackInterview">
+                    <div class="accordion-body">
+                      <strong>Answer:</strong>
+
+                      <p>
+                        Yes. If many <code>.then()</code> methods are chained or
+                        nested unnecessarily, the code can become difficult to
+                        read. Using <strong>async/await</strong> usually makes
+                        the code cleaner.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section class="container my-5">
+              <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                  <h2 class="mb-0">
+                    Callback Hell - Most Asked Code Level Interview Questions
+                  </h2>
+                </div>
+
+                <div class="card-body">
+                  <!-- Question 1 -->
+
+                  <div class="alert alert-primary">
+                    <h5>Question 1</h5>
+
+                    <p><strong>Predict the Output</strong></p>
+
+                    <pre class="bg-light p-3 rounded">function greet(name, callback){
+    console.log("Hello " + name);
+    callback();
+}
+
+function done(){
+    console.log("Welcome");
+}
+
+greet("Sainath", done);
+</pre>
+
+                    <strong>Answer</strong>
+
+                    <pre class="bg-dark text-white p-3 rounded">Hello Sainath
+Welcome
+</pre>
+
+                    <strong>Interviewer checks:</strong>
+
+                    <ul>
+                      <li>Do you understand callback execution?</li>
+                    </ul>
+                  </div>
+
+                  <!-- Question 2 -->
+
+                  <div class="alert alert-success">
+                    <h5>Question 2</h5>
+
+                    <p><strong>Find the Bug</strong></p>
+
+                    <pre class="bg-light p-3 rounded">function greet(name, callback){
+    console.log(name);
+}
+
+greet("John",()=&gt;{
+    console.log("Done");
+});
+</pre>
+
+                    <strong>Answer</strong>
+
+                    <p>Callback is passed but never executed.</p>
+
+                    <strong>Correct Code</strong>
+
+                    <pre class="bg-light p-3 rounded">function greet(name, callback){
+    console.log(name);
+    callback();
+}
+</pre>
+                  </div>
+
+                  <!-- Question 3 -->
+
+                  <div class="alert alert-warning">
+                    <h5>Question 3</h5>
+
+                    <p><strong>Complete the Missing Code</strong></p>
+
+                    <pre class="bg-light p-3 rounded">function add(a,b,callback){
+    // Missing code
+}
+
+add(10,20,(result)=&gt;{
+    console.log(result);
+});
+</pre>
+
+                    <strong>Expected Answer</strong>
+
+                    <pre class="bg-light p-3 rounded">callback(a+b);
+</pre>
+                  </div>
+
+                  <!-- Question 4 -->
+
+                  <div class="alert alert-danger">
+                    <h5>Question 4</h5>
+
+                    <p>
+                      <strong>Convert Callback Hell into Async/Await</strong>
+                    </p>
+
+                    <pre class="bg-light p-3 rounded">fs.readFile("a.txt","utf8",(err,data1)=&gt;{
+
+    fs.readFile("b.txt","utf8",(err,data2)=&gt;{
+
+        fs.readFile("c.txt","utf8",(err,data3)=&gt;{
+
+            console.log(data1,data2,data3);
+
+        });
+
+    });
+
+});
+</pre>
+
+                    <strong>Expected Answer</strong>
+
+                    <p>
+                      Use <code>fs/promises</code> with
+                      <code>async/await</code>.
+                    </p>
+                  </div>
+
+                  <!-- Question 5 -->
+
+                  <div class="alert alert-info">
+                    <h5>Question 5</h5>
+
+                    <p><strong>Where is Callback Hell?</strong></p>
+
+                    <pre class="bg-light p-3 rounded">login(user,()=&gt;{
+
+    getProfile(()=&gt;{
+
+        getOrders(()=&gt;{
+
+            getPayment(()=&gt;{
+
+                console.log("Completed");
+
+            });
+
+        });
+
+    });
+
+});
+</pre>
+
+                    <strong>Answer</strong>
+
+                    <p>
+                      This is callback hell because every callback is nested
+                      inside another callback.
+                    </p>
+                  </div>
+
+                  <!-- Question 6 -->
+
+                  <div class="alert alert-secondary">
+                    <h5>Question 6</h5>
+
+                    <p><strong>How would you improve this code?</strong></p>
+
+                    <pre class="bg-light p-3 rounded">fs.readFile("a.txt","utf8",(err,a)=&gt;{
+
+    if(err){
+        console.log(err);
+        return;
+    }
+
+    fs.readFile("b.txt","utf8",(err,b)=&gt;{
+
+        if(err){
+            console.log(err);
+            return;
+        }
+
+        console.log(a,b);
+
+    });
+
+});
+</pre>
+
+                    <strong>Answer</strong>
+
+                    <ul>
+                      <li>Convert to Promise.</li>
+
+                      <li>Use async/await.</li>
+
+                      <li>Use try/catch.</li>
+
+                      <li>Improve readability.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Question 7 -->
+
+                  <div class="alert alert-dark text-white">
+                    <h5>Question 7</h5>
+
+                    <p>
+                      <strong>How can these three files be read faster?</strong>
+                    </p>
+
+                    <pre class="bg-light text-dark p-3 rounded">await readFile("a.txt");
+await readFile("b.txt");
+await readFile("c.txt");
+</pre>
+
+                    <strong>Answer</strong>
+
+                    <p>
+                      If files are independent, use <code>Promise.all()</code>.
+                    </p>
+
+                    <pre class="bg-light text-dark p-3 rounded">const [a,b,c]=await Promise.all([
+    readFile("a.txt"),
+    readFile("b.txt"),
+    readFile("c.txt")
+]);
+</pre>
+                  </div>
+
+                  <!-- Question 8 -->
+
+                  <div class="alert alert-primary">
+                    <h5>Question 8</h5>
+
+                    <p><strong>Fix the Error Handling</strong></p>
+
+                    <pre class="bg-light p-3 rounded">fs.readFile("a.txt","utf8",(err,data)=&gt;{
+
+    console.log(data);
+
+});
+</pre>
+
+                    <strong>Answer</strong>
+
+                    <pre class="bg-light p-3 rounded">fs.readFile("a.txt","utf8",(err,data)=&gt;{
+
+    if(err){
+
+        console.log(err);
+
+        return;
+
+    }
+
+    console.log(data);
+
+});
+</pre>
+                  </div>
+
+                  <!-- Question 9 -->
+
+                  <div class="alert alert-success">
+                    <h5>Question 9</h5>
+
+                    <p>
+                      <strong>Write a callback function that executes after 3
+                        seconds.</strong>
+                    </p>
+
+                    <strong>Expected Code</strong>
+
+                    <pre class="bg-light p-3 rounded">function greet(callback){
+
+    setTimeout(()=&gt;{
+
+        callback();
+
+    },3000);
+
+}
+
+greet(()=&gt;{
+
+    console.log("Finished");
+
+});
+</pre>
+                  </div>
+
+                  <!-- Question 10 -->
+
+                  <div class="alert alert-warning">
+                    <h5>Question 10</h5>
+
+                    <p>
+                      <strong>Read 5 files. Stop immediately if any file throws an
+                        error.</strong>
+                    </p>
+
+                    <strong>Expected Answer</strong>
+
+                    <ul>
+                      <li>Use async/await.</li>
+
+                      <li>Wrap inside try/catch.</li>
+
+                      <li>Throw the error immediately.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+          <hr>

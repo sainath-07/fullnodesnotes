@@ -1,0 +1,540 @@
+<section id="Moudles_and_types">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2>5. Node.js Modules</h2>
+              </div>
+              <div class="card-body">
+                <div class="alert alert-info">
+                  <b>Simple Definition:</b> A module is a reusable JavaScript
+                  file. We write code once and use it many times.
+                </div>
+
+                <h3>Types of Node.js Modules</h3>
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>S.No</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Built-in Modules</td>
+                      <td>Already provided by Node.js.</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Local Modules</td>
+                      <td>Created by us inside the project.</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Third-Party Modules</td>
+                      <td>Installed from npm.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h3>Built-in Modules</h3>
+                <p>
+                  These modules come with Node.js. No installation is needed.
+                </p>
+
+                <table class="table table-striped table-bordered">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Module</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>os</td>
+                      <td>System information</td>
+                    </tr>
+                    <tr>
+                      <td>fs</td>
+                      <td>Read and write files</td>
+                    </tr>
+                    <tr>
+                      <td>path</td>
+                      <td>Work with file paths</td>
+                    </tr>
+                    <tr>
+                      <td>http</td>
+                      <td>Create web servers</td>
+                    </tr>
+                    <tr>
+                      <td>https</td>
+                      <td>Create secure web servers</td>
+                    </tr>
+                    <tr>
+                      <td>events</td>
+                      <td>Handle events</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>OS Module</h4>
+                <pre class="bg-dark text-white p-3 rounded"><code>const os = require('os');
+
+console.log(os.platform());
+console.log(os.arch());
+console.log(os.hostname());
+console.log(os.freemem());
+console.log(os.totalmem());</code></pre>
+
+                <h4>FS Module</h4>
+                <pre class="bg-dark text-white p-3 rounded"><code>const fs = require('fs');
+
+fs.writeFileSync('demo.txt','Hello Node.js');
+
+const data = fs.readFileSync('demo.txt','utf8');
+
+console.log(data);</code></pre>
+
+                <h4>HTTP Module</h4>
+                <pre class="bg-dark text-white p-3 rounded"><code>const http = require('http');
+
+const server = http.createServer((req,res)=&gt;{
+  res.end("Hello World");
+});
+
+server.listen(3000);</code></pre>
+
+                <h4>Path Module</h4>
+                <pre class="bg-dark text-white p-3 rounded"><code>const path = require('path');
+
+console.log(path.basename('/users/app/index.js'));
+console.log(path.extname('index.js'));</code></pre>
+
+                <hr>
+
+                <h3>Local Modules</h3>
+                <p>
+                  Local modules are files created by us for code reusability.
+                </p>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>// calculator.js
+function add(a,b){
+ return a+b;
+}
+module.exports = add;</code></pre>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>// app.js
+const add = require('./calculator');
+console.log(add(10,20));</code></pre>
+
+                <hr>
+
+                <h3>Third-Party Modules</h3>
+                <p>
+                  Third-party modules are developed by other developers and
+                  installed using npm.
+                </p>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>npm install express</code></pre>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>const express = require('express');
+const app = express();</code></pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-success">
+                    <tr>
+                      <th>Package</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>express</td>
+                      <td>Create APIs</td>
+                    </tr>
+                    <tr>
+                      <td>mongoose</td>
+                      <td>MongoDB</td>
+                    </tr>
+                    <tr>
+                      <td>dotenv</td>
+                      <td>Environment variables</td>
+                    </tr>
+                    <tr>
+                      <td>bcrypt</td>
+                      <td>Password hashing</td>
+                    </tr>
+                    <tr>
+                      <td>jsonwebtoken</td>
+                      <td>JWT Authentication</td>
+                    </tr>
+                    <tr>
+                      <td>axios</td>
+                      <td>HTTP Requests</td>
+                    </tr>
+                    <tr>
+                      <td>nodemon</td>
+                      <td>Auto restart server</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h3>Comparison</h3>
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Built-in</th>
+                      <th>Local</th>
+                      <th>Third-Party</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Comes with Node.js</td>
+                      <td>Created by developer</td>
+                      <td>Installed using npm</td>
+                    </tr>
+                    <tr>
+                      <td>No install</td>
+                      <td>No install</td>
+                      <td>npm install required</td>
+                    </tr>
+                    <tr>
+                      <td>require('fs')</td>
+                      <td>require('./file')</td>
+                      <td>require('express')</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="card border-success">
+                  <div class="card-header bg-success text-white">
+                    Quick Revision
+                  </div>
+                  <div class="card-body">
+                    <ul>
+                      <li>Modules help reuse code.</li>
+                      <li>Three types: Built-in, Local, Third-Party.</li>
+                      <li>Use require() to import modules.</li>
+                      <li>Third-party modules are installed using npm.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- file system -->
+
+          <section id="fs-introduction" class="mb-5">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">6. Node.js File System (fs) Module</h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Introduction -->
+
+                <div class="alert alert-info">
+                  <h4 class="mb-3">What is the File System (fs) Module?</h4>
+
+                  <p class="mb-2">
+                    The <strong>fs (File System)</strong> module is a
+                    <strong>built-in Node.js module</strong> that allows your
+                    application to interact with files and folders on your
+                    computer.
+                  </p>
+
+                  <p class="mb-0">
+                    It provides methods to
+                    <strong>create, read, write, update, rename, delete</strong>
+                    and manage files and directories.
+                  </p>
+                </div>
+
+                <!-- Simple Explanation -->
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <h4 class="text-primary">Simple Explanation</h4>
+
+                    <p>
+                      Imagine your computer is like a big cupboard filled with
+                      books and folders.
+                    </p>
+
+                    <p>
+                      The <strong>fs module</strong> is like a helper that
+                      allows your Node.js application to open that cupboard and
+                      work with the files inside it.
+                    </p>
+
+                    <ul>
+                      <li>📖 Read files</li>
+
+                      <li>✍️ Write data into files</li>
+
+                      <li>➕ Add new content to files</li>
+
+                      <li>✏️ Rename files</li>
+
+                      <li>🗑️ Delete files</li>
+
+                      <li>📁 Create folders</li>
+
+                      <li>❌ Delete folders</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Import -->
+
+                <h3 class="text-primary">How to Import the fs Module?</h3>
+
+                <p>
+                  Since <strong>fs</strong> is a built-in module, we do not need
+                  to install it using npm.
+                </p>
+
+                <pre class="bg-dark text-white rounded p-3"><code>const fs = require("fs");</code></pre>
+
+                <div class="alert alert-success">
+                  <strong>Interview Point:</strong>
+
+                  <p class="mb-0 mt-2">
+                    No installation is required because the fs module comes with
+                    Node.js.
+                  </p>
+                </div>
+
+                <hr>
+
+                <!-- Why -->
+
+                <h3 class="text-primary">Why Do We Need the fs Module?</h3>
+
+                <p>
+                  Without the <strong>fs module</strong>, a Node.js application
+                  cannot access files stored on your computer.
+                </p>
+
+                <p>
+                  Whenever our application needs to work with files or folders,
+                  we use the fs module.
+                </p>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="card border-primary mb-3">
+                      <div class="card-body">
+                        <h5>Common Uses</h5>
+
+                        <ul class="mb-0">
+                          <li>Read configuration files</li>
+
+                          <li>Save user data</li>
+
+                          <li>Generate log files</li>
+
+                          <li>Create reports</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="card border-success mb-3">
+                      <div class="card-body">
+                        <h5>More Uses</h5>
+
+                        <ul class="mb-0">
+                          <li>Upload files</li>
+
+                          <li>Read JSON files</li>
+
+                          <li>Manage folders</li>
+
+                          <li>Store application data</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Real World -->
+
+                <h3 class="text-primary">Real-World Examples</h3>
+
+                <table class="table table-bordered table-striped">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Application</th>
+
+                      <th>How fs Module is Used</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Blog Website</td>
+
+                      <td>Save uploaded images.</td>
+                    </tr>
+
+                    <tr>
+                      <td>E-Commerce Website</td>
+
+                      <td>Generate invoices and reports.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Banking Application</td>
+
+                      <td>Store transaction logs.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Chat Application</td>
+
+                      <td>Save chat history.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Configuration Files</td>
+
+                      <td>Read application settings.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Methods -->
+
+                <h3 class="text-primary">What Can the fs Module Do?</h3>
+
+                <table class="table table-bordered">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Operation</th>
+
+                      <th>Example Method</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Read File</td>
+
+                      <td><code>readFile()</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Create / Write File</td>
+
+                      <td><code>writeFile()</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Append Data</td>
+
+                      <td><code>appendFile()</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Rename File</td>
+
+                      <td><code>rename()</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Delete File</td>
+
+                      <td><code>unlink()</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Create Folder</td>
+
+                      <td><code>mkdir()</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Delete Folder</td>
+
+                      <td><code>rmdir()</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Interview -->
+
+                <h3 class="text-primary">Interview Answer</h3>
+
+                <div class="alert alert-warning">
+                  <strong>Q: What is the fs module?</strong>
+
+                  <p class="mb-0 mt-2">
+                    The <strong>fs (File System)</strong> module is a built-in
+                    Node.js module used to interact with files and folders. It
+                    provides methods to create, read, write, update, rename and
+                    delete files and directories. Since it is built into
+                    Node.js, no installation is required.
+                  </p>
+                </div>
+
+                <hr>
+
+                <!-- Quick Revision -->
+
+                <div class="card border-success">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Quick Revision</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>
+                        ✅ <strong>fs</strong> stands for
+                        <strong>File System</strong>.
+                      </li>
+
+                      <li>
+                        ✅ It is a <strong>built-in Node.js module</strong>.
+                      </li>
+
+                      <li>✅ No installation is required.</li>
+
+                      <li>
+                        ✅ Import using <code>const fs = require("fs")</code>.
+                      </li>
+
+                      <li>✅ Used to work with files and folders.</li>
+
+                      <li>
+                        ✅ Can create, read, write, update, rename and delete
+                        files.
+                      </li>
+
+                      <li>
+                        ✅ Supports both <strong>Asynchronous</strong> and
+                        <strong>Synchronous</strong> methods.
+                      </li>
+
+                      <li>
+                        ✅ Asynchronous methods are preferred in production
+                        because they do not block the Event Loop.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>

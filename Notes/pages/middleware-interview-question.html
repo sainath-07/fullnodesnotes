@@ -1,0 +1,546 @@
+<section id="middleware-interview-question">
+            <div class="container py-4">
+              <div class="card shadow">
+                <div class="card-body">
+                  <h1 class="text-primary">
+                    Express.js Middleware Coding Interview Handbook - Part 1
+                  </h1>
+                  <p class="lead">
+                    Top 10 Real Coding-Based Interview Questions
+                  </p>
+                  <div class="alert alert-info">
+                    Try to predict the output before reading the answer.
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 1: Middleware execution order</h4>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict the console
+                        output.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+  console.log("Middleware");
+  next();
+});
+
+app.get("/",(req,res)=&gt;{
+  console.log("Route");
+  res.send("Home");
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Middleware
+Route</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Application middleware
+                        runs before the matching route handler.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 2: Missing next()</h4>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What happens when
+                        '/' is requested?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+ console.log("A");
+});
+app.get("/",(req,res)=&gt;res.send("Home"));</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Browser keeps loading.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Neither next() nor a
+                        response is sent.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 3: Multiple middleware</h4>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict the output.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{console.log("1");next();});
+app.use((req,res,next)=&gt;{console.log("2");next();});
+app.get("/",(req,res)=&gt;{console.log("3");res.send("OK");});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">1
+2
+3</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Middleware execute in
+                        registration order.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 4: Response then next</h4>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Is this code
+                        correct?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+ res.send("Done");
+ next();
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">No.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Calling next() after
+                        sending a response may cause 'headers already
+                        sent'.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 5: Route middleware</h4>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict output for
+                        GET /admin.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>const auth=(req,res,next)=&gt;{
+ console.log("Auth");
+ next();
+};
+app.get("/admin",auth,(req,res)=&gt;res.send("Admin"));</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Auth</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Route middleware runs only
+                        for that route.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 6: app.use path</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What prints for GET
+                        / ?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use("/admin",(req,res,next)=&gt;{console.log("MW");next();});
+app.get("/",(req,res)=&gt;res.send("Home"));
+app.get("/admin",(req,res)=&gt;res.send("Admin"));</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Nothing</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Path middleware only
+                        matches /admin.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 7: Middleware after route</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Will Logger execute
+                        for '/'?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.get("/",(req,res)=&gt;res.send("Home"));
+app.use((req,res,next)=&gt;{console.log("Logger");next();});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">No.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> The route already handled
+                        the request.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 8: express.json</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why is req.body
+                        undefined?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.post("/user",(req,res)=&gt;{
+ console.log(req.body);
+ res.send("OK");
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">express.json() is missing.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Register
+                        app.use(express.json()) before routes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 9: 404 middleware</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Find the bug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.get("/",home);
+app.use((req,res)=&gt;res.status(404).send("404"));
+app.get("/about",about);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">/about never executes.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> 404 middleware must be
+                        registered last.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 10: Error middleware</h4>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What response is
+                        sent?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.get("/",()=&gt;{throw new Error("DB Error");});
+app.use((err,req,res,next)=&gt;{
+ res.status(500).send(err.message);
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">HTTP 500 with 'DB Error'.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Middleware with (err, req,
+                        res, next) handles runtime errors.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="container py-4">
+              <div class="card shadow">
+                <div class="card-body">
+                  <h1 class="text-primary">
+                    Express.js Middleware Coding Interview Handbook - Part 2
+                  </h1>
+                  <p class="lead">Intermediate &amp; Product-Based Scenarios</p>
+                  <div class="alert alert-info">
+                    Predict the output or identify the bug before reading the
+                    answer.
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 11: Async authentication middleware</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What happens if ok
+                        is false?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use(async (req,res,next)=&gt;{
+ const ok=true;
+ if(ok) next();
+ else res.sendStatus(401);
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Returns 401 Unauthorized.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Middleware ends the
+                        request without reaching routes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 12: next(err)</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Which middleware
+                        executes next?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.get("/",(req,res,next)=&gt;{
+ next(new Error("DB Failed"));
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Error-handling middleware.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> next(err) skips normal
+                        middleware.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 13: Two route middleware</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Execution order?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.get("/admin",logger,auth,(req,res)=&gt;res.send("Admin"));</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">logger → auth → route</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Route middleware runs left
+                        to right.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 14: Router middleware</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Will auth run for
+                        /admin/users?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>router.use(auth);
+router.get("/users",handler);
+app.use("/admin",router);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Yes.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> router.use() applies to
+                        every router endpoint.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 15: Modify request</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What can the route
+                        access?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+ req.user={role:"admin"};
+ next();
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">req.user</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Middleware can enrich the
+                        request object.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 16: Response already sent</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Does the route
+                        execute?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+ res.send("Done");
+});
+app.get("/",handler);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">No.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Response lifecycle ends
+                        after res.send().
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 17: Header middleware</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Purpose?</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+ res.setHeader("X-App","Demo");
+ next();
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Attach common headers.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Useful for security and
+                        metadata.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 18: Block POST</h4>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What requests are
+                        blocked?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+ if(req.method==="POST") return res.send("Blocked");
+ next();
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">POST requests.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Checks req.method before
+                        routing.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 19: Request timer</h4>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What is logged?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{
+ const s=Date.now();
+ res.on("finish",()=&gt;console.log(Date.now()-s));
+ next();
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Request duration.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Measures response time.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h4>Question 20: Error middleware signature</h4>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why four
+                        parameters?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((err,req,res,next)=&gt;{
+ console.error(err.message);
+ res.status(500).send("Error");
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer</strong>
+                        <pre class="mb-0">Express identifies it as error middleware.</pre>
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> The signature
+                        distinguishes it from normal middleware.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- difference between get and use method -->

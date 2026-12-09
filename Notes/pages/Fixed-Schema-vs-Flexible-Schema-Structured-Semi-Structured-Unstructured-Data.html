@@ -1,0 +1,390 @@
+<section id="Fixed Schema vs Flexible Schema | Structured, Semi-Structured &amp; Unstructured Data" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Fixed Schema vs Flexible Schema | Structured, Semi-Structured
+                  &amp; Unstructured Data
+                </h2>
+
+                <!-- Schema -->
+                <div class="mb-4">
+                  <h4>What is a Schema?</h4>
+
+                  <p>
+                    A <strong>Schema</strong> is the structure or blueprint of a
+                    database. It defines what fields (columns) a record should
+                    contain and what type of data can be stored.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>Layman Example:</strong><br>
+                    Think of a <strong>school admission form</strong>. Every
+                    student must fill the same fields like
+                    <strong>Name, Age, Class, Phone Number</strong>. This
+                    predefined format is called a <strong>Schema</strong>.
+                  </div>
+                </div>
+
+                <!-- Fixed Schema -->
+                <div class="mb-4">
+                  <h4>1. Fixed Schema (SQL Databases)</h4>
+
+                  <p>
+                    In a <strong>Fixed Schema</strong>, every record must have
+                    the same columns. You cannot store extra fields unless you
+                    modify the table structure.
+                  </p>
+
+                  <div class="alert alert-success">
+                    <strong>Interview Answer:</strong><br>
+                    Fixed Schema means every row follows the same predefined
+                    structure.
+                  </div>
+
+                  <h5 class="mt-3">Database Example</h5>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>Students Table
+
+-----------------------------------------------------
+ID | Name     | Age | Course
+-----------------------------------------------------
+1  | Sainath  | 24  | React
+2  | Rohith   | 23  | Java
+3  | Venu     | 25  | Python
+-----------------------------------------------------</code></pre>
+
+                  <div class="alert alert-warning">
+                    You <strong>cannot</strong> suddenly add a new field like
+                    <strong>Skills</strong> to only one student. First, you must
+                    alter the table.
+                  </div>
+                </div>
+
+                <!-- Flexible Schema -->
+                <div class="mb-4">
+                  <h4>2. Flexible Schema (MongoDB)</h4>
+
+                  <p>
+                    In a <strong>Flexible Schema</strong>, each document can
+                    have different fields. You don't need to define all fields
+                    in advance.
+                  </p>
+
+                  <div class="alert alert-success">
+                    <strong>Interview Answer:</strong><br>
+                    Flexible Schema allows different documents to have different
+                    fields.
+                  </div>
+
+                  <h5 class="mt-3">MongoDB Example</h5>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>// Document 1
+
+{
+    "name":"Sainath",
+    "age":24,
+    "course":"React"
+}
+
+// Document 2
+
+{
+    "name":"Rohith",
+    "age":23,
+    "course":"Java",
+    "skills":["Spring Boot","MySQL"]
+}
+
+// Document 3
+
+{
+    "name":"Venu",
+    "email":"venu@gmail.com"
+}</code></pre>
+
+                  <div class="alert alert-info">
+                    Every document can contain different fields. MongoDB does
+                    not require all documents to have the same structure.
+                  </div>
+                </div>
+
+                <!-- Structured Data -->
+                <div class="mb-4">
+                  <h4>3. Structured Data</h4>
+
+                  <p>
+                    Structured data has a fixed format and is stored in rows and
+                    columns.
+                  </p>
+
+                  <div class="alert alert-primary">
+                    <strong>Layman Example:</strong><br>
+                    An Excel sheet where every employee has the same columns:
+                    Name, Salary, Department.
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>Employees Table
+
+--------------------------------------------
+ID | Name | Salary | Department
+--------------------------------------------
+1  | Ram  | 50000  | HR
+2  | Ravi | 60000  | IT
+--------------------------------------------</code></pre>
+                </div>
+
+                <!-- Semi Structured -->
+                <div class="mb-4">
+                  <h4>4. Semi-Structured Data</h4>
+
+                  <p>
+                    Semi-structured data does not follow a strict table format,
+                    but it still has an organized structure using keys and
+                    values.
+                  </p>
+
+                  <div class="alert alert-primary">
+                    <strong>Layman Example:</strong><br>
+                    Student records where one student has extra information like
+                    skills or hobbies, while another doesn't.
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>{
+    "name":"Sainath",
+    "course":"React",
+    "skills":[
+        "JavaScript",
+        "Node.js"
+    ]
+}</code></pre>
+
+                  <p class="mt-3">
+                    JSON, XML and MongoDB documents are examples of
+                    Semi-Structured Data.
+                  </p>
+                </div>
+
+                <!-- Unstructured -->
+                <div class="mb-4">
+                  <h4>5. Unstructured Data</h4>
+
+                  <p>Unstructured data has no predefined format or schema.</p>
+
+                  <div class="alert alert-primary">
+                    <strong>Layman Example:</strong><br>
+                    Photos, videos, PDF files, audio files, emails and social
+                    media posts.
+                  </div>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Examples</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>📷 Images</td>
+                      </tr>
+
+                      <tr>
+                        <td>🎥 Videos</td>
+                      </tr>
+
+                      <tr>
+                        <td>🎵 Audio Files</td>
+                      </tr>
+
+                      <tr>
+                        <td>📄 PDF Documents</td>
+                      </tr>
+
+                      <tr>
+                        <td>📧 Emails</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Comparison -->
+                <div class="mb-4">
+                  <h4>Quick Comparison</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Feature</th>
+                        <th>Fixed Schema</th>
+                        <th>Flexible Schema</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Structure</td>
+                        <td>Same for every row</td>
+                        <td>Can vary for each document</td>
+                      </tr>
+
+                      <tr>
+                        <td>Easy to Modify</td>
+                        <td>❌ No</td>
+                        <td>✅ Yes</td>
+                      </tr>
+
+                      <tr>
+                        <td>Database</td>
+                        <td>MySQL, PostgreSQL</td>
+                        <td>MongoDB</td>
+                      </tr>
+
+                      <tr>
+                        <td>Best For</td>
+                        <td>Banking, ERP</td>
+                        <td>Social Media, E-commerce</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Data Types -->
+                <div class="mb-4">
+                  <h4>Structured vs Semi-Structured vs Unstructured</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Type</th>
+                        <th>Structure</th>
+                        <th>Example</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Structured</td>
+
+                        <td>Fixed rows &amp; columns</td>
+
+                        <td>MySQL Table</td>
+                      </tr>
+
+                      <tr>
+                        <td>Semi-Structured</td>
+
+                        <td>JSON / BSON Documents</td>
+
+                        <td>MongoDB Document</td>
+                      </tr>
+
+                      <tr>
+                        <td>Unstructured</td>
+
+                        <td>No fixed format</td>
+
+                        <td>Images, Videos, PDFs</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Interview -->
+                <div class="alert alert-warning">
+                  <h4>Interview Quick Answers</h4>
+
+                  <table class="table table-bordered mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Question</th>
+                        <th>Short Answer</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>What is Schema?</td>
+
+                        <td>A blueprint that defines how data is stored.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What is Fixed Schema?</td>
+
+                        <td>Every record must follow the same structure.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What is Flexible Schema?</td>
+
+                        <td>Each document can have different fields.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Which database uses Fixed Schema?</td>
+
+                        <td>MySQL, PostgreSQL.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Which database uses Flexible Schema?</td>
+
+                        <td>MongoDB.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What is Structured Data?</td>
+
+                        <td>Data stored in rows and columns.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What is Semi-Structured Data?</td>
+
+                        <td>
+                          Data organized with keys and values but without a
+                          fixed schema.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>What is Unstructured Data?</td>
+
+                        <td>
+                          Data without any predefined format, such as images and
+                          videos.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- One Minute Revision -->
+                <div class="alert alert-success mt-4">
+                  <h4>One Minute Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>✔ Schema = Blueprint of a database.</li>
+
+                    <li>✔ Fixed Schema → Same columns for every record.</li>
+
+                    <li>
+                      ✔ Flexible Schema → Documents can have different fields.
+                    </li>
+
+                    <li>✔ Structured Data → Tables (SQL).</li>
+
+                    <li>✔ Semi-Structured Data → JSON/BSON (MongoDB).</li>
+
+                    <li>✔ Unstructured Data → Images, Videos, PDFs.</li>
+
+                    <li>
+                      ✔ MongoDB supports flexible schema using BSON documents.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- mongodb installation steps -->

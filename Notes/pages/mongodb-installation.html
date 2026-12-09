@@ -1,0 +1,337 @@
+<section id="mongodb-installation" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  MongoDB Installation &amp; Community vs Enterprise - Interview
+                  Quick Revision
+                </h2>
+
+                <!-- Community vs Enterprise -->
+                <div class="mb-4">
+                  <h4>MongoDB Community vs Enterprise</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>MongoDB Community</th>
+                        <th>MongoDB Enterprise</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Free and Open Source.</td>
+                        <td>Paid Version.</td>
+                      </tr>
+
+                      <tr>
+                        <td>
+                          Suitable for learning and small to medium projects.
+                        </td>
+                        <td>Suitable for large enterprise applications.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Basic security features.</td>
+                        <td>
+                          Advanced security, monitoring and management tools.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Community support.</td>
+                        <td>Official MongoDB support.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="alert alert-info">
+                    <strong>Interview Answer:</strong><br>
+                    MongoDB Community is the free version, whereas MongoDB
+                    Enterprise is the paid version with advanced security,
+                    monitoring, and official support.
+                  </div>
+                </div>
+
+                <!-- Installation -->
+                <div class="mb-4">
+                  <h4>MongoDB Installation (Windows)</h4>
+
+                  <ol class="list-group list-group-numbered">
+                    <li class="list-group-item">
+                      Search for
+                      <strong>"Install MongoDB Community Edition"</strong>.
+                    </li>
+
+                    <li class="list-group-item">
+                      Download the
+                      <strong>msiexec.exe</strong> installer.
+                    </li>
+
+                    <li class="list-group-item">
+                      Run the installer and complete the installation.
+                    </li>
+
+                    <li class="list-group-item">
+                      Search for
+                      <strong>"Install MongoDB Compass"</strong>.
+                    </li>
+
+                    <li class="list-group-item">
+                      Download and install MongoDB Compass.
+                    </li>
+                  </ol>
+                </div>
+
+                <!-- Components -->
+                <div class="mb-4">
+                  <h4>What Gets Installed?</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Component</th>
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><strong>MongoDB Server</strong></td>
+
+                        <td>Stores the actual database and documents.</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>MongoDB Shell (mongosh)</strong></td>
+
+                        <td>
+                          Command-line interface used to execute MongoDB
+                          commands.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>MongoDB Compass</strong></td>
+
+                        <td>GUI tool to manage MongoDB databases visually.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Layman -->
+                <div class="mb-4">
+                  <h4>Easy Understanding (Layman Example)</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Component</th>
+                        <th>Real Life Example</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>MongoDB Server</td>
+
+                        <td>🏦 A warehouse where all your data is stored.</td>
+                      </tr>
+
+                      <tr>
+                        <td>MongoDB Shell (mongosh)</td>
+
+                        <td>
+                          ⌨️ A keyboard used to communicate with the warehouse.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>MongoDB Compass</td>
+
+                        <td>
+                          🖥️ A dashboard where you can visually view and manage
+                          your data.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Mongosh -->
+                <div class="mb-4">
+                  <h4>How to Check Whether MongoDB is Running?</h4>
+
+                  <p>Open <strong>Command Prompt</strong> and type:</p>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>mongosh</code></pre>
+
+                  <div class="alert alert-success">
+                    If MongoDB is installed and the server is running, it will
+                    connect to the local MongoDB database successfully.
+                  </div>
+                </div>
+
+                <!-- What happens -->
+                <div class="mb-4">
+                  <h4>What Happens When We Run <code>mongosh</code>?</h4>
+
+                  <ol class="list-group list-group-numbered">
+                    <li class="list-group-item">
+                      <strong>mongosh</strong> starts the MongoDB Shell.
+                    </li>
+
+                    <li class="list-group-item">
+                      It tries to connect to the MongoDB Server running on your
+                      computer.
+                    </li>
+
+                    <li class="list-group-item">
+                      By default, it connects to:
+                      <code>mongodb://127.0.0.1:27017</code>
+                    </li>
+
+                    <li class="list-group-item">
+                      After connecting, you can execute MongoDB commands like
+                      <code>show dbs</code>, <code>use companyDB</code>,
+                      <code>db.students.find()</code>, etc.
+                    </li>
+                  </ol>
+                </div>
+
+                <!-- Example -->
+                <div class="mb-4">
+                  <h4>Example</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>C:\Users\Sainath&gt; mongosh
+
+Current Mongosh Log ID: 6856abcd1234
+
+Connecting to:
+mongodb://127.0.0.1:27017
+
+test&gt;</code></pre>
+
+                  <div class="alert alert-info">
+                    The <strong>test&gt;</strong> prompt means MongoDB Shell is
+                    connected successfully and is ready to execute commands.
+                  </div>
+                </div>
+
+                <!-- Mac -->
+                <div class="mb-4">
+                  <h4>MongoDB Installation (macOS)</h4>
+
+                  <div class="alert alert-warning">
+                    Refer to
+                    <strong>Mohit Decodes - Node.js Series (Video 56)</strong>
+                    for MongoDB installation on macOS.
+                  </div>
+                </div>
+
+                <!-- Interview -->
+                <div class="alert alert-warning">
+                  <h4>Interview Quick Answers</h4>
+
+                  <table class="table table-bordered mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Question</th>
+                        <th>Short Answer</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>What is MongoDB Community?</td>
+
+                        <td>The free and open-source version of MongoDB.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What is MongoDB Enterprise?</td>
+
+                        <td>
+                          The paid version with advanced security and official
+                          support.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>What is mongosh?</td>
+
+                        <td>The MongoDB Shell (command-line interface).</td>
+                      </tr>
+
+                      <tr>
+                        <td>What is MongoDB Compass?</td>
+
+                        <td>
+                          A graphical tool for managing MongoDB databases.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Where is actual data stored?</td>
+
+                        <td>Inside the MongoDB Server.</td>
+                      </tr>
+
+                      <tr>
+                        <td>How do you check MongoDB is running?</td>
+
+                        <td>
+                          Run <code>mongosh</code> in Command Prompt or
+                          Terminal.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Default MongoDB Port?</td>
+
+                        <td><code>27017</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>What happens when you run <code>mongosh</code>?</td>
+
+                        <td>
+                          It connects to the local MongoDB Server and opens the
+                          MongoDB Shell.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Revision -->
+                <div class="alert alert-success mt-4">
+                  <h4>One Minute Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>✔ Community = Free Version.</li>
+
+                    <li>✔ Enterprise = Paid Version.</li>
+
+                    <li>✔ MongoDB Server stores actual data.</li>
+
+                    <li>✔ mongosh = Command Line Interface.</li>
+
+                    <li>✔ MongoDB Compass = GUI Tool.</li>
+
+                    <li>✔ Run <code>mongosh</code> to connect to MongoDB.</li>
+
+                    <li>✔ Default MongoDB Port = <code>27017</code>.</li>
+
+                    <li>
+                      ✔ After connecting, you can execute MongoDB commands.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- mongodb basic commands -->

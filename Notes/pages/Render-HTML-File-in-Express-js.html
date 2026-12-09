@@ -1,0 +1,105 @@
+<section id="Render HTML File in Express.js" class="container my-5">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Render HTML File in Express.js
+                  <small class="fs-6">
+                    <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+
+                <!-- What is res.sendFile() -->
+                <div class="mb-4">
+                  <h4 class="text-success">
+                    1. What is <code>res.sendFile()</code>?
+                  </h4>
+
+                  <p>
+                    <code>res.sendFile()</code> is an Express.js response method
+                    used to send an HTML file (or any file) from the server to
+                    the client's browser.
+                  </p>
+
+                  <div class="alert alert-info mb-0">
+                    <strong>Interview Answer:</strong><br>
+                    We use <code>res.sendFile()</code> to send a complete file
+                    such as <code>index.html</code> from the server to the
+                    browser. The browser then renders the HTML page.
+                  </div>
+                </div>
+
+                <!-- Why use sendFile -->
+                <div class="mb-4">
+                  <h4 class="text-success">
+                    2. Why do we use <code>res.sendFile()</code>?
+                  </h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      ✔ Send HTML pages to the browser.
+                    </li>
+                    <li class="list-group-item">✔ Render static HTML files.</li>
+                    <li class="list-group-item">
+                      ✔ Send files like HTML, PDF, images, etc.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Used when serving pages without a template engine.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Example -->
+                <div class="mb-4">
+                  <h4 class="text-success">3. Example (ES Modules)</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const app = express();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.get("/", (req, res) =&gt; {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.listen(3000, () =&gt; {
+    console.log("Server running on port 3000");
+});</code></pre>
+                </div>
+
+                <!-- Folder Structure -->
+                <div class="mb-4">
+                  <h4 class="text-success">4. Project Structure</h4>
+
+                  <pre class="bg-light border p-3 rounded"><code>project/
+│
+├── index.js
+├── package.json
+└── index.html</code></pre>
+                </div>
+
+                <!-- Browser Output -->
+                <div class="mb-4">
+                  <h4 class="text-success">5. Browser Output</h4>
+
+                  <p>
+                    Visiting <code>http://localhost:3000/</code> will render the
+                    <code>index.html</code> page in the browser.
+                  </p>
+                </div>
+
+                <!-- Note -->
+                <div class="alert alert-warning">
+                  <strong>Note:</strong><br>
+                  We use <code>res.send()</code> to send text, JSON, or HTML
+                  strings, whereas <code>res.sendFile()</code> is used to send
+                  an actual file like <code>index.html</code>,
+                  <code>about.html</code>, PDFs, or images.
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

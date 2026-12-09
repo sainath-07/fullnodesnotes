@@ -1,0 +1,1688 @@
+<section id="jwt-express-crud" class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  🔐 JWT (JSON Web Token) - Complete Interview Notes
+                  <small class="fs-6">
+                    <a class="text-white" href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <!-- What is JWT -->
+
+                <div class="alert alert-info">
+                  <h3>1. What is JWT?</h3>
+
+                  <p>
+                    <strong>JWT (JSON Web Token)</strong> is a secure token used
+                    to identify a user after they log in successfully.
+                  </p>
+
+                  <p>
+                    Instead of asking the user to log in again for every
+                    request, the server gives the user a token. The user sends
+                    that token with every future request, and the server checks
+                    whether the token is valid.
+                  </p>
+
+                  <div class="alert alert-success mb-0">
+                    <strong>Interview Answer:</strong><br>
+                    JWT is a secure, compact token used for authentication and
+                    authorization in web and mobile applications.
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Real Life -->
+
+                <h3 class="text-primary">Real-Life Example</h3>
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <p>Imagine you enter a movie theater.</p>
+
+                    <ul>
+                      <li>You first buy a ticket.</li>
+
+                      <li>The ticket proves that you have already paid.</li>
+
+                      <li>
+                        Whenever someone asks, you simply show the ticket.
+                      </li>
+
+                      <li>You don't need to buy another ticket every time.</li>
+                    </ul>
+
+                    <p>Here,</p>
+
+                    <table class="table table-bordered">
+                      <tbody><tr>
+                        <th>Real World</th>
+                        <th>JWT World</th>
+                      </tr>
+
+                      <tr>
+                        <td>Movie Ticket</td>
+                        <td>JWT Token</td>
+                      </tr>
+
+                      <tr>
+                        <td>Security Guard</td>
+                        <td>Backend Server</td>
+                      </tr>
+
+                      <tr>
+                        <td>Person</td>
+                        <td>User</td>
+                      </tr>
+                    </tbody></table>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Why JWT -->
+
+                <h3 class="text-success">2. Why do we use JWT?</h3>
+
+                <p>
+                  Without JWT, the user would need to log in again for every
+                  request.
+                </p>
+
+                <div class="card bg-light">
+                  <div class="card-body">
+                    <h5>Problems Without JWT</h5>
+
+                    <ul>
+                      <li>User logs in.</li>
+
+                      <li>User opens Profile page.</li>
+
+                      <li>Server doesn't know who the user is.</li>
+
+                      <li>User has to log in again.</li>
+
+                      <li>This creates a poor user experience.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <br>
+
+                <h5>With JWT</h5>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">✔ User logs in only once.</li>
+
+                  <li class="list-group-item">✔ Server creates a JWT token.</li>
+
+                  <li class="list-group-item">✔ Client stores the token.</li>
+
+                  <li class="list-group-item">
+                    ✔ Every request sends the token.
+                  </li>
+
+                  <li class="list-group-item">✔ Server verifies the token.</li>
+
+                  <li class="list-group-item">
+                    ✔ User can access protected pages.
+                  </li>
+                </ul>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+
+                  JWT allows users to remain authenticated without logging in
+                  for every request.
+                </div>
+
+                <hr>
+
+                <!-- Advantages -->
+
+                <h3 class="text-primary">Advantages of JWT</h3>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Advantage</th>
+
+                      <th>Explanation</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Stateless</td>
+
+                      <td>No session data is stored on the server.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Fast</td>
+
+                      <td>Server only verifies the token.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Scalable</td>
+
+                      <td>Works well with multiple servers.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Secure</td>
+
+                      <td>Token is digitally signed.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Cross Platform</td>
+
+                      <td>Works for Web, Mobile and APIs.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Alternatives -->
+
+                <h3 class="text-danger">3. Alternatives to JWT</h3>
+
+                <table class="table table-bordered">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th>Method</th>
+
+                      <th>Description</th>
+
+                      <th>Used For</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>JWT</td>
+
+                      <td>Stateless authentication</td>
+
+                      <td>REST APIs, React, Angular, Mobile Apps</td>
+                    </tr>
+
+                    <tr>
+                      <td>Session Authentication</td>
+
+                      <td>Stores user session on server</td>
+
+                      <td>Traditional websites</td>
+                    </tr>
+
+                    <tr>
+                      <td>OAuth 2.0</td>
+
+                      <td>Third-party login</td>
+
+                      <td>Google Login, Facebook Login</td>
+                    </tr>
+
+                    <tr>
+                      <td>Passport.js</td>
+
+                      <td>Authentication middleware</td>
+
+                      <td>Supports JWT, Google, Facebook etc.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Cookie Authentication</td>
+
+                      <td>Stores authentication inside cookies</td>
+
+                      <td>Server rendered applications</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+
+                  JWT is preferred for REST APIs because it is stateless,
+                  scalable and easy to use with frontend frameworks.
+                </div>
+
+                <hr>
+
+                <!-- JWT Works -->
+
+                <h3 class="text-primary">4. How JWT Works?</h3>
+
+                <h5>Step-by-Step Flow</h5>
+
+                <pre class="bg-dark text-white p-3 rounded">             USER
+
+               │
+
+               ▼
+
+        Login Request
+
+(email + password)
+
+               │
+
+               ▼
+
+      Express Server
+
+      Check Database
+
+               │
+
+     Correct Password?
+
+       YES        NO
+
+        │          │
+
+        ▼          ▼
+
+ Generate JWT    Error
+
+        │
+
+        ▼
+
+Send Token to Client
+
+        │
+
+Client stores token
+
+(localStorage/Cookie)
+
+        │
+
+        ▼
+
+Future Requests
+
+Authorization: Bearer Token
+
+        │
+
+        ▼
+
+Express Server
+
+jwt.verify()
+
+        │
+
+Valid Token?
+
+YES          NO
+
+│             │
+
+▼             ▼
+
+Access      Unauthorized
+
+Granted       401
+</pre>
+
+                <hr>
+
+                <!-- Visual Example -->
+
+                <h3 class="text-success">JWT Request Flow</h3>
+
+                <pre class="bg-dark text-white p-3 rounded">POST /login
+
+↓
+
+Server validates email/password
+
+↓
+
+jwt.sign()
+
+↓
+
+Returns Token
+
+↓
+
+Client stores Token
+
+↓
+
+GET /profile
+
+Authorization: Bearer Token
+
+↓
+
+jwt.verify()
+
+↓
+
+Returns Protected Data
+</pre>
+
+                <hr>
+
+                <!-- JWT Structure -->
+
+                <h3 class="text-primary">JWT Structure</h3>
+
+                <pre class="bg-dark text-white p-3 rounded">HEADER
+
+.
+
+PAYLOAD
+
+.
+
+SIGNATURE
+</pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Part</th>
+
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Header</td>
+
+                      <td>Algorithm used for signing (HS256).</td>
+                    </tr>
+
+                    <tr>
+                      <td>Payload</td>
+
+                      <td>User information (id, email etc.).</td>
+                    </tr>
+
+                    <tr>
+                      <td>Signature</td>
+
+                      <td>Verifies that token has not been modified.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Code Questions -->
+
+                <h3 class="text-danger">5. Code-Based Interview Questions</h3>
+
+                <div class="accordion" id="faq">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        1. What does jwt.sign() do?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        It creates a JWT token using a payload and a secret key.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        2. What does jwt.verify() do?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        It verifies whether the token is valid and not tampered
+                        with.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        3. Why do we need SECRET_KEY?
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        SECRET_KEY is used to sign and verify JWT tokens.
+                        Without the correct secret, a token cannot be verified.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                        4. Where should JWT be stored?
+                      </button>
+                    </h2>
+
+                    <div id="q4" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Commonly in HttpOnly Cookies (recommended) or
+                        localStorage/sessionStorage depending on the
+                        application.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                        5. What happens if JWT expires?
+                      </button>
+                    </h2>
+
+                    <div id="q5" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        The server rejects the request, and the user must log in
+                        again or use a refresh token if implemented.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q6">
+                        6. Why is JWT called Stateless?
+                      </button>
+                    </h2>
+
+                    <div id="q6" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Because the server does not store session data. The
+                        token itself contains the information needed to identify
+                        the user.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Quick Revision -->
+
+                <div class="alert alert-primary">
+                  <h3>🚀 Quick Interview Revision</h3>
+
+                  <ul class="mb-0">
+                    <li>JWT stands for <strong>JSON Web Token</strong>.</li>
+
+                    <li>JWT is used for Authentication and Authorization.</li>
+
+                    <li>JWT is stateless.</li>
+
+                    <li>JWT contains Header, Payload and Signature.</li>
+
+                    <li><code>jwt.sign()</code> creates a token.</li>
+
+                    <li><code>jwt.verify()</code> validates a token.</li>
+
+                    <li>
+                      JWT is sent in the
+                      <code>Authorization: Bearer Token</code> header.
+                    </li>
+
+                    <li>
+                      JWT is commonly used in React, Angular, Vue, Flutter and
+                      REST APIs.
+                    </li>
+
+                    <li>
+                      Alternatives include Sessions, OAuth, Passport.js and
+                      Cookie Authentication.
+                    </li>
+
+                    <li>
+                      Always keep the <code>SECRET_KEY</code> secure and store
+                      it in a <code>.env</code> file.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- jwt code -->
+
+          <section class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">🚀 Express.js Entry Point</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">File: <code>index.js</code></h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  This is the entry point of the Express application. It creates
+                  the server, registers middleware, loads routes, connects to
+                  MongoDB, and starts the server.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">import express from "express";
+import connectDB from "./config/db.js";
+import errorHandler from "./middleware/errorhandler.js";
+import userRoute from "./routes/user.route.js";
+
+const app = express();
+
+// Parse incoming JSON requests
+app.use(express.json());
+
+// Register global error handler
+app.use(errorHandler);
+
+// Register application routes
+app.use("/api", userRoute);
+
+// Connect database and start server
+const runServer = async () =&gt; {
+
+  await connectDB();
+
+  // Start Express server
+  app.listen(3000, () =&gt; {
+    console.log("Server running on port 3000");
+  });
+
+};
+
+// Execute application
+runServer();
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>What is <code>index.js</code>?</td>
+                      <td>Main entry point of the Express application.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>express.json()</code>?</td>
+                      <td>Parses incoming JSON request bodies.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>app.use()</code>?</td>
+                      <td>Registers middleware and routes.</td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        Why call <code>connectDB()</code> before
+                        <code>app.listen()</code>?
+                      </td>
+                      <td>
+                        Ensures the database is connected before serving
+                        requests.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        Why use an async <code>runServer()</code> function?
+                      </td>
+                      <td>
+                        Allows waiting for the database connection before
+                        starting the server.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-success text-white">
+                <h2 class="mb-0">🗄️ MongoDB Database Connection</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">
+                  File: <code>config/db.js</code>
+                </h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  This file is responsible for establishing a connection between
+                  the Express application and the MongoDB database using
+                  Mongoose.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">import mongoose from "mongoose";
+
+// Create database connection function
+const connectDB = () =&gt; {
+  try {
+
+    // Connect to MongoDB
+    mongoose.connect("mongodb://localhost:27017/practice1");
+
+    // Log success message
+    console.log("Db connected successfully........");
+
+  } catch (error) {
+
+    // Log connection error
+    console.log(error.message);
+
+  }
+};
+
+// Export database connection function
+export default connectDB;
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>What is <code>config/db.js</code>?</td>
+                      <td>
+                        A separate file used to connect the application to
+                        MongoDB.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use Mongoose?</td>
+                      <td>
+                        It simplifies working with MongoDB by providing schemas
+                        and models.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        Why create a separate <code>connectDB()</code> function?
+                      </td>
+                      <td>
+                        To keep database connection logic reusable and
+                        organized.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>try...catch</code>?</td>
+                      <td>To handle database connection errors gracefully.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why export <code>connectDB</code>?</td>
+                      <td>
+                        So it can be imported and called from
+                        <code>index.js</code>.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        Why call <code>connectDB()</code> before
+                        <code>app.listen()</code>?
+                      </td>
+                      <td>
+                        To ensure the database is connected before accepting
+                        client requests.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- Authentication Middleware -->
+
+            <div class="card shadow-lg border-0 mb-5">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">🔐 JWT Authentication Middleware</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">
+                  File: <code>middleware/authenticate.js</code>
+                </h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  This middleware verifies the JWT token before allowing access
+                  to protected routes.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">import AppError from "../utils/AppError.js";
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+
+// Load environment variables
+dotenv.config();
+
+// Read JWT secret key
+const SECRET_KEY = process.env.SECRET_KEY;
+
+// Authentication middleware
+const authenticate = async (req, res, next) =&gt; {
+
+  try {
+
+    // Read token from request header
+    const token = req.headers.authorization;
+
+    // Check whether token exists
+    if (!token) {
+      throw new AppError("Invalid token", 401);
+    }
+
+    // Verify JWT token
+    const data = await jwt.verify(token, SECRET_KEY);
+
+    // Check token validity
+    if (!data) {
+      throw new AppError("Invalid token", 401);
+    }
+
+    // Store logged-in user id
+    req.userId = data.id;
+
+    // Continue to next middleware
+    next();
+
+  } catch (error) {
+
+    // Forward error to error handler
+    next(error);
+
+  }
+
+};
+
+// Export middleware
+export default authenticate;
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Why use authentication middleware?</td>
+                      <td>To protect private APIs from unauthorized users.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Where is the JWT token read from?</td>
+                      <td>From <code>req.headers.authorization</code>.</td>
+                    </tr>
+
+                    <tr>
+                      <td>What does <code>jwt.verify()</code> do?</td>
+                      <td>Verifies whether the JWT token is valid.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why store <code>req.userId</code>?</td>
+                      <td>
+                        To access the logged-in user's ID in later middleware or
+                        routes.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why call <code>next()</code>?</td>
+                      <td>
+                        To continue request processing after successful
+                        authentication.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why call <code>next(error)</code>?</td>
+                      <td>
+                        To send the error to the centralized error handler.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Error Handler -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-danger text-white">
+                <h2 class="mb-0">⚠️ Global Error Handler Middleware</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">
+                  File: <code>middleware/errorhandler.js</code>
+                </h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  Handles all application errors from one place and returns a
+                  consistent JSON response.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">// Global error handling middleware
+const errorHandler = (err, req, res, next) =&gt; {
+
+  // Log error for debugging
+  console.error(err);
+
+  // Send error response
+  return res.status(err.statusCode || 500).json({
+
+    success: false,
+
+    message: err.message || "Internal Server Error",
+
+  });
+
+};
+
+// Export middleware
+export default errorHandler;
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Why use a global error handler?</td>
+                      <td>To handle all application errors from one place.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>err.statusCode || 500</code>?</td>
+                      <td>Uses the custom status code or defaults to 500.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>err.message</code>?</td>
+                      <td>Returns the actual error message to the client.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>console.error()</code>?</td>
+                      <td>Logs errors for debugging during development.</td>
+                    </tr>
+
+                    <tr>
+                      <td>What is the default status code?</td>
+                      <td>500 (Internal Server Error).</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why is centralized error handling recommended?</td>
+                      <td>
+                        It reduces duplicate error-handling code and improves
+                        maintainability.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-success text-white">
+                <h2 class="mb-0">👤 User Model (Mongoose Schema)</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">
+                  File: <code>model/user.model.js</code>
+                </h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  Defines the structure of the <strong>User</strong> collection
+                  in MongoDB using a Mongoose schema.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">import mongoose from "mongoose";
+
+// Create user schema
+const userModel = new mongoose.Schema(
+
+  {
+
+    // User name
+    name: {
+      type: String,
+      trim: true,
+    },
+
+    // User email
+    email: {
+      type: String,
+      trim: true,
+      unique: true,
+    },
+
+    // User password
+    password: {
+      type: String,
+      trim: true,
+    },
+
+  },
+
+  // Automatically add createdAt and updatedAt
+  { timestamps: true },
+
+);
+
+// Create User model
+const User = mongoose.model("User", userModel);
+
+// Export User model
+export default User;
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>What is a Schema?</td>
+                      <td>
+                        A schema defines the structure and rules of documents in
+                        a MongoDB collection.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>What is a Model?</td>
+                      <td>
+                        A model is used to perform CRUD operations on a MongoDB
+                        collection.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>mongoose.Schema()</code>?</td>
+                      <td>
+                        To define fields, data types and validation rules for
+                        documents.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>trim: true</code>?</td>
+                      <td>
+                        Removes leading and trailing spaces from string values.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>unique: true</code>?</td>
+                      <td>
+                        Ensures duplicate email addresses cannot be stored.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>What does <code>timestamps: true</code> do?</td>
+                      <td>
+                        Automatically adds <code>createdAt</code> and
+                        <code>updatedAt</code> fields.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>What does <code>mongoose.model()</code> do?</td>
+                      <td>
+                        Creates a model that interacts with the MongoDB
+                        collection.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Which collection will this model use?</td>
+                      <td>
+                        Mongoose automatically creates a
+                        <code>users</code> collection from the
+                        <code>User</code> model.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why export the model?</td>
+                      <td>
+                        So it can be imported and used in routes, controllers or
+                        services.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">🛣️ User Routes</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">
+                  File: <code>routes/user.route.js</code>
+                </h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  This file contains all user-related API routes such as Home,
+                  Register, Login and Profile.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">import AppError from "../utils/AppError.js";
+import express from "express";
+import validate from "../utils/validate.js";
+import User from "../model/user.model.js";
+import authenticate from "../middleware/authenticate.js";
+import dotenv from "dotenv";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+
+// Load environment variables
+dotenv.config();
+
+// Create Express Router
+const userRoute = express.Router();
+
+// Read JWT secret key
+const SECRET_KEY = process.env.SECRET_KEY;
+
+// Home route
+userRoute.get("/", (req, res) =&gt; {
+
+  return res.status(200).json({
+    message: "Home page",
+  });
+
+});
+
+// Register user
+userRoute.post("/add-user", async (req, res, next) =&gt; {
+
+  try {
+
+    // Read request body
+    const { email, name, password } = req.body;
+
+    // Validate request
+    validate(req.body);
+
+    // Check existing user
+    const user = await User.findOne({ email });
+
+    console.log({ user });
+
+    // Prevent duplicate email
+    if (user) {
+      throw new AppError("Email already exists", 401);
+    }
+
+    // Hash password
+    const hashPassword = await bcrypt.hash(password, 12);
+
+    // Create new user
+    await User.create({
+      email,
+      name,
+      password: hashPassword,
+    });
+
+    // Send success response
+    return res.status(200).json({
+      success: true,
+      message: "Created user successfully",
+    });
+
+  } catch (error) {
+
+    // Forward error
+    next(error);
+
+  }
+
+});
+
+// Login user
+userRoute.post("/login-user", async (req, res, next) =&gt; {
+
+  try {
+
+    // Read request body
+    const { email, password } = req.body;
+
+    // Validate request
+    validate(req.body);
+
+    // Find user
+    const user = await User.findOne({ email });
+
+    // Check user exists
+    if (!user) {
+      throw new AppError("User doesnot exists", 401);
+    }
+
+    // Verify password
+    const isValidPassword = await bcrypt.compare(password, user.password);
+
+    // Check password
+    if (!isValidPassword) {
+      throw new AppError("Invalid password", 401);
+    }
+
+    // Generate JWT token
+    const token = jwt.sign(
+      { id: user._id },
+      SECRET_KEY,
+      { expiresIn: "1h" }
+    );
+
+    // Send login response
+    return res.status(200).json({
+      success: true,
+      token,
+      message: "Logged in successfully",
+    });
+
+  } catch (error) {
+
+    // Forward error
+    next(error);
+
+  }
+
+});
+
+// Protected profile route
+userRoute.get("/profile", authenticate, async (req, res) =&gt; {
+
+  // Get all users
+  const users = await User.find();
+
+  // Check empty data
+  if (users.length === 0) {
+
+    return res.status(200).json({
+      success: true,
+      message: "Welcome to Profile page, No user found",
+      data: users,
+    });
+
+  }
+
+  // Return users
+  return res.status(200).json({
+    success: true,
+    message: "Welcome to Profile page",
+    data: users,
+  });
+
+});
+
+// Export router
+export default userRoute;
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Available APIs</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Method</th>
+                      <th>Endpoint</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>GET</td>
+                      <td>/</td>
+                      <td>Home Route</td>
+                    </tr>
+
+                    <tr>
+                      <td>POST</td>
+                      <td>/add-user</td>
+                      <td>Register New User</td>
+                    </tr>
+
+                    <tr>
+                      <td>POST</td>
+                      <td>/login-user</td>
+                      <td>Login User &amp; Generate JWT</td>
+                    </tr>
+
+                    <tr>
+                      <td>GET</td>
+                      <td>/profile</td>
+                      <td>Protected Profile Route</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Why use <code>express.Router()</code>?</td>
+                      <td>To organize related routes into separate modules.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why call <code>validate()</code>?</td>
+                      <td>To ensure required request fields are provided.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>User.findOne()</code>?</td>
+                      <td>To find a user by email in MongoDB.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why hash passwords?</td>
+                      <td>To securely store passwords in the database.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>bcrypt.compare()</code>?</td>
+                      <td>
+                        To compare the entered password with the hashed
+                        password.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>jwt.sign()</code>?</td>
+                      <td>To generate a JWT token after successful login.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>authenticate</code> middleware?</td>
+                      <td>
+                        To allow only authenticated users to access protected
+                        routes.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>next(error)</code>?</td>
+                      <td>To forward errors to the global error handler.</td>
+                    </tr>
+
+                    <tr>
+                      <td>What is the purpose of <code>SECRET_KEY</code>?</td>
+                      <td>It is used to sign and verify JWT tokens.</td>
+                    </tr>
+
+                    <tr>
+                      <td>What status code is returned on successful login?</td>
+                      <td><code>200 OK</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="container my-5">
+            <!-- AppError -->
+
+            <div class="card shadow-lg border-0 mb-5">
+              <div class="card-header bg-danger text-white">
+                <h2 class="mb-0">🚨 Custom Error Class</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">
+                  File: <code>utils/AppError.js</code>
+                </h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  Creates reusable custom errors with a message and HTTP status
+                  code.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">// Create custom error class
+class AppError extends Error {
+
+  constructor(message, statusCode) {
+
+    // Pass error message to parent class
+    super(message);
+
+    // Store HTTP status code
+    this.statusCode = statusCode;
+
+    // Set custom error name
+    this.name = "AppError";
+
+    // Capture stack trace
+    Error.captureStackTrace(this, this.constructor);
+
+  }
+
+}
+
+// Export custom error class
+export default AppError;
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>What is <code>AppError</code>?</td>
+                      <td>
+                        A custom error class used to create consistent
+                        application errors.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why extend the <code>Error</code> class?</td>
+                      <td>
+                        To inherit JavaScript's built-in error functionality.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>super(message)</code>?</td>
+                      <td>
+                        To pass the error message to the parent Error class.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why store <code>statusCode</code>?</td>
+                      <td>
+                        To return the correct HTTP status code in the response.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>Error.captureStackTrace()</code>?</td>
+                      <td>To generate a cleaner stack trace for debugging.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Validate -->
+
+            <div class="card shadow-lg border-0 mb-5">
+              <div class="card-header bg-success text-white">
+                <h2 class="mb-0">✅ Request Validation Utility</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">
+                  File: <code>utils/validate.js</code>
+                </h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  Validates request fields and throws an error if any required
+                  field is empty.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">// Validate request fields
+const validate = (fields) =&gt; {
+
+  // Loop through all fields
+  Object.entries(fields).forEach(([key, value]) =&gt; {
+
+    // Check empty values
+    if (!value || !value.trim()) {
+
+      // Throw validation error
+      throw new Error(`${key} is required`);
+
+    }
+
+  });
+
+};
+
+// Export validation function
+export default validate;
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Why create a separate validation function?</td>
+                      <td>
+                        To reuse the same validation logic across multiple APIs.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>Object.entries()</code>?</td>
+                      <td>
+                        To iterate through all request fields as key-value
+                        pairs.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why use <code>throw new Error()</code>?</td>
+                      <td>To stop execution when validation fails.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Why check <code>!value || !value.trim()</code>?</td>
+                      <td>
+                        To prevent null, undefined, empty strings and strings
+                        containing only spaces.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Why export <code>validate()</code>?</td>
+                      <td>So it can be reused in different route files.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- .env -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-dark text-white">
+                <h2 class="mb-0">⚙️ Environment Variables</h2>
+              </div>
+
+              <div class="card-body">
+                <h5 class="text-secondary mb-3">File: <code>.env</code></h5>
+
+                <div class="alert alert-info">
+                  <strong>Purpose:</strong>
+                  Stores sensitive configuration values such as secret keys
+                  outside the source code.
+                </div>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px"># JWT Secret Key
+SECRET_KEY=secretkey@123
+</pre>
+
+                <hr>
+
+                <h4 class="text-primary">Quick Interview Notes</h4>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Question</th>
+                      <th>Short Answer</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>What is a <code>.env</code> file?</td>
+                      <td>
+                        A file used to store environment variables and sensitive
+                        configuration values.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        Why store <code>SECRET_KEY</code> in <code>.env</code>?
+                      </td>
+                      <td>
+                        To keep sensitive information out of the source code.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>How do you access environment variables?</td>
+                      <td>Using <code>process.env.VARIABLE_NAME</code>.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Which package loads the <code>.env</code> file?</td>
+                      <td><code>dotenv</code>.</td>
+                    </tr>
+
+                    <tr>
+                      <td>
+                        Should the <code>.env</code> file be pushed to GitHub?
+                      </td>
+                      <td>
+                        No. Add it to <code>.gitignore</code> to keep secrets
+                        secure.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- https code to use -->

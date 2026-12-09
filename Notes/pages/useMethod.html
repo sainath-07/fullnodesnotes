@@ -1,0 +1,114 @@
+<section id="useMethod" class="container my-5">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  app.use() Method in Express.js
+                </h2>
+
+                <!-- What is app.use() -->
+                <div class="mb-4">
+                  <h4 class="text-success">
+                    1. What is <code>app.use()</code>?
+                  </h4>
+
+                  <p>
+                    <code>app.use()</code> is an Express.js middleware method
+                    used to execute middleware functions for incoming requests.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>Interview Answer:</strong><br>
+                    <code>app.use()</code> is used to register middleware in
+                    Express.js. It is commonly used for creating custom 404
+                    pages, handling errors, logging, authentication, and parsing
+                    request data.
+                  </div>
+                </div>
+
+                <!-- Why use -->
+                <div class="mb-4">
+                  <h4 class="text-success">
+                    2. Why Do We Use <code>app.use()</code>?
+                  </h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">✔ Create custom 404 pages.</li>
+                    <li class="list-group-item">
+                      ✔ Handle application errors.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Execute middleware before routes.
+                    </li>
+                    <li class="list-group-item">✔ Parse JSON and form data.</li>
+                    <li class="list-group-item">
+                      ✔ Perform authentication and logging.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Syntax -->
+                <div class="mb-4">
+                  <h4 class="text-success">3. Basic Syntax</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.use((req, res, next) =&gt; {
+    // Middleware logic
+    next();
+});</code></pre>
+
+                  <p class="mt-3">
+                    The first argument is a
+                    <strong>callback (middleware) function</strong>. It
+                    receives:
+                  </p>
+
+                  <ul>
+                    <li><code>req</code> → Request object</li>
+                    <li><code>res</code> → Response object</li>
+                    <li>
+                      <code>next</code> → Passes control to the next middleware
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Example -->
+                <div class="mb-4">
+                  <h4 class="text-success">4. Example: Custom 404 Page</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+
+const app = express();
+
+app.get("/", (req, res) =&gt; {
+    res.send("Home Page");
+});
+
+// Place this at the bottom
+app.use((req, res) =&gt; {
+    res.status(404).send("&lt;h1&gt;404 - Page Not Found&lt;/h1&gt;");
+});
+
+app.listen(3000);</code></pre>
+                </div>
+
+                <!-- Important Note -->
+                <div class="alert alert-warning">
+                  <strong>Important:</strong><br>
+                  For a custom <strong>404 page</strong>, place
+                  <code>app.use()</code> at the
+                  <strong>end of all routes</strong>. It will execute only if no
+                  route matches the incoming request.
+                </div>
+
+                <!-- Interview Tip -->
+                <div class="alert alert-success mt-3">
+                  <strong>Interview Tip:</strong><br>
+                  Although <code>app.use()</code> is commonly used to create
+                  custom 404 pages, it is a
+                  <strong>general-purpose middleware method</strong>. It is also
+                  used for logging, authentication, parsing request bodies,
+                  serving static files, and error handling.
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

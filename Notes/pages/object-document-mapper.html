@@ -1,0 +1,159 @@
+<section id="object-document-mapper" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">What is ODM (Object Document Mapper)?</h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Definition -->
+                <h4 class="text-primary">Definition</h4>
+
+                <p>
+                  <strong>ODM (Object Document Mapper)</strong> is a library
+                  that maps <strong>JavaScript objects</strong> to
+                  <strong>MongoDB documents</strong>.
+                </p>
+
+                <p>
+                  It acts as a bridge between your
+                  <strong>Node.js application</strong> and
+                  <strong>MongoDB</strong>, making it easier to perform database
+                  operations.
+                </p>
+
+                <div class="alert alert-info">
+                  <strong>Simple Definition:</strong><br>
+                  Mongoose is an ODM that converts JavaScript objects into
+                  MongoDB documents and MongoDB documents back into JavaScript
+                  objects.
+                </div>
+
+                <hr>
+
+                <!-- Example -->
+                <h4 class="text-success">Simple Example</h4>
+
+                <p>Suppose you have the following JavaScript object:</p>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>const user = {
+    name: "Sainath",
+    age: 25
+};</code></pre>
+
+                <p>
+                  MongoDB stores data in the form of <strong>documents</strong>.
+                </p>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>{
+    "_id": "...",
+    "name": "Sainath",
+    "age": 25
+}</code></pre>
+
+                <div class="alert alert-success">
+                  <strong>Mongoose (ODM)</strong> converts your JavaScript
+                  object into a MongoDB document and converts MongoDB documents
+                  back into JavaScript objects.
+                </div>
+
+                <hr>
+
+                <!-- Flow -->
+                <h4 class="text-primary">How ODM Works</h4>
+
+                <pre class="bg-light border p-3 rounded">JavaScript Object
+        ↓
+     Mongoose (ODM)
+        ↓
+MongoDB Document
+</pre>
+
+                <hr>
+
+                <!-- Mapper -->
+                <h4 class="text-success">Why is it called "Mapper"?</h4>
+
+                <p>
+                  It is called a <strong>Mapper</strong> because it
+                  <strong>maps one format to another</strong>.
+                </p>
+
+                <p>It converts:</p>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">
+                    JavaScript Object ➜ MongoDB Document
+                  </li>
+
+                  <li class="list-group-item">
+                    MongoDB Document ➜ JavaScript Object
+                  </li>
+                </ul>
+
+                <hr>
+
+                <!-- Example -->
+                <h4 class="text-primary">Example</h4>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>const user = new User({
+    name: "Sainath",
+    age: 25
+});
+
+await user.save();</code></pre>
+
+                <p>When you call:</p>
+
+                <pre class="bg-dark text-white p-3 rounded"><code>await user.save();</code></pre>
+
+                <p>Mongoose automatically performs the following tasks:</p>
+
+                <ul class="list-group">
+                  <li class="list-group-item">
+                    ✅ Converts the JavaScript object into a MongoDB document.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✅ Validates the data based on the schema.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✅ Sends the document to MongoDB.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✅ Retrieves MongoDB documents and converts them back into
+                    JavaScript objects when querying.
+                  </li>
+                </ul>
+
+                <div class="alert alert-warning mt-4">
+                  <strong>Conclusion:</strong><br>
+                  Mongoose acts as a bridge between your application objects and
+                  MongoDB documents, which is why it is called an
+                  <strong>Object Document Mapper (ODM)</strong>.
+                </div>
+
+                <hr>
+
+                <!-- Interview Answer -->
+                <h4 class="text-danger">Interview Answer (Short)</h4>
+
+                <div class="alert alert-primary">
+                  <strong>Answer:</strong>
+
+                  <p class="mb-0 mt-2">
+                    ODM stands for <strong>Object Document Mapper</strong>.
+                    Mongoose is an ODM library for MongoDB. It maps JavaScript
+                    objects to MongoDB documents and MongoDB documents back to
+                    JavaScript objects. It also provides features such as
+                    schemas, validation, middleware, and easy database
+                    operations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- mongoose crud -->

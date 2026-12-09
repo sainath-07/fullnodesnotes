@@ -1,0 +1,159 @@
+<section id="expressjs-params-query-operation" class="container my-5">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  Route Params &amp; Query Params - Quick Revision
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Route Params -->
+
+                <div class="mb-5">
+                  <h4 class="text-success">
+                    1. Route Parameters (<code>req.params</code>)
+                  </h4>
+
+                  <p>
+                    Route parameters are used to capture values directly from
+                    the URL path.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>URL Example:</strong>
+                    <code>http://localhost:3000/user/10</code>
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.get("/user/:id", (req, res) =&gt; {
+
+    console.log(req.params);
+
+    console.log(req.params.id);
+
+    res.send(req.params);
+
+});</code></pre>
+
+                  <div class="card bg-light border">
+                    <div class="card-body">
+                      <h6>Output</h6>
+
+                      <pre class="mb-0"><code>{
+  id: "10"
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Query Params -->
+
+                <div class="mb-5">
+                  <h4 class="text-success">
+                    2. Query Parameters (<code>req.query</code>)
+                  </h4>
+
+                  <p>
+                    Query parameters are passed after the <code>?</code> in the
+                    URL.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>URL Example:</strong>
+                    <code>http://localhost:3000/users?name=sainath&amp;age=25</code>
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users", (req, res) =&gt; {
+
+    console.log(req.query);
+
+    console.log(req.query.name);
+
+    console.log(req.query.age);
+
+    res.send(req.query);
+
+});</code></pre>
+
+                  <div class="card bg-light border">
+                    <div class="card-body">
+                      <h6>Output</h6>
+
+                      <pre class="mb-0"><code>{
+  name: "sainath",
+  age: "25"
+}</code></pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Comparison -->
+
+                <h4 class="text-success mb-3">Quick Comparison</h4>
+
+                <table class="table table-bordered table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Route Params</th>
+
+                      <th>Query Params</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><code>req.params</code></td>
+
+                      <td><code>req.query</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Value comes from URL path.</td>
+
+                      <td>Value comes after <code>?</code> in URL.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>/user/10</code></td>
+
+                      <td><code>/users?id=10</code></td>
+                    </tr>
+
+                    <tr>
+                      <td>Usually used for resource IDs.</td>
+
+                      <td>
+                        Usually used for filtering, searching, sorting,
+                        pagination.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <!-- Interview Tip -->
+
+                <div class="alert alert-warning">
+                  <strong>Interview Tip</strong>
+
+                  <ul class="mb-0 mt-2">
+                    <li>
+                      Use <code>req.params</code> when the value is part of the
+                      URL path.
+                    </li>
+
+                    <li>
+                      Use <code>req.query</code> when the value is passed after
+                      <code>?</code>.
+                    </li>
+
+                    <li>
+                      Both values are received as <strong>strings</strong>.
+                      Convert them if a number is required.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- Query params and Route params interview questions -->

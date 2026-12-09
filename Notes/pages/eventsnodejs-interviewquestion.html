@@ -1,0 +1,1045 @@
+<section id="eventsnodejs-interviewquestion">
+            <div class="p-4 bg-dark text-white rounded mb-4">
+              <h1>Node.js EventEmitter Practice Examples</h1>
+              <p>
+                Practice each example one by one. Uncomment one example at a
+                time and observe the output.
+              </p>
+            </div>
+
+            <h2 class="section-title mb-4">
+              Interview questions Examples - Part-01
+            </h2>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 1 - Basic on() and emit()</h4>
+              </div>
+              <div class="card-body">
+                <p>
+                  <b>🎯 What You'll Learn:</b> Understand how to register and
+                  trigger an event.
+                </p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> What happens if you remove
+                  event.emit()?
+                </div>
+
+                <pre><code>const EventEmitter = require("events");
+const event = new EventEmitter();
+
+event.on("greet", () =&gt; {
+    console.log("Hello Event");
+});
+
+event.emit("greet");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>Hello Event</code></pre>
+
+                <h5>Explanation</h5>
+                <p>
+                  on() registers the listener. emit() triggers the event.
+                  Nothing happens until emit() is called.
+                </p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> No output because registering a
+                  listener does not execute it.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 2 - Multiple emit()</h4>
+              </div>
+              <div class="card-body">
+                <p>
+                  <b>🎯 What You'll Learn:</b> One listener, multiple event
+                  triggers.
+                </p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> If one listener exists and emit()
+                  is called 5 times, how many executions?
+                </div>
+
+                <pre><code>event.on("greet",()=&gt;{
+    console.log("Hello");
+});
+
+event.emit("greet");
+event.emit("greet");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>Hello
+Hello</code></pre>
+
+                <h5>Explanation</h5>
+                <p>Each call to emit() executes all registered listeners.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> 5 executions.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 3 - once()</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> Listener executes only once.</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> Difference between on() and once()?
+                </div>
+
+                <pre><code>event.once("greet",()=&gt;{
+    console.log("Runs Only Once");
+});
+
+event.emit("greet");
+event.emit("greet");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>Runs Only Once</code></pre>
+
+                <h5>Explanation</h5>
+                <p>
+                  once() automatically removes the listener after its first
+                  execution.
+                </p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> on() executes every time; once()
+                  executes only once.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 4 - Passing Arguments</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> Pass data using emit().</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> Can emit() pass multiple arguments?
+                </div>
+
+                <pre><code>const greet=(name,age)=&gt;{
+ console.log(name,age);
+};
+
+event.on("greet",greet);
+
+event.emit("greet","Sainath",25);</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>Sainath 25</code></pre>
+
+                <h5>Explanation</h5>
+                <p>
+                  Arguments passed to emit() are received by the listener
+                  callback.
+                </p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> Yes.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 5 - Multiple Listeners</h4>
+              </div>
+              <div class="card-body">
+                <p>
+                  <b>🎯 What You'll Learn:</b> One event can have many
+                  listeners.
+                </p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> Can one event have multiple
+                  listeners?
+                </div>
+
+                <pre><code>event.on("greet",()=&gt;console.log("Listener A"));
+event.on("greet",()=&gt;console.log("Listener B"));
+
+event.emit("greet");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>Listener A
+Listener B</code></pre>
+
+                <h5>Explanation</h5>
+                <p>Listeners execute in the order they were registered.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> Yes.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 6 - Multiple Listeners + Multiple emit()</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> Calculate total executions.</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> 2 listeners + 2 emits = ?
+                </div>
+
+                <pre><code>event.on("greet",()=&gt;console.log("A"));
+event.on("greet",()=&gt;console.log("B"));
+
+event.emit("greet");
+event.emit("greet");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>A
+B
+A
+B</code></pre>
+
+                <h5>Explanation</h5>
+                <p>Formula: Total Executions = Listeners × emit() calls.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> 4 callback executions.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 7 - Same Callback Twice</h4>
+              </div>
+              <div class="card-body">
+                <p>
+                  <b>🎯 What You'll Learn:</b> Duplicate listeners are allowed.
+                </p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> What happens if the same callback
+                  is registered twice?
+                </div>
+
+                <pre><code>function demo(){
+ console.log("Hello");
+}
+
+event.on("greet",demo);
+event.on("greet",demo);
+
+event.emit("greet");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>Hello
+Hello</code></pre>
+
+                <h5>Explanation</h5>
+                <p>Node.js does not prevent duplicate listener registration.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> It executes twice.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 8 - removeListener()</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> Remove a specific listener.</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> What happens after
+                  removeListener()?
+                </div>
+
+                <pre><code>function demo(){
+ console.log("Hello");
+}
+
+event.on("greet",demo);
+
+event.removeListener("greet",demo);
+
+event.emit("greet");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>No Output</code></pre>
+
+                <h5>Explanation</h5>
+                <p>removeListener() removes only the specified callback.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> The removed listener no longer
+                  executes.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 9 - emit() returns true</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> emit() return value.</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> What does emit() return?
+                </div>
+
+                <pre><code>event.on("login",()=&gt;{});
+
+console.log(event.emit("login"));</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>true</code></pre>
+
+                <h5>Explanation</h5>
+                <p>emit() returns true when at least one listener exists.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> true if handled; otherwise false.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 10 - emit() returns false</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> No listeners registered.</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> When does emit() return false?
+                </div>
+
+                <pre><code>console.log(event.emit("login"));</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>false</code></pre>
+
+                <h5>Explanation</h5>
+                <p>Since no listener exists, emit() returns false.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> When no listener is registered.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 11 - emit() before on()</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> Order matters.</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> What happens if emit() is called
+                  before on()?
+                </div>
+
+                <pre><code>event.emit("greet");
+
+event.on("greet",()=&gt;{
+ console.log("Hello");
+});</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>No Output</code></pre>
+
+                <h5>Explanation</h5>
+                <p>Events are not stored for future listeners.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> The event is discarded.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white">
+                <h4>Example 12 - Event triggers another Event</h4>
+              </div>
+              <div class="card-body">
+                <p><b>🎯 What You'll Learn:</b> Chain events.</p>
+
+                <div class="alert alert-warning">
+                  <b>Interview Question:</b> Can one event trigger another
+                  event?
+                </div>
+
+                <pre><code>event.on("login",()=&gt;{
+ console.log("Login");
+ event.emit("email");
+});
+
+event.on("email",()=&gt;{
+ console.log("Welcome Email");
+});
+
+event.emit("login");</code></pre>
+
+                <h5 class="text-success">Expected Output</h5>
+                <pre><code>Login
+Welcome Email</code></pre>
+
+                <h5>Explanation</h5>
+                <p>A listener can emit another event to create workflows.</p>
+
+                <div class="alert alert-info">
+                  <b>Interview Answer:</b> Yes.
+                </div>
+
+                <div class="alert alert-success">
+                  <b>Remember:</b><br>
+                  Register Listener ➜ emit() ➜ Callback Executes
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-primary">
+              <h4>Quick Revision</h4>
+              <ul>
+                <li>on() → Register Listener</li>
+                <li>emit() → Trigger Event</li>
+                <li>once() → Executes Once</li>
+                <li>removeListener() → Removes One Listener</li>
+                <li>One Event → Multiple Listeners Supported</li>
+                <li>emit() before on() → Event is Lost</li>
+              </ul>
+            </div>
+
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <h1>Interview questions - part-02</h1>
+                <b>Question 1</b>
+              </div>
+              <div class="card-body">
+                <h5>What are Events in Node.js?</h5>
+                <p>
+                  <b>Answer:</b> Events are notifications that indicate
+                  something has happened. They allow different parts of an
+                  application to communicate without being tightly coupled.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 2</b>
+              </div>
+              <div class="card-body">
+                <h5>What is EventEmitter?</h5>
+                <p>
+                  <b>Answer:</b> EventEmitter is the built-in class from the
+                  'events' module used to create, emit, listen to and remove
+                  custom events.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 3</b>
+              </div>
+              <div class="card-body">
+                <h5>Why is Node.js called event-driven?</h5>
+                <p>
+                  <b>Answer:</b> Because much of its I/O and APIs are based on
+                  emitting events and reacting to them asynchronously.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 4</b>
+              </div>
+              <div class="card-body">
+                <h5>Difference between on() and emit()?</h5>
+                <p>
+                  <b>Answer:</b> on() registers a listener. emit() triggers an
+                  event and executes registered listeners.
+                </p>
+                <pre><code>event.on("greet",()=&gt;console.log("Hi"));
+event.emit("greet");</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 5</b>
+              </div>
+              <div class="card-body">
+                <h5>Difference between on() and once()?</h5>
+                <p>
+                  <b>Answer:</b> on() executes every time the event occurs.
+                  once() executes only the first time and then removes itself.
+                </p>
+                <pre><code>event.once("greet",()=&gt;console.log("Hi"));
+event.emit("greet");
+event.emit("greet");</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 6</b>
+              </div>
+              <div class="card-body">
+                <h5>What does emit() return?</h5>
+                <p>
+                  <b>Answer:</b> true if at least one listener handled the
+                  event, otherwise false.
+                </p>
+                <pre><code>console.log(event.emit("unknown"));</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 7</b>
+              </div>
+              <div class="card-body">
+                <h5>What happens if emit() is called before on()?</h5>
+                <p>
+                  <b>Answer:</b> Nothing. The event is discarded because no
+                  listener was registered.
+                </p>
+                <pre><code>event.emit("login");
+event.on("login",()=&gt;{});</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 8</b>
+              </div>
+              <div class="card-body">
+                <h5>What happens if an event has no listeners?</h5>
+                <p><b>Answer:</b> Nothing executes and emit() returns false.</p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 9</b>
+              </div>
+              <div class="card-body">
+                <h5>Can one event have multiple listeners?</h5>
+                <p>
+                  <b>Answer:</b> Yes. All listeners execute in registration
+                  order.
+                </p>
+                <pre><code>event.on("g",()=&gt;console.log("A"));
+event.on("g",()=&gt;console.log("B"));
+event.emit("g");</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 10</b>
+              </div>
+              <div class="card-body">
+                <h5>Can one listener be used for multiple events?</h5>
+                <p>
+                  <b>Answer:</b> Yes. The same callback can be registered for
+                  different events.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 11</b>
+              </div>
+              <div class="card-body">
+                <h5>What happens if you register the same callback twice?</h5>
+                <p><b>Answer:</b> It is stored twice and executes twice.</p>
+                <pre><code>function demo(){}
+event.on("g",demo);
+event.on("g",demo);</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 12</b>
+              </div>
+              <div class="card-body">
+                <h5>In what order are listeners executed?</h5>
+                <p>
+                  <b>Answer:</b> In the same order they were registered unless
+                  prependListener() is used.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 13</b>
+              </div>
+              <div class="card-body">
+                <h5>Is EventEmitter synchronous?</h5>
+                <p>
+                  <b>Answer:</b> Yes. Listeners execute synchronously by
+                  default.
+                </p>
+                <pre><code>console.log("Before");
+event.emit("g");
+console.log("After");</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 14</b>
+              </div>
+              <div class="card-body">
+                <h5>Does emit() create a new thread?</h5>
+                <p>
+                  <b>Answer:</b> No. It runs on the current JavaScript call
+                  stack.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 15</b>
+              </div>
+              <div class="card-body">
+                <h5>Can emit() trigger another event?</h5>
+                <p>
+                  <b>Answer:</b> Yes. A listener can call emit() for another
+                  event.
+                </p>
+                <pre><code>event.on("login",()=&gt;event.emit("email"));</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 16</b>
+              </div>
+              <div class="card-body">
+                <h5>Can an event emit itself?</h5>
+                <p>
+                  <b>Answer:</b> Yes, but careless recursion can cause Maximum
+                  call stack size exceeded.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 17</b>
+              </div>
+              <div class="card-body">
+                <h5>What is removeListener()?</h5>
+                <p><b>Answer:</b> Removes a specific listener from an event.</p>
+                <pre><code>event.removeListener("greet",handler);</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 18</b>
+              </div>
+              <div class="card-body">
+                <h5>What is removeAllListeners()?</h5>
+                <p>
+                  <b>Answer:</b> Removes all listeners for one event or every
+                  event.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 19</b>
+              </div>
+              <div class="card-body">
+                <h5>Difference between removeListener() and off()?</h5>
+                <p><b>Answer:</b> off() is an alias for removeListener().</p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 20</b>
+              </div>
+              <div class="card-body">
+                <h5>What is listenerCount()?</h5>
+                <p>
+                  <b>Answer:</b> Returns how many listeners are registered for
+                  an event.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 21</b>
+              </div>
+              <div class="card-body">
+                <h5>What is eventNames()?</h5>
+                <p>
+                  <b>Answer:</b> Returns an array of registered event names.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 22</b>
+              </div>
+              <div class="card-body">
+                <h5>What is listeners()?</h5>
+                <p>
+                  <b>Answer:</b> Returns an array of listener functions for an
+                  event.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 23</b>
+              </div>
+              <div class="card-body">
+                <h5>What is prependListener()?</h5>
+                <p>
+                  <b>Answer:</b> Adds a listener to the beginning of the
+                  listener list.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 24</b>
+              </div>
+              <div class="card-body">
+                <h5>What is prependOnceListener()?</h5>
+                <p>
+                  <b>Answer:</b> Registers a once() listener at the beginning of
+                  the listener list.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 25</b>
+              </div>
+              <div class="card-body">
+                <h5>What is MaxListenersExceededWarning?</h5>
+                <p>
+                  <b>Answer:</b> A warning that too many listeners are attached,
+                  often indicating a memory leak.
+                </p>
+                <pre><code>event.setMaxListeners(20);</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 26</b>
+              </div>
+              <div class="card-body">
+                <h5>How do you change the max listener limit?</h5>
+                <p><b>Answer:</b> Use emitter.setMaxListeners(n).</p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 27</b>
+              </div>
+              <div class="card-body">
+                <h5>What happens if one listener throws an error?</h5>
+                <p>
+                  <b>Answer:</b> The exception propagates unless handled; later
+                  listeners are not executed after the throw.
+                </p>
+                <pre><code>event.on("g",()=&gt;{throw new Error("Boom")});</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 28</b>
+              </div>
+              <div class="card-body">
+                <h5>Why is the 'error' event special?</h5>
+                <p>
+                  <b>Answer:</b> If emitted without an error listener, Node.js
+                  throws and may terminate the process.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 29</b>
+              </div>
+              <div class="card-body">
+                <h5>Difference between callbacks and EventEmitter?</h5>
+                <p>
+                  <b>Answer:</b> Callbacks notify one consumer; events can
+                  notify many listeners.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 30</b>
+              </div>
+              <div class="card-body">
+                <h5>Difference between EventEmitter and Event Loop?</h5>
+                <p>
+                  <b>Answer:</b> EventEmitter dispatches events; the Event Loop
+                  schedules asynchronous work.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 31</b>
+              </div>
+              <div class="card-body">
+                <h5>Difference between EventEmitter and Promises?</h5>
+                <p>
+                  <b>Answer:</b> Promises resolve once; EventEmitter can emit
+                  many times.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 32</b>
+              </div>
+              <div class="card-body">
+                <h5>When should you use EventEmitter?</h5>
+                <p>
+                  <b>Answer:</b> For decoupled communication between modules and
+                  repeated notifications.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 33</b>
+              </div>
+              <div class="card-body">
+                <h5>When should you avoid EventEmitter?</h5>
+                <p>
+                  <b>Answer:</b> For simple one-time async results where
+                  Promises/async-await are clearer.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 34</b>
+              </div>
+              <div class="card-body">
+                <h5>How do Streams use EventEmitter?</h5>
+                <p>
+                  <b>Answer:</b> Streams emit events like data, end, error,
+                  close.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 35</b>
+              </div>
+              <div class="card-body">
+                <h5>How does Express use EventEmitter?</h5>
+                <p>
+                  <b>Answer:</b> Express builds on Node HTTP objects, which are
+                  EventEmitters.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 36</b>
+              </div>
+              <div class="card-body">
+                <h5>Real-world example of EventEmitter?</h5>
+                <p>
+                  <b>Answer:</b> Order placed → send email, update inventory,
+                  generate invoice, notify admin.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 37</b>
+              </div>
+              <div class="card-body">
+                <h5>Interview scenario: Payment succeeded. What design?</h5>
+                <p>
+                  <b>Answer:</b> Emit paymentSuccess and let independent
+                  listeners send receipt, update DB, notify analytics.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 38</b>
+              </div>
+              <div class="card-body">
+                <h5>
+                  Interview scenario: Notifications stopped after deployment.
+                  What would you check?
+                </h5>
+                <p>
+                  <b>Answer:</b> Verify event names, listener registration
+                  timing, removed listeners, thrown errors, and emit order.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 39</b>
+              </div>
+              <div class="card-body">
+                <h5>
+                  Interview scenario: MaxListenersExceededWarning appears. What
+                  is your debugging approach?
+                </h5>
+                <p>
+                  <b>Answer:</b> Check for listeners added repeatedly inside
+                  loops/requests and remove unused listeners.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 40</b>
+              </div>
+              <div class="card-body">
+                <h5>
+                  Company-style output question: 2 listeners + 3 emits. How many
+                  executions?
+                </h5>
+                <p><b>Answer:</b> 6 executions (2 × 3).</p>
+                <pre><code>2 listeners + emit() called 3 times</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 41</b>
+              </div>
+              <div class="card-body">
+                <h5>Company-style output question: once() + 5 emits?</h5>
+                <p><b>Answer:</b> Listener executes only once.</p>
+                <pre><code>once() + emit() x5</code></pre>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 42</b>
+              </div>
+              <div class="card-body">
+                <h5>Can listeners be asynchronous?</h5>
+                <p>
+                  <b>Answer:</b> Yes. The listener function may start async
+                  work, but emit() itself invokes listeners synchronously.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 43</b>
+              </div>
+              <div class="card-body">
+                <h5>Can Symbol be used as an event name?</h5>
+                <p>
+                  <b>Answer:</b> Yes. Event names can be strings or Symbols.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 44</b>
+              </div>
+              <div class="card-body">
+                <h5>What happens if event names are misspelled?</h5>
+                <p>
+                  <b>Answer:</b> Listeners never execute because names must
+                  match exactly.
+                </p>
+              </div>
+            </div>
+            <div class="card shadow-sm mb-3">
+              <div class="card-header bg-primary text-white">
+                <b>Question 45</b>
+              </div>
+              <div class="card-body">
+                <h5>How do you build custom EventEmitter classes?</h5>
+                <p>
+                  <b>Answer:</b> Create a class that extends EventEmitter and
+                  emit custom events from its methods.
+                </p>
+              </div>
+            </div>
+            <div class="alert alert-success mt-4">
+              <b>Companies where these concepts commonly appear:</b> TCS,
+              Infosys, Wipro, Cognizant, Accenture, Capgemini, Deloitte, IBM,
+              HCL, Tech Mahindra, Zoho, Freshworks, Oracle, and product-company
+              Node.js interviews. Exact questions vary, but these concepts are
+              frequently tested.
+            </div>
+          </section>
+          <hr>
+
+          <!-- node vs js -->

@@ -1,0 +1,372 @@
+<section id="install-node" class="mb-5">
+            <div class="card shadow-sm">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  2. Installing Node.js &amp; Introduction to npm
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Install Node.js -->
+
+                <h3 class="text-primary">How to Install Node.js?</h3>
+
+                <div class="alert alert-info">
+                  <strong>Node.js Installation Steps</strong>
+                </div>
+
+                <ol class="list-group list-group-numbered mb-4">
+                  <li class="list-group-item">
+                    Visit the official Node.js website.
+                    <br>
+                    <span class="text-success">https://nodejs.org</span>
+                  </li>
+
+                  <li class="list-group-item">
+                    Download the
+                    <strong>LTS (Long Term Support)</strong> version.
+                  </li>
+
+                  <li class="list-group-item">
+                    Run the installer and keep the default settings.
+                  </li>
+
+                  <li class="list-group-item">Finish the installation.</li>
+
+                  <li class="list-group-item">
+                    Node.js automatically installs
+                    <strong>npm (Node Package Manager)</strong>.
+                  </li>
+                </ol>
+
+                <div class="alert alert-success">
+                  <strong>Interview Point:</strong><br>
+                  Whenever you install Node.js, npm is installed automatically.
+                  You do not need to install npm separately.
+                </div>
+
+                <hr>
+
+                <!-- Verify Installation -->
+
+                <h3 class="text-primary">Verify Installation</h3>
+
+                <p>
+                  Open <strong>Command Prompt</strong>,
+                  <strong>PowerShell</strong>, or <strong>Terminal</strong> and
+                  run the following commands:
+                </p>
+
+                <pre class="bg-dark text-white rounded p-3">node -v
+
+npm -v
+</pre>
+
+                <table class="table table-bordered mt-3">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Command</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><code>node -v</code></td>
+                      <td>Shows the installed Node.js version.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>npm -v</code></td>
+                      <td>Shows the installed npm version.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- npm -->
+
+                <h3 class="text-primary">What is npm?</h3>
+
+                <div class="alert alert-warning">
+                  <strong>npm</strong> stands for
+                  <strong>Node Package Manager</strong>.
+                </div>
+
+                <p>
+                  npm is the default package manager that comes with Node.js. It
+                  helps developers install, update, remove and manage external
+                  libraries (packages) in a project.
+                </p>
+
+                <h5>Simple Definition</h5>
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    npm is a tool that helps us download, manage, update, and
+                    share JavaScript packages.
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Why npm -->
+
+                <h3 class="text-primary">Why Do We Need npm?</h3>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">
+                    Install third-party packages easily.
+                  </li>
+
+                  <li class="list-group-item">Manage project dependencies.</li>
+
+                  <li class="list-group-item">
+                    Upgrade or downgrade package versions.
+                  </li>
+
+                  <li class="list-group-item">
+                    Remove packages that are no longer needed.
+                  </li>
+
+                  <li class="list-group-item">
+                    Run project scripts like development server, build, and
+                    testing.
+                  </li>
+
+                  <li class="list-group-item">
+                    Share projects with other developers using
+                    <code>package.json</code>.
+                  </li>
+                </ul>
+
+                <hr>
+
+                <!-- Purpose -->
+
+                <h3 class="text-primary">Purpose of npm</h3>
+
+                <table class="table table-bordered">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Purpose</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Install Packages</td>
+                      <td>
+                        Download libraries like Express, React, Axios, etc.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Manage Dependencies</td>
+                      <td>Keep track of all installed packages.</td>
+                    </tr>
+
+                    <tr>
+                      <td>Version Management</td>
+                      <td>
+                        Upgrade or downgrade package versions whenever required.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Run Scripts</td>
+                      <td>
+                        Execute commands such as <code>npm start</code>,
+                        <code>npm run dev</code>, and <code>npm test</code>.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>Share Projects</td>
+                      <td>
+                        Allows other developers to install all project
+                        dependencies easily.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- How npm Works -->
+
+                <h3 class="text-primary">How npm Works?</h3>
+
+                <ol class="list-group list-group-numbered mb-4">
+                  <li class="list-group-item">
+                    Developer installs a package using npm.
+                  </li>
+
+                  <li class="list-group-item">
+                    npm downloads the package from the npm Registry.
+                  </li>
+
+                  <li class="list-group-item">
+                    The package is stored inside the
+                    <code>node_modules</code> folder.
+                  </li>
+
+                  <li class="list-group-item">
+                    npm updates the <code>package.json</code> file with the
+                    dependency information.
+                  </li>
+
+                  <li class="list-group-item">
+                    The application can now use the installed package.
+                  </li>
+                </ol>
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <pre class="mb-0">Developer
+     │
+     ▼
+npm install express
+     │
+     ▼
+npm Registry
+     │
+     ▼
+Downloads Package
+     │
+     ▼
+node_modules Folder
+     │
+     ▼
+Updates package.json
+</pre>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Common npm Commands -->
+
+                <h3 class="text-primary">Common npm Commands</h3>
+
+                <table class="table table-striped table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Command</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><code>npm init</code></td>
+                      <td>Create a new Node.js project.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>npm init -y</code></td>
+                      <td>Create a project with default settings.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>npm install package-name</code></td>
+                      <td>Install a package.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>npm uninstall package-name</code></td>
+                      <td>Remove a package.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>npm update package-name</code></td>
+                      <td>Update a package.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>npm -v</code></td>
+                      <td>Display npm version.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Interview Tips -->
+
+                <h3 class="text-primary">Interview Questions</h3>
+
+                <div class="accordion" id="npmInterview">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        What is npm?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        npm stands for Node Package Manager. It is the default
+                        package manager for Node.js and is used to install,
+                        update, remove, and manage project dependencies.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        Is npm installed separately?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        No. npm is automatically installed when you install
+                        Node.js.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Quick Revision -->
+
+                <div class="card border-success mt-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Quick Revision</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>Node.js installation automatically installs npm.</li>
+
+                      <li>Always download the LTS version.</li>
+
+                      <li>npm stands for Node Package Manager.</li>
+
+                      <li>npm installs and manages project dependencies.</li>
+
+                      <li>npm can upgrade, downgrade, and remove packages.</li>
+
+                      <li>npm runs project scripts.</li>
+
+                      <li>
+                        Installed packages are stored inside
+                        <code>node_modules</code>.
+                      </li>
+
+                      <li>
+                        Dependency information is stored in
+                        <code>package.json</code>.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

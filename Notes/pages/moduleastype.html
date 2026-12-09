@@ -1,0 +1,118 @@
+<section id="moduleastype" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Features that DON'T Work in ES Modules
+                </h2>
+
+                <p class="text-muted">
+                  When <code>"type": "module"</code> is added in
+                  <code>package.json</code>, Node.js uses ES Modules (ESM). Some
+                  CommonJS features are no longer available and have different
+                  alternatives.
+                </p>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
+                      <tr>
+                        <th width="35%">CommonJS Feature</th>
+                        <th width="25%">ES Module Status</th>
+                        <th width="40%">Alternative</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>require()</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td><code>import</code></td>
+                      </tr>
+
+                      <tr>
+                        <td><code>module.exports</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td>
+                          <code>export</code> / <code>export default</code>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><code>exports</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td><code>export</code></td>
+                      </tr>
+
+                      <tr>
+                        <td><code>__dirname</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td>
+                          <code>fileURLToPath()</code> +
+                          <code>dirname()</code>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><code>__filename</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td>
+                          <code>fileURLToPath(import.meta.url)</code>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><code>require.resolve()</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td>
+                          <code>import.meta.resolve()</code>
+                          <small class="text-muted">(Newer Node.js versions)</small>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><code>require.cache</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td>No direct equivalent</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>require.main === module</code></td>
+                        <td>
+                          <span class="badge bg-danger">Not Available</span>
+                        </td>
+                        <td>
+                          Compare with
+                          <code>import.meta.url</code>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="alert alert-warning mt-4">
+                  <strong>Interview Tip:</strong><br>
+                  When using ES Modules (<code>"type": "module"</code>),
+                  CommonJS features like <code>require()</code>,
+                  <code>module.exports</code>, <code>__dirname</code>, and
+                  <code>__filename</code> are not available. Instead, use
+                  <code>import</code>/<code>export</code> and
+                  <code>import.meta.url</code> with
+                  <code>fileURLToPath()</code>.
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

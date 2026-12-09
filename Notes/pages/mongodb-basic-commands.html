@@ -1,0 +1,379 @@
+<section id="mongodb-basic-commands" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  MongoDB Basic Commands - Interview Quick Revision
+                </h2>
+
+                <!-- Show Databases -->
+                <div class="mb-4">
+                  <h4>1. Show All Databases</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>show dbs</code></pre>
+
+                  <div class="alert alert-info">
+                    Displays all available databases.
+                  </div>
+                </div>
+
+                <!-- Create/Switch Database -->
+                <div class="mb-4">
+                  <h4>2. Create or Switch Database</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>use companyDB</code></pre>
+
+                  <div class="alert alert-success">
+                    Creates the database if it doesn't exist, otherwise switches
+                    to it.
+                  </div>
+                </div>
+
+                <!-- Current Database -->
+                <div class="mb-4">
+                  <h4>3. Show Current Database</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db</code></pre>
+                </div>
+
+                <!-- Show Collections -->
+                <div class="mb-4">
+                  <h4>4. Show Collections</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>show collections</code></pre>
+                </div>
+
+                <!-- Insert One -->
+                <div class="mb-4">
+                  <h4>5. Insert One Document</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.insertOne({
+
+    name: "Sainath",
+
+    age: 24,
+
+    course: "React"
+
+})</code></pre>
+                </div>
+
+                <!-- Insert Many -->
+                <div class="mb-4">
+                  <h4>6. Insert Multiple Documents</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.insertMany([
+
+    {
+        name: "Rohith",
+        age: 23
+    },
+
+    {
+        name: "Venu",
+        age: 25
+    }
+
+])</code></pre>
+                </div>
+
+                <!-- Find -->
+                <div class="mb-4">
+                  <h4>7. Find All Documents</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.find()</code></pre>
+                </div>
+
+                <!-- Find One -->
+                <div class="mb-4">
+                  <h4>8. Find One Document</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.findOne()</code></pre>
+                </div>
+
+                <!-- Filter -->
+                <div class="mb-4">
+                  <h4>9. Find with Condition</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.find({
+
+    age: 24
+
+})</code></pre>
+                </div>
+
+                <!-- Pretty -->
+                <div class="mb-4">
+                  <h4>10. Pretty Output</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.find().pretty()</code></pre>
+                </div>
+
+                <!-- Update One -->
+                <div class="mb-4">
+                  <h4>11. Update One Document</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.updateOne(
+
+    { name: "Sainath" },
+
+    {
+        $set: {
+            age: 25
+        }
+    }
+
+)</code></pre>
+                </div>
+
+                <!-- Update Many -->
+                <div class="mb-4">
+                  <h4>12. Update Multiple Documents</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.updateMany(
+
+    {},
+
+    {
+        $set: {
+            status: "Active"
+        }
+    }
+
+)</code></pre>
+                </div>
+
+                <!-- Replace -->
+                <div class="mb-4">
+                  <h4>13. Replace One Document</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.replaceOne(
+
+    { name: "Sainath" },
+
+    {
+        name: "Sai",
+        age: 25
+    }
+
+)</code></pre>
+                </div>
+
+                <!-- Delete -->
+                <div class="mb-4">
+                  <h4>14. Delete One Document</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.deleteOne({
+
+    name: "Sai"
+
+})</code></pre>
+                </div>
+
+                <!-- Delete Many -->
+                <div class="mb-4">
+                  <h4>15. Delete Multiple Documents</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.deleteMany({
+
+    age: 25
+
+})</code></pre>
+                </div>
+
+                <!-- Count -->
+                <div class="mb-4">
+                  <h4>16. Count Documents</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.countDocuments()</code></pre>
+                </div>
+
+                <!-- Sort -->
+                <div class="mb-4">
+                  <h4>17. Sort Documents</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>// Ascending
+
+db.students.find().sort({
+
+    age: 1
+
+})
+
+// Descending
+
+db.students.find().sort({
+
+    age: -1
+
+})</code></pre>
+                </div>
+
+                <!-- Limit -->
+                <div class="mb-4">
+                  <h4>18. Limit Records</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.find().limit(5)</code></pre>
+                </div>
+
+                <!-- Skip -->
+                <div class="mb-4">
+                  <h4>19. Skip Records</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.find().skip(5)</code></pre>
+                </div>
+
+                <!-- Drop Collection -->
+                <div class="mb-4">
+                  <h4>20. Drop Collection</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.students.drop()</code></pre>
+                </div>
+
+                <!-- Drop Database -->
+                <div class="mb-4">
+                  <h4>21. Drop Database</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>db.dropDatabase()</code></pre>
+                </div>
+
+                <!-- Interview -->
+                <div class="alert alert-warning">
+                  <h4>Interview Quick Answers</h4>
+
+                  <table class="table table-bordered mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Question</th>
+                        <th>Answer</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Show all databases?</td>
+                        <td><code>show dbs</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Switch database?</td>
+                        <td><code>use databaseName</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Current database?</td>
+                        <td><code>db</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Show collections?</td>
+                        <td><code>show collections</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Insert one?</td>
+                        <td><code>insertOne()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Insert many?</td>
+                        <td><code>insertMany()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Read data?</td>
+                        <td><code>find()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Read one document?</td>
+                        <td><code>findOne()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Update data?</td>
+                        <td>
+                          <code>updateOne()</code> / <code>updateMany()</code>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Delete data?</td>
+                        <td>
+                          <code>deleteOne()</code> / <code>deleteMany()</code>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Sort documents?</td>
+                        <td><code>sort()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Limit records?</td>
+                        <td><code>limit()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Skip records?</td>
+                        <td><code>skip()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Count documents?</td>
+                        <td><code>countDocuments()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Delete collection?</td>
+                        <td><code>db.collection.drop()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Delete database?</td>
+                        <td><code>db.dropDatabase()</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Quick Revision -->
+                <div class="alert alert-success mt-4">
+                  <h4>One Minute Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>✔ <code>show dbs</code> → Show databases</li>
+
+                    <li>✔ <code>use dbName</code> → Create/Switch database</li>
+
+                    <li>✔ <code>show collections</code> → Show collections</li>
+
+                    <li>✔ <code>insertOne()</code> → Insert one document</li>
+
+                    <li>
+                      ✔ <code>insertMany()</code> → Insert multiple documents
+                    </li>
+
+                    <li>✔ <code>find()</code> → Read documents</li>
+
+                    <li>✔ <code>findOne()</code> → Read one document</li>
+
+                    <li>✔ <code>updateOne()</code> → Update one document</li>
+
+                    <li>✔ <code>deleteOne()</code> → Delete one document</li>
+
+                    <li>
+                      ✔ <code>sort()</code>, <code>limit()</code>,
+                      <code>skip()</code> → Query modifiers
+                    </li>
+
+                    <li>✔ <code>drop()</code> → Delete collection</li>
+
+                    <li>✔ <code>dropDatabase()</code> → Delete database</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- mongodb crud -->

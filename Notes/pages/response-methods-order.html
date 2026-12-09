@@ -1,0 +1,258 @@
+<section id="response-methods-order">
+            <section class="container py-5">
+              <div class="card shadow-lg border-0">
+                <!-- Header -->
+
+                <div class="card-header bg-dark text-white py-4">
+                  <h2 class="fw-bold mb-1">
+                    Express.js Response Methods
+                    <small class="fs-6">
+                      <a class="text-white" href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                    </small>
+                  </h2>
+
+                  <p class="mb-0">Quick Revision Cheat Sheet</p>
+                </div>
+
+                <div class="card-body">
+                  <!-- Alert -->
+
+                  <div class="alert alert-primary border-start border-5 border-primary">
+                    <h5 class="mb-2">Recommended Sequence in Express</h5>
+
+                    <strong>
+                      res.status() → res.send() / res.json() / res.render()
+                    </strong>
+
+                    <hr>
+
+                    <small>
+                      Express internally handles
+                      <code>res.writeHead()</code>, <code>res.write()</code> and
+                      <code>res.end()</code>.
+                    </small>
+                  </div>
+
+                  <!-- Flow -->
+
+                  <div class="card bg-light border mb-4">
+                    <div class="card-body">
+                      <pre class="mb-0 fw-bold text-primary">  
+  Client Request
+        │
+        ▼
+  res.status()
+        │
+        ▼
+  ┌────────────────────────────┐
+  │ res.send()                 │
+  │ res.json()                 │
+  │ res.render()               │
+  └────────────────────────────┘
+        │
+        ▼
+  Response Sent
+  
+  </pre>
+                    </div>
+                  </div>
+
+                  <!-- Table -->
+
+                  <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                      <thead class="table-dark">
+                        <tr>
+                          <th width="8%">#</th>
+
+                          <th width="18%">Method</th>
+
+                          <th width="32%">Purpose</th>
+
+                          <th>Quick Syntax</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>1</td>
+
+                          <td>
+                            <code>res.status()</code>
+                          </td>
+
+                          <td>Set HTTP Status Code</td>
+
+                          <td>
+                            <pre class="mb-0"><code>res.status(200).send("Success");</code></pre>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>2</td>
+
+                          <td>
+                            <code>res.send()</code>
+                          </td>
+
+                          <td>Send HTML, Text, Object or Array</td>
+
+                          <td>
+                            <pre class="mb-0"><code>res.send("Hello World");</code></pre>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>3</td>
+
+                          <td>
+                            <code>res.json()</code>
+                          </td>
+
+                          <td>Send JSON Response</td>
+
+                          <td>
+                            <pre class="mb-0"><code>res.json({
+      name:"Sainath"
+  });</code></pre>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>4</td>
+
+                          <td>
+                            <code>res.render()</code>
+                          </td>
+
+                          <td>Render Dynamic HTML using EJS</td>
+
+                          <td>
+                            <pre class="mb-0"><code>res.render("home",{
+      username:"Sainath"
+  });</code></pre>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Node.js HTTP Module -->
+
+            <section class="container pb-5">
+              <div class="card shadow border-0">
+                <div class="card-header bg-secondary text-white">
+                  <h4 class="mb-0">Node.js HTTP Module Response Methods</h4>
+                </div>
+
+                <div class="card-body">
+                  <div class="alert alert-warning">
+                    <strong>Note:</strong>
+
+                    These methods are generally used with the
+                    <code>http</code> module. Express internally uses these
+                    methods, so you normally don't call them directly.
+                  </div>
+
+                  <table class="table table-bordered">
+                    <thead class="table-light">
+                      <tr>
+                        <th>#</th>
+
+                        <th>Method</th>
+
+                        <th>Purpose</th>
+
+                        <th>Syntax</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+
+                        <td>
+                          <code>res.writeHead()</code>
+                        </td>
+
+                        <td>Set Status Code &amp; Headers</td>
+
+                        <td>
+                          <pre class="mb-0"><code>res.writeHead(200,{
+      "Content-Type":"text/html"
+  });</code></pre>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>2</td>
+
+                        <td>
+                          <code>res.write()</code>
+                        </td>
+
+                        <td>Write Response Body</td>
+
+                        <td>
+                          <pre class="mb-0"><code>res.write("<h1>Hello</h1>");</code></pre>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>3</td>
+
+                        <td>
+                          <code>res.end()</code>
+                        </td>
+
+                        <td>End Response</td>
+
+                        <td>
+                          <pre class="mb-0"><code>res.end();</code></pre>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quick Memory -->
+
+            <section class="container pb-5">
+              <div class="alert alert-success border-start border-5 border-success shadow">
+                <h4>🎯 Interview Memory Trick</h4>
+
+                <pre class="mb-0 fw-bold">  
+  Express
+  
+  res.status()
+        ↓
+  res.send()
+  
+  OR
+  
+  res.json()
+  
+  OR
+  
+  res.render()
+  
+  ----------------------------
+  
+  Node.js HTTP
+  
+  res.writeHead()
+        ↓
+  res.write()
+        ↓
+  res.end()
+  
+  </pre>
+              </div>
+            </section>
+          </section>
+          <!-- node facts checklist -->

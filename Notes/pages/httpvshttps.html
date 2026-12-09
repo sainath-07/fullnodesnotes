@@ -1,0 +1,193 @@
+<section id="httpvshttps" class="container my-5">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">HTTP vs HTTPS (Quick Interview Revision)</h2>
+              </div>
+
+              <div class="card-body">
+                <!-- What is HTTP -->
+
+                <h4 class="text-primary">1. What is HTTP Server?</h4>
+
+                <p>
+                  <strong>HTTP (HyperText Transfer Protocol)</strong> is a
+                  protocol used to transfer data between the client (browser)
+                  and the server. By default, it is
+                  <strong>not secure</strong> because data is sent in plain
+                  text.
+                </p>
+
+                <div class="alert alert-warning mb-3">
+                  <strong>Quick Points</strong>
+                  <ul class="mb-0 mt-2">
+                    <li>Default Port: <strong>80</strong></li>
+                    <li>Data is transferred in plain text.</li>
+                    <li>No encryption by default.</li>
+                    <li>
+                      Used for local development and low-security applications.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- HTTP Code -->
+
+                <h5>Simple HTTP Server</h5>
+
+                <pre class="bg-light p-3 rounded"><code>const http = require("http");
+
+const server = http.createServer((req, res) =&gt; {
+
+    res.writeHead(200, {
+        "Content-Type": "text/html"
+    });
+
+    res.write("&lt;h1&gt;Simple HTTP Server&lt;/h1&gt;");
+    res.end();
+
+});
+
+server.listen(3000, () =&gt; {
+    console.log("HTTP Server Running...");
+});
+</code></pre>
+
+                <hr>
+
+                <!-- HTTPS -->
+
+                <h4 class="text-success">2. What is HTTPS Server?</h4>
+
+                <p>
+                  <strong>HTTPS (HyperText Transfer Protocol Secure)</strong> is
+                  the secure version of HTTP. It encrypts data using
+                  <strong>SSL/TLS certificates</strong>, making communication
+                  safe between the browser and the server.
+                </p>
+
+                <div class="alert alert-success mb-3">
+                  <strong>Quick Points</strong>
+
+                  <ul class="mb-0 mt-2">
+                    <li>Default Port: <strong>443</strong></li>
+                    <li>Uses SSL/TLS Certificates.</li>
+                    <li>Data is encrypted.</li>
+                    <li>
+                      Used for Banking, Finance, E-commerce, Healthcare, Login
+                      Systems.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- HTTPS CODE -->
+
+                <h5>Simple HTTPS Server</h5>
+
+                <pre class="bg-light p-3 rounded"><code>const https = require("https");
+const fs = require("fs");
+
+const options = {
+    key: fs.readFileSync("key.pem"),
+    cert: fs.readFileSync("cert.pem")
+};
+
+const server = https.createServer(options, (req, res) =&gt; {
+
+    res.writeHead(200, {
+        "Content-Type": "text/html"
+    });
+
+    res.write("&lt;h1&gt;Simple HTTPS Server&lt;/h1&gt;");
+    res.end();
+
+});
+
+server.listen(3000, () =&gt; {
+    console.log("HTTPS Server Running...");
+});
+</code></pre>
+
+                <hr>
+
+                <!-- Difference -->
+
+                <h4 class="text-danger">3. HTTP vs HTTPS</h4>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Feature</th>
+                        <th>HTTP</th>
+                        <th>HTTPS</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Full Form</td>
+                        <td>HyperText Transfer Protocol</td>
+                        <td>HyperText Transfer Protocol Secure</td>
+                      </tr>
+
+                      <tr>
+                        <td>Default Port</td>
+                        <td>80</td>
+                        <td>443</td>
+                      </tr>
+
+                      <tr>
+                        <td>Security</td>
+                        <td>❌ No</td>
+                        <td>✅ Yes (SSL/TLS)</td>
+                      </tr>
+
+                      <tr>
+                        <td>Data Transfer</td>
+                        <td>Plain Text</td>
+                        <td>Encrypted</td>
+                      </tr>
+
+                      <tr>
+                        <td>Certificate Required</td>
+                        <td>❌ No</td>
+                        <td>✅ Yes</td>
+                      </tr>
+
+                      <tr>
+                        <td>Performance</td>
+                        <td>Slightly Faster</td>
+                        <td>Almost Same (Modern Browsers)</td>
+                      </tr>
+
+                      <tr>
+                        <td>Used For</td>
+                        <td>Local Testing, Internal Apps</td>
+                        <td>Banking, Finance, Shopping, Login Systems</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Interview Tips -->
+
+                <div class="alert alert-info mt-4">
+                  <h5>Interview Quick Revision</h5>
+
+                  <ul class="mb-0">
+                    <li>HTTP module creates a normal web server.</li>
+                    <li>HTTPS module creates a secure web server.</li>
+                    <li>
+                      HTTPS requires SSL/TLS certificates (<code>key.pem</code>
+                      and <code>cert.pem</code>).
+                    </li>
+                    <li>Modern production applications always use HTTPS.</li>
+                    <li>
+                      Browsers mark HTTP websites as
+                      <strong>"Not Secure"</strong>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>

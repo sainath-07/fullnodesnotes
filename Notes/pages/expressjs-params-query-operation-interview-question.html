@@ -1,0 +1,475 @@
+<section id="expressjs-params-query-operation-interview-question" class="container my-5">
+            <div class="card shadow">
+              <div class="card-body">
+                <h1 class="text-primary">
+                  Express.js Route Params &amp; Query Params Interview Handbook
+                </h1>
+                <p class="lead">20 Real Coding-Based Interview Questions</p>
+                <div class="alert alert-info">
+                  Topics: req.params, req.query, route order, debugging, API
+                  design, pagination, filtering, sorting, production scenarios.
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 1: Route Parameter Basics</h5>
+                    <span class="badge bg-success">Easy</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Predict the output
+                      for GET /users/10
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",(req,res)=&gt;{
+ console.log(req.params.id);
+ res.send(req.params.id);
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>10
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Route parameters come from
+                      the URL path.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 2: Query Parameter Basics</h5>
+                    <span class="badge bg-success">Easy</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Predict the output
+                      for GET /users?page=2
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;{
+ console.log(req.query.page);
+ res.send(req.query.page);
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>2
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Query parameters are
+                      available in req.query.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 3: Find the Bug</h5>
+                    <span class="badge bg-success">Easy</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Identify the mistake.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",(req,res)=&gt;{
+ const id=req.query.id;
+ res.send(id);
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Use req.params.id.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> The value comes from the
+                      route path.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 4: Route Order</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Which route executes?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",a);
+app.get("/users/profile",b);</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Dynamic route
+                      executes first.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Express matches top to
+                      bottom.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 5: Static Before Dynamic</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> How do you fix the
+                      above?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/profile",b);
+app.get("/users/:id",a);</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Place static route
+                      first.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Specific routes should come
+                      before dynamic routes.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 6: Multiple Route Params</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Predict req.params.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// GET /users/5/orders/100
+app.get("/users/:userId/orders/:orderId",(req,res)=&gt;{
+ res.json(req.params);
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>{userId:"5",orderId:"100"}
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Each placeholder becomes a
+                      property.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 7: Multiple Query Params</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Predict req.query.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// GET /users?page=1&amp;limit=10&amp;sort=name</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>{page:"1",limit:"10",sort:"name"}
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> All query values are
+                      strings.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 8: Route + Query</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><strong>Interview Question:</strong> Predict output.</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// GET /users/5?active=true
+app.get("/users/:id",(req,res)=&gt;{
+ res.json({params:req.params,query:req.query});
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>params:{id:"5"},
+                      query:{active:"true"}
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Both can be used together.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 9: Pagination</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Implement pagination.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>const {page=1,limit=10}=req.query;</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Read page and limit
+                      from req.query.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Common production pattern.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 10: Search API</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Design GET
+                      /users?name=sai
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>const {name}=req.query;</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Filter using
+                      req.query.name.
+                    </div>
+                    <p><strong>Explanation:</strong> Used for searching.</p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 11: Sorting</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Design GET
+                      /users?sort=name
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>const {sort}=req.query;</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Read sort from
+                      req.query.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Useful for sorting APIs.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 12: Filtering</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Design GET
+                      /products?category=mobile
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>const {category}=req.query;</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Filter by category.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Common e-commerce pattern.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 13: Convert Types</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Why use
+                      Number(req.params.id)?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>const id=Number(req.params.id);</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>req.params values
+                      are strings.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Convert before numeric
+                      comparisons.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 14: Route Conflict</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><strong>Interview Question:</strong> Which executes?</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/:page",a);
+app.get("/home",b);</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>First route.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Dynamic route matches
+                      'home'.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 15: Optional Query</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Handle optional
+                      search.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>const {search=""}=req.query;</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Uses default when
+                      missing.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Good for optional filters.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 16: Find Bug 2</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><strong>Interview Question:</strong> Bug?</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>if(req.params.id===1){...}</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Compare with
+                      '1' or convert to number.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Route params are strings.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 17: Nested Resources</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><strong>Interview Question:</strong> Design endpoint.</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>GET /users/:id/posts?page=2</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Use params for user
+                      ID, query for pagination.
+                    </div>
+                    <p><strong>Explanation:</strong> REST convention.</p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 18: Status Code</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><strong>Interview Question:</strong> User not found.</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>res.status(404).json({message:"Not Found"});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>404
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Resource doesn't exist.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 19: Real Interview</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based / 4-5 YOE</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Design GET
+                      /products/:id/reviews?rating=5&amp;page=1
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// implement</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Use params for
+                      product ID and query for filters/pagination.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Combines params and query in
+                      one API.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 20: Best Practices</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> When should you use
+                      params vs query?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// discussion</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Params identify
+                      resources; query filters/searches.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Follow REST conventions.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="alert alert-success">
+                  <h4>Quick Revision</h4>
+                  <ul>
+                    <li>
+                      <code>req.params</code> → Identify a specific resource
+                      (e.g. /users/10).
+                    </li>
+                    <li>
+                      <code>req.query</code> → Search, filter, sort, paginate
+                      (e.g. ?page=2).
+                    </li>
+                    <li>Route parameter values are strings.</li>
+                    <li>
+                      Static routes should be registered before dynamic routes.
+                    </li>
+                    <li>
+                      Use route params for resource IDs and query params for
+                      optional data.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- things wont work in module as type -->

@@ -1,0 +1,153 @@
+<section id="res.end()vsprocess.exit()" class="container my-5">
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-body">
+                <h2 class="text-primary mb-3">
+                  1. <code>res.end()</code> vs <code>process.exit()</code>
+                </h2>
+
+                <table class="table table-bordered table-striped">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>res.end()</th>
+                      <th>process.exit()</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Ends the current HTTP response.</td>
+                      <td>Stops the entire Node.js application.</td>
+                    </tr>
+                    <tr>
+                      <td>Sends the response completely to the browser.</td>
+                      <td>Terminates the running server/process.</td>
+                    </tr>
+                    <tr>
+                      <td>Only affects the current request.</td>
+                      <td>Affects the whole application.</td>
+                    </tr>
+                    <tr>
+                      <td>Server continues listening for new requests.</td>
+                      <td>Server stops and must be started again.</td>
+                    </tr>
+                    <tr>
+                      <td>Used in almost every HTTP request.</td>
+                      <td>Rarely used in web servers.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-info">
+                  <strong>res.end()</strong>
+                  <ul class="mb-0">
+                    <li>Ends the response sent from the server.</li>
+                    <li>
+                      If you don't call <code>res.end()</code>, the browser
+                      keeps waiting because it thinks more data is still coming.
+                    </li>
+                    <li>
+                      Always call <code>res.end()</code> after sending the
+                      response (unless another method ends it automatically).
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="alert alert-warning">
+                  <strong>process.exit()</strong>
+                  <ul class="mb-0">
+                    <li>Stops the entire Node.js process immediately.</li>
+                    <li>If your HTTP server is running, it will also stop.</li>
+                    <li>
+                      You must restart the server to accept requests again.
+                    </li>
+                    <li>
+                      Generally used only in CLI applications, scripts, or fatal
+                      error situations.
+                    </li>
+                  </ul>
+                </div>
+
+                <pre class="bg-dark text-light p-3 rounded"><code>const http = require("http");
+
+const server = http.createServer((req, res) =&gt; {
+
+    res.writeHead(200, {
+        "Content-Type": "text/html"
+    });
+
+    res.write("Hello World");
+
+    res.end();       // Ends the current response
+
+    // process.exit(); // Stops the entire Node.js server
+});
+
+server.listen(3000);</code></pre>
+
+                <div class="alert alert-success mb-0">
+                  <strong>Interview Tip:</strong><br>
+                  <code>res.end()</code> ends the current client response,
+                  whereas <code>process.exit()</code> terminates the entire
+                  Node.js application.
+                </div>
+              </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-3">
+                  2. <code>node --watch filename</code>
+                </h2>
+
+                <p>
+                  <code>--watch</code> is a built-in Node.js feature that
+                  automatically restarts your application whenever a file
+                  changes.
+                </p>
+
+                <div class="alert alert-info">
+                  <strong>Why use it?</strong>
+                  <ul class="mb-0">
+                    <li>
+                      No need to install third-party packages like
+                      <code>nodemon</code>.
+                    </li>
+                    <li>Useful during development.</li>
+                    <li>
+                      Automatically reloads your server after saving changes.
+                    </li>
+                  </ul>
+                </div>
+
+                <h5>Command</h5>
+
+                <pre class="bg-dark text-light p-3 rounded"><code>node --watch app.js</code></pre>
+
+                <h5>How it works</h5>
+
+                <ol>
+                  <li>
+                    Start the application using
+                    <code>node --watch app.js</code>.
+                  </li>
+                  <li>Edit and save the file.</li>
+                  <li>Node.js automatically restarts the application.</li>
+                  <li>No need to stop and run the server manually.</li>
+                </ol>
+
+                <div class="alert alert-secondary">
+                  <strong>Note:</strong>
+                  <ul class="mb-0">
+                    <li>Available in modern versions of Node.js (v18.11+).</li>
+                    <li>Mainly intended for development, not production.</li>
+                  </ul>
+                </div>
+
+                <div class="alert alert-success mb-0">
+                  <strong>Interview Tip:</strong><br>
+                  <code>node --watch</code> is Node.js's built-in alternative to
+                  <code>nodemon</code> for automatically restarting applications
+                  during development.
+                </div>
+              </div>
+            </div>
+          </section>

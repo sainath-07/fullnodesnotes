@@ -1,0 +1,233 @@
+<section id="nodemon" class="container my-5">
+            <!-- ============================================= -->
+            <!-- Simple HTTP Server Example -->
+            <!-- ============================================= -->
+
+            <div class="card shadow border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  Nodemon setup with Simple HTTP Server Example
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <pre class="bg-dark text-light p-3 rounded"><code>const http = require("http");
+
+const server = http.createServer((req, res) =&gt; {
+
+    res.writeHead(200, {
+        "Content-Type": "application/json"
+    });
+
+    res.write(JSON.stringify({
+        name: "Sainath"
+    }));
+
+    res.end();
+
+});
+
+server.listen(3000, () =&gt; {
+    console.log("SERVER HAS BEEN STARTED SUCCESSFULLY");
+});</code></pre>
+              </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- Code Explanation -->
+            <!-- ============================================= -->
+
+            <div class="card shadow mt-4 border-0">
+              <div class="card-header bg-success text-white">
+                <h3 class="mb-0">Code Explanation</h3>
+              </div>
+
+              <div class="card-body">
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Code</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><code>require("http")</code></td>
+                      <td>Imports the built-in HTTP module.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>createServer()</code></td>
+                      <td>Creates a new HTTP server.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>req</code></td>
+                      <td>Contains client request information.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>res</code></td>
+                      <td>Sends a response back to the client.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>writeHead(200,...)</code></td>
+                      <td>
+                        Sends status code <strong>200 OK</strong> and response
+                        headers.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td><code>Content-Type : application/json</code></td>
+                      <td>Tells the browser that the response is JSON.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>JSON.stringify()</code></td>
+                      <td>Converts a JavaScript object into a JSON string.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>write()</code></td>
+                      <td>Writes the JSON data to the response body.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>end()</code></td>
+                      <td>Ends the response and sends it to the client.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>listen(3000)</code></td>
+                      <td>Starts the server on port <strong>3000</strong>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- Output -->
+            <!-- ============================================= -->
+
+            <div class="card shadow mt-4 border-0">
+              <div class="card-header bg-info text-white">
+                <h3 class="mb-0">Output</h3>
+              </div>
+
+              <div class="card-body">
+                <p><strong>Console:</strong></p>
+
+                <pre class="bg-dark text-light p-3 rounded"><code>SERVER HAS BEEN STARTED SUCCESSFULLY</code></pre>
+
+                <p><strong>Browser / Postman Response:</strong></p>
+
+                <pre class="bg-dark text-light p-3 rounded"><code>{
+   "name":"Sainath"
+}</code></pre>
+              </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- Nodemon -->
+            <!-- ============================================= -->
+
+            <div class="card shadow mt-4 border-0">
+              <div class="card-header bg-warning">
+                <h3 class="mb-0">Nodemon</h3>
+              </div>
+
+              <div class="card-body">
+                <p>
+                  <strong>Nodemon</strong> automatically restarts the Node.js
+                  server whenever you save changes to your files.
+                </p>
+
+                <pre class="bg-dark text-light p-3 rounded"><code>nodemon index.js</code></pre>
+
+                <div class="alert alert-success mb-0">
+                  <strong>Benefit:</strong>
+
+                  No need to stop and restart the server manually after every
+                  code change.
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- package.json -->
+            <!-- ============================================= -->
+
+            <div class="card shadow mt-4 border-0">
+              <div class="card-header bg-secondary text-white">
+                <h3 class="mb-0">package.json</h3>
+              </div>
+
+              <div class="card-body">
+                <pre class="bg-dark text-light p-3 rounded"><code>{
+  "scripts": {
+    "start": "nodemon index.js" //enter filename which you want to auto run.
+
+  },
+  "dependencies": {
+    "nodemon": "^3.1.14"
+  }
+}</code></pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Property</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td><code>scripts</code></td>
+                      <td>Stores reusable npm commands.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>start</code></td>
+                      <td>Runs the application using Nodemon.</td>
+                    </tr>
+
+                    <tr>
+                      <td><code>dependencies</code></td>
+                      <td>Lists packages required by the project.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- Run Commands -->
+            <!-- ============================================= -->
+
+            <div class="card shadow mt-4 border-0">
+              <div class="card-header bg-dark text-white">
+                <h3 class="mb-0">Run Commands</h3>
+              </div>
+
+              <div class="card-body">
+                <pre class="bg-dark text-light p-3 rounded"><code>npm install
+
+npm start</code></pre>
+
+                <div class="alert alert-primary mb-0">
+                  <strong>Note:</strong>
+
+                  Before running <code>npm start</code>, make sure the
+                  <strong>package.json</strong> file contains the
+                  <code>"start"</code> script.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- diff node --watch , res.end() vs process.exit() -->

@@ -1,0 +1,316 @@
+<section id="nodejs-quick-cheetsheet" class="container py-5">
+            <style>
+              .docs-header {
+                background: #111827;
+                color: #fff;
+                border-radius: 18px;
+                padding: 45px;
+              }
+
+              .docs-header h2 {
+                font-weight: 700;
+                margin-bottom: 8px;
+              }
+
+              .docs-header p {
+                color: #cbd5e1;
+                margin: 0;
+              }
+
+              .topic-card {
+                display: block;
+                text-decoration: none;
+                background: #fff;
+                border: 1px solid #e5e7eb;
+                border-radius: 16px;
+                padding: 22px;
+                height: 100%;
+                transition: 0.3s;
+                color: #212529;
+              }
+
+              .topic-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+                border-color: #0d6efd;
+                text-decoration: none;
+                color: #212529;
+              }
+
+              .topic-number {
+                width: 52px;
+                height: 52px;
+
+                border-radius: 50%;
+                background: #eef4ff;
+                color: #0d6efd;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                font-weight: bold;
+                font-size: 18px;
+
+                margin-bottom: 18px;
+              }
+
+              .topic-title {
+                font-size: 18px;
+                font-weight: 600;
+                margin-bottom: 10px;
+              }
+
+              .topic-desc {
+                color: #6c757d;
+                font-size: 14px;
+                min-height: 45px;
+              }
+
+              .topic-link {
+                color: #0d6efd;
+                font-weight: 600;
+              }
+            </style>
+
+            <!-- Header -->
+
+            <div class="docs-header shadow mb-5">
+              <h2>📘 Node.js &amp; Express.js Cheat Sheet</h2>
+
+              <p>Interview Ready • Quick Revision • 15 Topics</p>
+            </div>
+
+            <div class="row g-4">
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#expressjs-crud-operation-interview-question" class="topic-card">
+                  <div class="topic-number">01</div>
+
+                  <div class="topic-title">Express CRUD</div>
+
+                  <div class="topic-desc">
+                    GET, POST, PUT, PATCH, DELETE, Route Params &amp; Query Params.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#Render HTML File in Express.js" class="topic-card">
+                  <div class="topic-number">02</div>
+
+                  <div class="topic-title">res.sendFile()</div>
+
+                  <div class="topic-desc">
+                    Sending HTML files as response to browser.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#typesofmiddlewares" class="topic-card">
+                  <div class="topic-number">03</div>
+
+                  <div class="topic-title">Middleware</div>
+
+                  <div class="topic-desc">
+                    Built-in, Custom, Authentication, 404 &amp; Error Handler.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#response-methods-order" class="topic-card">
+                  <div class="topic-number">04</div>
+
+                  <div class="topic-title">Response Methods</div>
+
+                  <div class="topic-desc">
+                    res.send(), res.json(), res.status(), res.render() and more.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#Express.js Application Setup Order" class="topic-card">
+                  <div class="topic-number">05</div>
+
+                  <div class="topic-title">Express Flow</div>
+
+                  <div class="topic-desc">
+                    app.set(), app.use(), Routes, Error Handler &amp; app.listen().
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#EJS-TEMPLATE-ENGINE" class="topic-card">
+                  <div class="topic-number">06</div>
+
+                  <div class="topic-title">EJS Template Engine</div>
+
+                  <div class="topic-desc">
+                    Variables, Loops, Conditions &amp; Dynamic HTML.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#MVC-Architecture" class="topic-card">
+                  <div class="topic-number">07</div>
+
+                  <div class="topic-title">MVC Architecture</div>
+
+                  <div class="topic-desc">
+                    Folder structure and request flow.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#RDBMS-NON-RDBMS" class="topic-card">
+                  <div class="topic-number">08</div>
+
+                  <div class="topic-title">MongoDB Basics</div>
+
+                  <div class="topic-desc">
+                    MongoDB vs RDBMS and Basic Commands.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#mongodb-crud-operations" class="topic-card">
+                  <div class="topic-number">09</div>
+
+                  <div class="topic-title">MongoDB CRUD</div>
+
+                  <div class="topic-desc">
+                    CRUD operations using Express HTTP methods.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#mongoose-crud-operations" class="topic-card">
+                  <div class="topic-number">10</div>
+
+                  <div class="topic-title">Mongoose</div>
+
+                  <div class="topic-desc">
+                    Schema, Model, Connection &amp; CRUD Operations.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#multer" class="topic-card">
+                  <div class="topic-number">11</div>
+
+                  <div class="topic-title">Multer</div>
+
+                  <div class="topic-desc">
+                    File Upload using Multer Middleware.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <!-- Card -->
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#dotenv" class="topic-card">
+                  <div class="topic-number">12</div>
+
+                  <div class="topic-title">Environment Variables</div>
+
+                  <div class="topic-desc">dotenv configuration and usage.</div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#gmailIntegration" class="topic-card">
+                  <div class="topic-number">13</div>
+
+                  <div class="topic-title">Mail Integration</div>
+
+                  <div class="topic-desc">Nodemailer with Gmail SMTP.</div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#jwt-express-crud" class="topic-card">
+                  <div class="topic-number">14</div>
+
+                  <div class="topic-title">JWT &amp; Cookies</div>
+
+                  <div class="topic-desc">
+                    Authentication flow with Express CRUD.
+                  </div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+
+              <div class="col-lg-4 col-md-6">
+                <a href="#authentication" class="topic-card">
+                  <div class="topic-number">15</div>
+
+                  <div class="topic-title">Authentication</div>
+
+                  <div class="topic-desc">JWT, Cookies, Session and OAuth.</div>
+
+                  <div class="topic-link">View Topic →</div>
+                </a>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!--  -->

@@ -1,0 +1,335 @@
+<section id="default-events">
+            <div class="p-4 rounded bg-primary text-white mb-4">
+              <h1>Node.js Built-in (Default) Events</h1>
+              <p>Interview Notes • Cheat Sheet • Real-world Examples</p>
+            </div>
+
+            <div class="alert alert-info">
+              <b>Important:</b> These are
+              <strong>built-in events</strong> emitted by Node.js modules. You
+              usually <strong>do not call <code>emit()</code></strong> yourself.
+              Node.js emits these events internally, and you listen using
+              <code>.on()</code>.
+            </div>
+
+            <h2 class="section-title mb-3">How Built-in Events Work</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <pre><code>Browser
+   │
+   ▼
+HTTP Request
+   │
+   ▼
+Node.js internally emits
+"request"
+   │
+   ▼
+server.on("request", callback)</code></pre>
+
+                <p>
+                  You only register the listener. Node.js triggers the event
+                  automatically.
+                </p>
+              </div>
+            </div>
+
+            <h2 class="section-title">1. HTTP Server Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <table class="table table-bordered">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>When It Fires</th>
+                      <th>Real-world Use</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>request</td>
+                      <td>New HTTP request arrives</td>
+                      <td>Handle API request</td>
+                    </tr>
+                    <tr>
+                      <td>connection</td>
+                      <td>TCP connection established</td>
+                      <td>Track clients</td>
+                    </tr>
+                    <tr>
+                      <td>listening</td>
+                      <td>Server starts listening</td>
+                      <td>Log server start</td>
+                    </tr>
+                    <tr>
+                      <td>close</td>
+                      <td>Server closes</td>
+                      <td>Cleanup</td>
+                    </tr>
+                    <tr>
+                      <td>error</td>
+                      <td>Server error occurs</td>
+                      <td>Error handling</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <pre><code>server.on("request",(req,res)=&gt;{
+   res.end("Hello");
+});</code></pre>
+              </div>
+            </div>
+
+            <h2 class="section-title">2. Read Stream Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <table class="table table-bordered">
+                  <tbody><tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                  <tr>
+                    <td>open</td>
+                    <td>File opened</td>
+                  </tr>
+                  <tr>
+                    <td>ready</td>
+                    <td>Ready for reading</td>
+                  </tr>
+                  <tr>
+                    <td>data</td>
+                    <td>Chunk received</td>
+                  </tr>
+                  <tr>
+                    <td>end</td>
+                    <td>All data read</td>
+                  </tr>
+                  <tr>
+                    <td>close</td>
+                    <td>Stream closed</td>
+                  </tr>
+                  <tr>
+                    <td>error</td>
+                    <td>Error while reading</td>
+                  </tr>
+                </tbody></table>
+
+                <pre><code>const stream=fs.createReadStream("demo.txt");
+
+stream.on("data",(chunk)=&gt;{
+ console.log(chunk.toString());
+});
+
+stream.on("end",()=&gt;{
+ console.log("Finished");
+});</code></pre>
+              </div>
+            </div>
+
+            <h2 class="section-title">3. Write Stream Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <table class="table table-bordered">
+                  <tbody><tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                  </tr>
+                  <tr>
+                    <td>open</td>
+                    <td>File opened</td>
+                  </tr>
+                  <tr>
+                    <td>drain</td>
+                    <td>Buffer emptied</td>
+                  </tr>
+                  <tr>
+                    <td>finish</td>
+                    <td>Writing finished</td>
+                  </tr>
+                  <tr>
+                    <td>close</td>
+                    <td>Stream closed</td>
+                  </tr>
+                  <tr>
+                    <td>error</td>
+                    <td>Error occurred</td>
+                  </tr>
+                </tbody></table>
+              </div>
+            </div>
+
+            <h2 class="section-title">4. Process Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <table class="table table-bordered">
+                  <tbody><tr>
+                    <th>Event</th>
+                    <th>Purpose</th>
+                  </tr>
+                  <tr>
+                    <td>exit</td>
+                    <td>Process exiting</td>
+                  </tr>
+                  <tr>
+                    <td>beforeExit</td>
+                    <td>Before exit</td>
+                  </tr>
+                  <tr>
+                    <td>warning</td>
+                    <td>Node warning</td>
+                  </tr>
+                  <tr>
+                    <td>uncaughtException</td>
+                    <td>Unhandled exception</td>
+                  </tr>
+                  <tr>
+                    <td>unhandledRejection</td>
+                    <td>Unhandled Promise rejection</td>
+                  </tr>
+                  <tr>
+                    <td>SIGINT</td>
+                    <td>Ctrl + C</td>
+                  </tr>
+                  <tr>
+                    <td>SIGTERM</td>
+                    <td>Termination signal</td>
+                  </tr>
+                </tbody></table>
+
+                <pre><code>process.on("exit",()=&gt;{
+ console.log("Application Closing");
+});</code></pre>
+              </div>
+            </div>
+
+            <h2 class="section-title">5. Child Process Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <ul>
+                  <li>spawn</li>
+                  <li>exit</li>
+                  <li>close</li>
+                  <li>disconnect</li>
+                  <li>message</li>
+                  <li>error</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 class="section-title">6. Readline Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <ul>
+                  <li>line</li>
+                  <li>close</li>
+                  <li>pause</li>
+                  <li>resume</li>
+                  <li>SIGINT</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 class="section-title">7. Net (TCP) Server Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <ul>
+                  <li>connection</li>
+                  <li>listening</li>
+                  <li>close</li>
+                  <li>error</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 class="section-title">8. IncomingMessage Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <ul>
+                  <li>data</li>
+                  <li>end</li>
+                  <li>close</li>
+                  <li>aborted</li>
+                  <li>error</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 class="section-title">9. ServerResponse Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <ul>
+                  <li>finish</li>
+                  <li>close</li>
+                  <li>error</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 class="section-title">Most Common Interview Events</h2>
+
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <table class="table table-striped table-bordered">
+                  <thead>
+                    <tr>
+                      <th>Module</th>
+                      <th>Events Most Asked</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>HTTP</td>
+                      <td>request, close, error</td>
+                    </tr>
+                    <tr>
+                      <td>Streams</td>
+                      <td>data, end, error, close</td>
+                    </tr>
+                    <tr>
+                      <td>Process</td>
+                      <td>exit, uncaughtException, unhandledRejection</td>
+                    </tr>
+                    <tr>
+                      <td>Readline</td>
+                      <td>line</td>
+                    </tr>
+                    <tr>
+                      <td>Child Process</td>
+                      <td>exit, close, error</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="alert alert-success mt-4">
+              <h4>Interview Tip</h4>
+
+              <p>
+                <strong>Question:</strong> Do we call <code>emit()</code> for
+                built-in events?
+              </p>
+
+              <p>
+                <strong>Answer:</strong> No. Node.js emits built-in events
+                automatically. Developers usually register listeners using
+                <code>on()</code>. You only call <code>emit()</code> for your
+                own custom events.
+              </p>
+            </div>
+          </section>
+          <hr>
+
+          <!-- interview questions -->

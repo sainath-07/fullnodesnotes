@@ -1,0 +1,657 @@
+<section id="gmailIntegration" class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  📧 Nodemailer in Express.js (Complete Interview Notes)
+                  <small class="fs-6">
+                    <a class="text-white" href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Introduction -->
+
+                <div class="alert alert-info">
+                  <h4>What is Nodemailer?</h4>
+
+                  <p class="mb-0">
+                    <strong>Nodemailer</strong> is a Node.js package used to
+                    send emails from a server. It can send emails through Gmail,
+                    Outlook, Yahoo, SMTP servers, and many other email
+                    providers.
+                  </p>
+                </div>
+
+                <hr>
+
+                <!-- Why Nodemailer -->
+
+                <h3 class="text-primary">Why do we use Nodemailer?</h3>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">
+                    ✔ Send Contact Us form emails.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Send OTP verification emails.
+                  </li>
+
+                  <li class="list-group-item">✔ Send Password Reset links.</li>
+
+                  <li class="list-group-item">
+                    ✔ Send Registration Welcome emails.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Send Invoice or Order Confirmation emails.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Send Notifications automatically.
+                  </li>
+                </ul>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  Nodemailer is used to send emails from a Node.js application
+                  using SMTP or email services like Gmail.
+                </div>
+
+                <hr>
+
+                <!-- Installation -->
+
+                <h3 class="text-success">Installation</h3>
+
+                <pre class="bg-dark text-white p-3 rounded">npm install nodemailer
+</pre>
+
+                <hr>
+
+                <!-- Flow -->
+
+                <h3 class="text-primary">Email Sending Flow</h3>
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <ol>
+                      <li>User fills the contact form.</li>
+
+                      <li>Frontend sends data to Express API.</li>
+
+                      <li>Express receives the request.</li>
+
+                      <li>Nodemailer creates a transporter.</li>
+
+                      <li>Email details are prepared.</li>
+
+                      <li>Nodemailer connects to Gmail SMTP.</li>
+
+                      <li>Email is delivered to the recipient.</li>
+
+                      <li>Success or error response is returned.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Required Modules -->
+
+                <h2 class="text-danger">Step 1 - Import Required Modules</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">import express from "express";
+import cors from "cors";
+import nodemailer from "nodemailer";
+
+const app = express();
+</pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Module</th>
+
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>express</td>
+
+                      <td>Create Express server.</td>
+                    </tr>
+
+                    <tr>
+                      <td>cors</td>
+
+                      <td>Allow frontend requests.</td>
+                    </tr>
+
+                    <tr>
+                      <td>nodemailer</td>
+
+                      <td>Send emails from Node.js.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  Express creates the server, CORS allows cross-origin requests,
+                  and Nodemailer sends emails.
+                </div>
+
+                <hr>
+
+                <!-- Middleware -->
+
+                <h2 class="text-danger">Step 2 - Built-in Middleware</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">app.use(cors());
+
+app.use(express.json());
+
+app.use(express.urlencoded({
+    extended: true
+}));
+</pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th>Middleware</th>
+
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>cors()</td>
+
+                      <td>
+                        Allows frontend applications to call backend APIs.
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>express.json()</td>
+
+                      <td>Reads JSON request body.</td>
+                    </tr>
+
+                    <tr>
+                      <td>express.urlencoded()</td>
+
+                      <td>Reads form data.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  Middleware processes incoming requests before they reach the
+                  route handler.
+                </div>
+
+                <hr>
+
+                <!-- Route -->
+
+                <h2 class="text-danger">Step 3 - Create Mail Route</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">app.post("/send-mail", async (req, res) =&gt; {
+
+    const { name, email, message } = req.body;
+
+});
+</pre>
+
+                <p>
+                  This API receives the user's name, email and message from the
+                  frontend.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  <code>req.body</code> contains the data sent by the client.
+                </div>
+
+                <hr>
+
+                <!-- Transporter -->
+
+                <h2 class="text-danger">Step 4 - Create Transporter</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">const transporter = nodemailer.createTransport({
+
+    service: "gmail",
+
+    auth: {
+
+        user: "yourgmail@gmail.com",
+
+        pass: "gmail_app_password"
+
+    }
+
+});
+</pre>
+
+                <h5>What is Transporter?</h5>
+
+                <p>
+                  A transporter is an object responsible for connecting to the
+                  email server and sending emails.
+                </p>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  <code>createTransport()</code> creates a connection with an
+                  email service like Gmail.
+                </div>
+
+                <hr>
+
+                <!-- Mail Options -->
+
+                <h2 class="text-danger">Step 5 - Configure Email</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">const mailOptions = {
+
+    from: "yourgmail@gmail.com",
+
+    to: "receiver@gmail.com",
+
+    subject: `New Message from ${name}`,
+
+    html: `
+        &lt;h3&gt;New Message&lt;/h3&gt;
+
+        &lt;p&gt;Name : ${name}&lt;/p&gt;
+
+        &lt;p&gt;Email : ${email}&lt;/p&gt;
+
+        &lt;p&gt;Message : ${message}&lt;/p&gt;
+    `
+
+};
+</pre>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Property</th>
+
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>from</td>
+
+                      <td>Sender email.</td>
+                    </tr>
+
+                    <tr>
+                      <td>to</td>
+
+                      <td>Receiver email.</td>
+                    </tr>
+
+                    <tr>
+                      <td>subject</td>
+
+                      <td>Email subject.</td>
+                    </tr>
+
+                    <tr>
+                      <td>html</td>
+
+                      <td>Email content in HTML format.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  <code>mailOptions</code> contains all email information like
+                  sender, receiver, subject and message.
+                </div>
+
+                <hr>
+
+                <!-- Send Mail -->
+
+                <h2 class="text-danger">Step 6 - Send Email</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">await transporter.sendMail(mailOptions);
+
+res.status(200).json({
+
+    success: true,
+
+    message: "Email sent successfully"
+
+});
+</pre>
+
+                <p>
+                  The <code>sendMail()</code> method sends the email using the
+                  transporter.
+                </p>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  <code>sendMail()</code> sends the email asynchronously.
+                </div>
+
+                <hr>
+
+                <!-- Error Handling -->
+
+                <h2 class="text-danger">Step 7 - Error Handling</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">catch(error){
+
+    res.status(500).json({
+
+        success:false,
+
+        message:error.message
+
+    });
+
+}
+</pre>
+
+                <p>
+                  If sending email fails, the server returns a 500 Internal
+                  Server Error.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  Always wrap email sending inside a try-catch block to handle
+                  failures gracefully.
+                </div>
+
+                <hr>
+
+                <!-- Complete Code -->
+
+                <h2 class="text-primary">Complete Reference Code</h2>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 13px">import express from "express";
+import cors from "cors";
+import nodemailer from "nodemailer";
+
+const app = express();
+
+// Built-in middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.post("/send-mail", async (req, res) =&gt; {
+
+    try {
+
+        const { name, email, message } = req.body;
+
+        const transporter = nodemailer.createTransport({
+
+            service: "gmail",
+
+            auth: {
+
+                user: "sainathb308@gmail.com",
+
+                // Gmail App Password
+                pass: "lgey ehnk addd dasdfa"
+
+            }
+
+        });
+
+        const mailOptions = {
+
+            from: "sainathb308@gmail.com",
+
+            to: "shivarajb308@gmail.com",
+
+            subject: `New Message from ${name}`,
+
+            html: `
+                &lt;h3&gt;New message from portfolio&lt;/h3&gt;
+
+                &lt;p&gt;&lt;strong&gt;Name:&lt;/strong&gt; ${name}&lt;/p&gt;
+
+                &lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; ${email}&lt;/p&gt;
+
+                &lt;p&gt;&lt;strong&gt;Message:&lt;/strong&gt; ${message}&lt;/p&gt;
+            `
+
+        };
+
+        await transporter.sendMail(mailOptions);
+
+        res.status(200).json({
+
+            success: true,
+
+            message: "Email sent successfully"
+
+        });
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        res.status(500).json({
+
+            success:false,
+
+            message:error.message
+
+        });
+
+    }
+
+});
+
+app.listen(3000, () =&gt; {
+
+    console.log("Server Running On Port:3000");
+
+});
+</pre>
+
+                <hr>
+
+                <!-- Real Time Uses -->
+
+                <h2 class="text-success">Real-Time Uses of Nodemailer</h2>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">✔ Contact Us page</li>
+
+                  <li class="list-group-item">✔ OTP Verification</li>
+
+                  <li class="list-group-item">✔ Forgot Password</li>
+
+                  <li class="list-group-item">✔ Welcome Email</li>
+
+                  <li class="list-group-item">✔ Order Confirmation</li>
+
+                  <li class="list-group-item">✔ Payment Receipt</li>
+
+                  <li class="list-group-item">✔ Newsletter</li>
+
+                  <li class="list-group-item">✔ Invoice Email</li>
+                </ul>
+
+                <hr>
+
+                <!-- Best Practices -->
+
+                <h2 class="text-success">Best Practices</h2>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">
+                    ✔ Never hardcode Gmail passwords.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Store credentials inside a <code>.env</code> file.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Use Gmail App Password instead of your Gmail login
+                    password.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Always use try-catch while sending emails.
+                  </li>
+
+                  <li class="list-group-item">
+                    ✔ Validate user input before sending emails.
+                  </li>
+                </ul>
+
+                <hr>
+
+                <!-- Interview Questions -->
+
+                <h2 class="text-primary">Common Interview Questions</h2>
+
+                <div class="accordion" id="faq">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        1. What is Nodemailer?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        Nodemailer is a Node.js package used to send emails from
+                        backend applications.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        2. What is createTransport()?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        It creates a transporter object that connects to the
+                        email server.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        3. What is sendMail()?
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        It sends an email using the configured transporter.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                        4. Why use Gmail App Password?
+                      </button>
+                    </h2>
+
+                    <div id="q4" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Gmail blocks normal passwords for SMTP. App Passwords
+                        provide secure authentication.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                        5. Where should email credentials be stored?
+                      </button>
+                    </h2>
+
+                    <div id="q5" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Store email credentials in a <code>.env</code> file
+                        instead of hardcoding them.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Quick Revision -->
+
+                <div class="alert alert-primary">
+                  <h4>🚀 Quick Interview Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>Nodemailer is used to send emails in Node.js.</li>
+
+                    <li>Install using <code>npm install nodemailer</code>.</li>
+
+                    <li>
+                      <code>createTransport()</code> creates the email
+                      transporter.
+                    </li>
+
+                    <li><code>sendMail()</code> sends the email.</li>
+
+                    <li>
+                      <code>mailOptions</code> contains sender, receiver,
+                      subject and message.
+                    </li>
+
+                    <li>Use Gmail App Password for Gmail SMTP.</li>
+
+                    <li>
+                      Store email credentials in a <code>.env</code> file.
+                    </li>
+
+                    <li>Always use try-catch for email sending.</li>
+
+                    <li>Validate request data before sending emails.</li>
+
+                    <li>
+                      Nodemailer is commonly used for OTP, Contact Us, Password
+                      Reset and Notifications.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- jwt-express-crud -->

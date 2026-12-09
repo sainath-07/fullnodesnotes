@@ -1,0 +1,716 @@
+<section id="fs-interview">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  Node.js File System (fs) Interview Questions &amp; Answers
+                </h2>
+              </div>
+              <div class="card-body">
+                <div class="alert alert-info">
+                  This document contains beginner, intermediate, tricky and
+                  advanced interview questions for the Node.js
+                  <b>File System (fs)</b> module.
+                </div>
+                <div class="accordion" id="acc">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        Q1. What is the fs module?
+                      </button>
+                    </h2>
+                    <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        The fs (File System) module is a built-in Node.js module
+                        used to create, read, write, update, rename, delete, and
+                        manage files and directories.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        Q2. Do we need to install the fs module?
+                      </button>
+                    </h2>
+                    <div id="q2" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        No. It is a built-in Node.js module. Import it using
+                        <code>const fs = require('fs');</code>.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        Q3. What does fs stand for?
+                      </button>
+                    </h2>
+                    <div id="q3" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        File System.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                        Q4. What are the two ways to use the fs module?
+                      </button>
+                    </h2>
+                    <div id="q4" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        1. Callback API (<code>require('fs')</code>)<br>2.
+                        Promise API (<code>require('fs/promises')</code>)
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                        Q5. Which is better: Async or Sync?
+                      </button>
+                    </h2>
+                    <div id="q5" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Async is preferred in production because it does not
+                        block the Event Loop.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q6">
+                        Q6. Difference between readFile() and readFileSync()?
+                      </button>
+                    </h2>
+                    <div id="q6" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        <table class="table table-bordered">
+                          <tbody><tr>
+                            <th>readFile()</th>
+                            <th>readFileSync()</th>
+                          </tr>
+                          <tr>
+                            <td>Async</td>
+                            <td>Sync</td>
+                          </tr>
+                          <tr>
+                            <td>Non-blocking</td>
+                            <td>Blocking</td>
+                          </tr>
+                          <tr>
+                            <td>Uses callback/Promise</td>
+                            <td>Returns data directly</td>
+                          </tr>
+                          <tr>
+                            <td>Production</td>
+                            <td>Scripts/Learning</td>
+                          </tr>
+                        </tbody></table>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q7">
+                        Q7. Difference between writeFile() and appendFile()?
+                      </button>
+                    </h2>
+                    <div id="q7" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        <b>writeFile()</b>
+                        <ul>
+                          <li>Creates file.</li>
+                          <li>Overwrites existing content.</li>
+                        </ul>
+                        <b>appendFile()</b>
+                        <ul>
+                          <li>Adds new content.</li>
+                          <li>Keeps old content.</li>
+                        </ul>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q8">
+                        Q8. What happens if writeFile() is called on an existing
+                        file?
+                      </button>
+                    </h2>
+                    <div id="q8" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        It overwrites the existing content.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q9">
+                        Q9. What happens if appendFile() is called on a missing
+                        file?
+                      </button>
+                    </h2>
+                    <div id="q9" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Node.js automatically creates the file and appends the
+                        content.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q10">
+                        Q10. Which method deletes a file?
+                      </button>
+                    </h2>
+                    <div id="q10" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        <pre><code>fs.unlink()</code></pre>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q11">
+                        Q11. Which method renames a file?
+                      </button>
+                    </h2>
+                    <div id="q11" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        <pre><code>fs.rename()</code></pre>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q12">
+                        Q12. Why does fs.writeFile(...).then() throw an error?
+                      </button>
+                    </h2>
+                    <div id="q12" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Because <code>require('fs')</code> is callback-based.
+                        Use <code>require('fs/promises')</code>.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q13">
+                        Q13. Why is this wrong?
+                        <pre><code>const fs=require('fs/promises');
+fs.readFile('text.txt');</code></pre>
+                      </button>
+                    </h2>
+                    <div id="q13" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        It's not wrong, but you must handle the returned Promise
+                        using <code>await</code> or <code>.then()</code>.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q14">
+                        Q14. Which one is better: readFile() or readFileSync()?
+                      </button>
+                    </h2>
+                    <div id="q14" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Depends. Use <b>readFile()</b> for servers/APIs and
+                        <b>readFileSync()</b> for small scripts.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q15">
+                        Q15. Which API is preferred in Express.js?
+                      </button>
+                    </h2>
+                    <div id="q15" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Async API.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q16">
+                        Q16. Why?
+                      </button>
+                    </h2>
+                    <div id="q16" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Because synchronous methods block the Event Loop and
+                        reduce server performance.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q17">
+                        Q17. Does writeFile() create a file?
+                      </button>
+                    </h2>
+                    <div id="q17" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Yes. If the file doesn't exist, Node.js creates it.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q18">
+                        Q18. Does appendFile() create a file?
+                      </button>
+                    </h2>
+                    <div id="q18" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Yes. It creates the file if it doesn't exist.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q19">
+                        Q19. Does unlink() delete folders?
+                      </button>
+                    </h2>
+                    <div id="q19" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        No. It deletes only files.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q20">
+                        Q20. Which method deletes folders?
+                      </button>
+                    </h2>
+                    <div id="q20" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        <pre><code>fs.rm(path,{recursive:true})
+// or older
+fs.rmdir()</code></pre>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q21">
+                        Q21. Why should we avoid Sync methods in production?
+                      </button>
+                    </h2>
+                    <div id="q21" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        They block the Event Loop, making other users wait until
+                        the file operation finishes.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q22">
+                        Q22. Why is Async faster?
+                      </button>
+                    </h2>
+                    <div id="q22" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Node.js continues executing other work while the
+                        operating system performs file operations.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q23">
+                        Q23. What does UTF-8 do?
+                      </button>
+                    </h2>
+                    <div id="q23" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        It converts file contents into a readable string instead
+                        of returning a Buffer.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q24">
+                        Q24. Why do we get a Buffer?
+                      </button>
+                    </h2>
+                    <div id="q24" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Because Node.js reads files as binary data by default.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q25">
+                        Q25. Difference between Buffer and String?
+                      </button>
+                    </h2>
+                    <div id="q25" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Buffer stores binary data. String stores human-readable
+                        text.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q26">
+                        Q26. What happens if a file doesn't exist?
+                      </button>
+                    </h2>
+                    <div id="q26" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Node.js throws an <code>ENOENT</code> error.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q27">
+                        Q27. What does ENOENT mean?
+                      </button>
+                    </h2>
+                    <div id="q27" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Error NO ENTry (file or directory not found).
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q28">
+                        Q28. Can writeFile() create folders?
+                      </button>
+                    </h2>
+                    <div id="q28" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        No. It creates files only.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q29">
+                        Q29. What happens if rename() source file doesn't exist?
+                      </button>
+                    </h2>
+                    <div id="q29" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Node.js throws an <code>ENOENT</code> error.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q30">
+                        Q30. Can we use await with require('fs')?
+                      </button>
+                    </h2>
+                    <div id="q30" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        No. Use <code>require('fs/promises')</code>. or
+                        <code>require('fs').promises</code>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q31">
+                        Q31. Why do callbacks have an error parameter first?
+                      </button>
+                    </h2>
+                    <div id="q31" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Node.js follows the Error-First Callback Pattern.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q32">
+                        Q32. What is the Error-First Callback Pattern?
+                      </button>
+                    </h2>
+                    <div id="q32" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        The callback receives <code>(error, data)</code>. If
+                        successful, <code>error</code> is <code>null</code>.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q33">
+                        Q33. Which is more readable?
+                      </button>
+                    </h2>
+                    <div id="q33" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Async/Await.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q34">
+                        Q34. Which API is most commonly used today?
+                      </button>
+                    </h2>
+                    <div id="q34" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        <code>fs/promises</code> with <code>async/await</code>.
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q35">
+                        Q35. Difference between require('fs') and
+                        require('fs/promises')?
+                      </button>
+                    </h2>
+                    <div id="q35" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        <ul>
+                          <li><code>fs</code> → Callback + Sync APIs</li>
+                          <li><code>fs/promises</code> → Promise APIs</li>
+                        </ul>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q36">
+                        Q36. Bonus: What is the output of Start/readFile/End?
+                      </button>
+                    </h2>
+                    <div id="q36" class="accordion-collapse collapse" data-bs-parent="#acc">
+                      <div class="accordion-body">
+                        Output:
+                        <pre><code>Start
+End
+(file content)</code></pre>
+                        <p>
+                          <b>Reason:</b> <code>readFile()</code> is
+                          asynchronous.
+                        </p>
+                        <div class="alert alert-warning mt-3">
+                          <b>Interview Tip:</b> Explain the concept first, then
+                          mention a real-world use case if applicable.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+                <div class="card border-success">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Quick Revision</h4>
+                  </div>
+                  <div class="card-body">
+                    <ul>
+                      <li>fs is a built-in module.</li>
+                      <li>No installation required.</li>
+                      <li>Prefer Async APIs in production.</li>
+                      <li>
+                        Use <code>fs/promises</code> with async/await in modern
+                        Node.js.
+                      </li>
+                      <li>writeFile() overwrites, appendFile() appends.</li>
+                      <li>unlink() deletes files, rm() deletes folders.</li>
+                      <li>UTF-8 returns String, otherwise Buffer.</li>
+                      <li>ENOENT means file or directory not found.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- path module -->

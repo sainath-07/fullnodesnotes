@@ -1,0 +1,412 @@
+<section id="builtinvariablesfunction" class="container my-5">
+            <!-- ========================================================= -->
+            <!-- Node.js Global Objects -->
+            <!-- ========================================================= -->
+
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white py-3">
+                <h2 class="mb-0">Node.js Global Objects</h2>
+
+                <p class="mb-0 mt-2">
+                  Node.js provides some built-in global variables and functions
+                  that can be used directly without importing any module.
+                </p>
+              </div>
+
+              <div class="card-body">
+                <!-- ========================================================= -->
+                <!-- __dirname -->
+                <!-- ========================================================= -->
+
+                <div class="card border-primary mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">1. __dirname</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>__dirname</strong> returns the
+                      <strong>absolute path of the current folder</strong> where
+                      the JavaScript file is located.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>console.log(__dirname);</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Absolute path of the current directory.</li>
+
+                        <li>
+                          Always points to the folder containing the current
+                          file.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <p>
+                      <strong>Example Output</strong>
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>C:\Users\Sainath\NodeJS\Project</code></pre>
+
+                    <div class="alert alert-info">
+                      <strong>Real Use</strong>
+
+                      <ul class="mb-0">
+                        <li>Reading files.</li>
+
+                        <li>Serving static files.</li>
+
+                        <li>Creating file paths.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- __filename -->
+                <!-- ========================================================= -->
+
+                <div class="card border-success mb-4">
+                  <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">2. __filename</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>__filename</strong> returns the
+                      <strong>absolute path of the current file</strong>.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>console.log(__filename);</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Absolute path including the file name.</li>
+                      </ul>
+                    </div>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>C:\Users\Sainath\NodeJS\Project\index.js</code></pre>
+
+                    <div class="alert alert-info">
+                      <strong>Real Use</strong>
+
+                      <ul class="mb-0">
+                        <li>Logging file location.</li>
+
+                        <li>Debugging.</li>
+
+                        <li>Building file paths.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- process -->
+                <!-- ========================================================= -->
+
+                <div class="card border-warning mb-4">
+                  <div class="card-header bg-warning">
+                    <h4 class="mb-0">3. process Object</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      The <strong>process</strong> object provides information
+                      about the current Node.js process and allows interaction
+                      with the operating system.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>console.log(process);</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>Environment variables.</li>
+
+                        <li>Current working directory.</li>
+
+                        <li>Command-line arguments.</li>
+
+                        <li>Node.js version.</li>
+
+                        <li>Operating system information.</li>
+                      </ul>
+                    </div>
+
+                    <table class="table table-bordered">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>Method / Property</th>
+
+                          <th>Purpose</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td><code>process.cwd()</code></td>
+
+                          <td>Returns current working directory.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>process.env</code></td>
+
+                          <td>Environment variables.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>process.argv</code></td>
+
+                          <td>Command-line arguments.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>process.version</code></td>
+
+                          <td>Current Node.js version.</td>
+                        </tr>
+
+                        <tr>
+                          <td><code>process.exit()</code></td>
+
+                          <td>Stops the application.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- require -->
+                <!-- ========================================================= -->
+
+                <div class="card border-danger mb-4">
+                  <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">4. require()</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <p>
+                      <strong>require()</strong> is used to import built-in
+                      modules, third-party packages, or local files.
+                    </p>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>const fs = require("fs");
+const path = require("path");
+const express = require("express");</code></pre>
+
+                    <div class="alert alert-success">
+                      <strong>Returns</strong>
+
+                      <ul class="mb-0">
+                        <li>
+                          The exported object or function from the module.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                      <strong>Real Use</strong>
+
+                      <ul class="mb-0">
+                        <li>Import built-in modules.</li>
+
+                        <li>Import npm packages.</li>
+
+                        <li>Import your own JavaScript files.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- Real Use of process -->
+                <!-- ========================================================= -->
+
+                <div class="card border-info mb-4">
+                  <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">5. Real Uses of process Object</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ul>
+                      <li>
+                        Read environment variables (<code>process.env</code>).
+                      </li>
+
+                      <li>
+                        Get current working directory
+                        (<code>process.cwd()</code>).
+                      </li>
+
+                      <li>
+                        Read command-line arguments (<code>process.argv</code>).
+                      </li>
+
+                      <li>Check Node.js version.</li>
+
+                      <li>
+                        Exit the application (<code>process.exit()</code>).
+                      </li>
+
+                      <li>Handle application shutdown events.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- __dirname vs process.cwd -->
+                <!-- ========================================================= -->
+
+                <div class="card border-secondary">
+                  <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">
+                      6. Difference between __dirname and process.cwd()
+                    </h4>
+                  </div>
+
+                  <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>__dirname</th>
+
+                          <th>process.cwd()</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            Returns the folder where the current file exists.
+                          </td>
+
+                          <td>
+                            Returns the folder from which the Node.js
+                            application was started.
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Never changes during execution.</td>
+
+                          <td>
+                            Can change using <code>process.chdir()</code>.
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Useful for locating project files.</td>
+
+                          <td>
+                            Useful for knowing the current execution directory.
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <pre class="bg-dark text-light p-3 rounded"><code>// Project Structure
+
+project
+│
+├── app.js
+└── src
+    └── index.js
+
+Running:
+node src/index.js
+
+__dirname
+→ project/src
+
+process.cwd()
+→ project</code></pre>
+                  </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- Quick Revision -->
+                <!-- ========================================================= -->
+
+                <div class="alert alert-success mt-4">
+                  <h4>Quick Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>
+                      📂 <strong>__dirname</strong> → Current folder path.
+                    </li>
+
+                    <li>📄 <strong>__filename</strong> → Current file path.</li>
+
+                    <li>
+                      ⚙️ <strong>process</strong> → Information about the
+                      running Node.js process.
+                    </li>
+
+                    <li>
+                      📦 <strong>require()</strong> → Imports modules or files.
+                    </li>
+
+                    <li>
+                      📍 <strong>process.cwd()</strong> → Current working
+                      directory where the application was started.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- Interview Questions -->
+                <!-- ========================================================= -->
+
+                <div class="card mt-4 border-dark">
+                  <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Frequently Asked Interview Questions</h4>
+                  </div>
+
+                  <div class="card-body">
+                    <ol>
+                      <li>What is <code>__dirname</code>?</li>
+
+                      <li>What is <code>__filename</code>?</li>
+
+                      <li>
+                        What does the <code>process</code> object provide?
+                      </li>
+
+                      <li>What is the purpose of <code>require()</code>?</li>
+
+                      <li>
+                        Difference between <code>__dirname</code> and
+                        <code>process.cwd()</code>?
+                      </li>
+
+                      <li>
+                        Can <code>process.cwd()</code> change during execution?
+                      </li>
+
+                      <li>How do you access environment variables?</li>
+
+                      <li>What does <code>process.argv</code> return?</li>
+
+                      <li>How do you stop a Node.js application?</li>
+
+                      <li>
+                        Can you use <code>require()</code> to import local
+                        files?
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- http module -->

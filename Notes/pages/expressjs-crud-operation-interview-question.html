@@ -1,0 +1,3073 @@
+<section id="expressjs-crud-operation-interview-question" class="container my-5">
+            <div class="card shadow">
+              <div class="card-body">
+                <h1 class="text-primary">
+                  Express.js Interview Handbook
+                  <small class="fs-6">
+                    <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h1>
+                <h3>Chapter 1A - GET Method Coding Interview Questions</h3>
+                <div class="alert alert-info">
+                  Top 10 real interview-style coding questions on GET APIs.
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 1: Route Matching</h5>
+                    <span class="badge bg-success">Easy</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <b>Interview Question:</b> Predict the output for GET
+                      /users
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;{
+  res.send("All Users");
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>Response: All Users
+                    </div>
+                    <p>
+                      <b>Explanation:</b> The GET route exactly matches
+                      '/users'.
+                    </p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 2: Route Parameter</h5>
+                    <span class="badge bg-success">Easy</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <b>Interview Question:</b> What is printed for GET
+                      /users/10 ?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",(req,res)=&gt;{
+ console.log(req.params.id);
+ res.send("Done");
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>10
+                    </div>
+                    <p>
+                      <b>Explanation:</b> Route parameters are accessed using
+                      req.params.
+                    </p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 3: Query Parameter</h5>
+                    <span class="badge bg-success">Easy</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <b>Interview Question:</b> Access page and limit from
+                      /users?page=2&amp;limit=5
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;{
+ console.log(req.query);
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>req.query.page='2',
+                      req.query.limit='5'
+                    </div>
+                    <p>
+                      <b>Explanation:</b> Query parameters are available in
+                      req.query.
+                    </p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 4: Route Order</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <b>Interview Question:</b> Which route executes for GET
+                      /users/profile ?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",(req,res)=&gt;res.send("Dynamic"));
+app.get("/users/profile",(req,res)=&gt;res.send("Profile"));</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>Dynamic
+                    </div>
+                    <p>
+                      <b>Explanation:</b> Express matches routes in registration
+                      order.
+                    </p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 5: Find the Bug</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><b>Interview Question:</b> Identify the mistake.</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",(req,res)=&gt;{
+ const id=req.query.id;
+ res.send(id);
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>Use req.params.id
+                    </div>
+                    <p>
+                      <b>Explanation:</b> The value comes from the route
+                      parameter.
+                    </p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 6: Pagination</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <b>Interview Question:</b> Predict output for
+                      /users?page=1&amp;limit=10
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;{
+ const {page,limit}=req.query;
+ res.json({page,limit});
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>{ page:'1',
+                      limit:'10' }
+                    </div>
+                    <p><b>Explanation:</b> Query values are strings.</p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 7: Search API</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <b>Interview Question:</b> Implement search using
+                      ?name=sainath
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;{
+ const {name}=req.query;
+ const result=users.filter(u=&gt;u.name===name);
+ res.json(result);
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>Returns matching users
+                    </div>
+                    <p>
+                      <b>Explanation:</b> Filtering commonly uses query
+                      parameters.
+                    </p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 8: Multiple Routes</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><b>Interview Question:</b> Predict GET /about</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/",(req,res)=&gt;res.send("Home"));
+app.get("/about",(req,res)=&gt;res.send("About"));</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>About
+                    </div>
+                    <p><b>Explanation:</b> Matching path executes.</p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 9: GET Body</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><b>Interview Question:</b> Why is this incorrect?</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;{
+ console.log(req.body);
+ res.send("OK");
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>GET should not rely on
+                      req.body
+                    </div>
+                    <p><b>Explanation:</b> Use params/query instead.</p>
+                  </div>
+                </div>
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 10: Static vs Dynamic</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p><b>Interview Question:</b> Which route executes?</p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/products/search",(req,res)=&gt;res.send("Search"));
+app.get("/products/:id",(req,res)=&gt;res.send(req.params.id));</code></pre>
+                    <div class="alert alert-warning">
+                      <b>Expected Answer:</b><br>GET /products/search executes
+                      first
+                    </div>
+                    <p>
+                      <b>Explanation:</b> Place static routes before dynamic
+                      routes.
+                    </p>
+                  </div>
+                </div>
+                <div class="alert alert-success">
+                  <b>Quick Revision</b>
+                  <ul>
+                    <li>Use req.params for URL path values.</li>
+                    <li>Use req.query for search, filters and pagination.</li>
+                    <li>Express matches routes from top to bottom.</li>
+                    <li>
+                      Place static routes before dynamic parameter routes.
+                    </li>
+                    <li>Avoid using req.body in GET APIs.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="card shadow">
+              <div class="card-body">
+                <h1 class="text-primary">Express.js Interview Handbook</h1>
+                <h3>
+                  Chapter 1B - GET Method Coding Interview Questions (11–20)
+                </h3>
+                <div class="alert alert-info">
+                  Practice predicting the output before reading the answer.
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 11: Route Conflict</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Which route executes
+                      for GET /orders/history ?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/orders/:id",(req,res)=&gt;res.send("Dynamic"));
+app.get("/orders/history",(req,res)=&gt;res.send("History"));</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Dynamic route
+                      executes.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Routes are matched
+                      top-to-bottom. Place static routes first.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 12: Wildcard Route</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Predict the output
+                      for GET /docs/api/v1
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/docs/*",(req,res)=&gt;{
+  res.send("Docs");
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Response: Docs
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> The wildcard matches any
+                      sub-path under /docs.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 13: Optional Query Params</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> How do you handle
+                      optional query parameters?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;{
+ const {page=1,limit=10}=req.query;
+ res.json({page,limit});
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Defaults are used
+                      if query params are missing.
+                    </div>
+                    <p><strong>Explanation:</strong> Useful for pagination.</p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 14: Route Params + Query Params</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Predict req.params
+                      and req.query.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// GET /users/10?active=true
+app.get("/users/:id",(req,res)=&gt;{
+ res.json({params:req.params,query:req.query});
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>params={id:"10"},
+                      query={active:"true"}
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Route params and query
+                      params are independent.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 15: Duplicate GET Routes</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Which handler
+                      executes?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users",(req,res)=&gt;res.send("First"));
+app.get("/users",(req,res)=&gt;res.send("Second"));</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>First handler
+                      executes.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> The first matching route
+                      sends the response.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 16: Invalid Number</h5>
+                    <span class="badge bg-success">Intermediate</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Why convert route
+                      params to numbers?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>const id=parseInt(req.params.id);</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Route params are
+                      strings.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Convert before numeric
+                      comparisons.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 17: Search + Pagination</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Read search and
+                      pagination together.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// GET /users?name=sai&amp;page=2&amp;limit=5
+app.get("/users",(req,res)=&gt;{
+ const {name,page,limit}=req.query;
+ res.json({name,page,limit});
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Returns all query
+                      values.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Common production API
+                      pattern.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 18: Find the Bug</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Identify the issue.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",(req,res)=&gt;{
+ if(req.params.id===1){
+   res.send("Found");
+ }
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Condition never
+                      becomes true.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> req.params.id is a string;
+                      compare with '1' or convert to Number.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 19: Status Codes</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Service-Based</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> What status code
+                      should be returned when a GET resource is not found?
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>app.get("/users/:id",(req,res)=&gt;{
+ res.status(404).json({message:"User not found"});
+});</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>404 Not Found
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Return 404 when the
+                      requested resource doesn't exist.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h5>Question 20: Real Interview Scenario</h5>
+                    <span class="badge bg-success">Advanced</span>
+                    <span class="badge bg-dark">Product-Based / 4-5 YOE</span>
+                  </div>
+                  <div class="card-body">
+                    <p>
+                      <strong>Interview Question:</strong> Design a GET API for
+                      filtering, sorting and pagination.
+                    </p>
+                    <pre class="bg-dark text-white p-3 rounded"><code>// Example:
+// GET /products?category=mobile&amp;sort=price&amp;page=1&amp;limit=10</code></pre>
+                    <div class="alert alert-warning">
+                      <strong>Expected Answer:</strong><br>Use req.query to
+                      read category, sort, page and limit.
+                    </div>
+                    <p>
+                      <strong>Explanation:</strong> Most production GET APIs
+                      rely on query parameters for filtering and pagination.
+                    </p>
+                    <div class="alert alert-secondary mb-0">
+                      <strong>Interview Tip:</strong> Explain the request flow
+                      and why Express behaves that way.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-success">
+                  <h4>Quick Revision</h4>
+                  <ul>
+                    <li>
+                      Static routes should be declared before dynamic routes.
+                    </li>
+                    <li><code>req.params</code> values are strings.</li>
+                    <li>
+                      Use <code>req.query</code> for search, filtering, sorting
+                      and pagination.
+                    </li>
+                    <li>
+                      Return <code>404</code> when a resource is not found.
+                    </li>
+                    <li>
+                      Keep GET requests idempotent and avoid using
+                      <code>req.body</code>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- why static routes should palce first instead of dynamic routes -->
+            <section>
+              <div class="alert alert-warning">
+                <h5 class="text-danger">
+                  Why Should Static Routes Be Placed Before Dynamic Routes?
+                </h5>
+
+                <ul class="mb-0">
+                  <li>
+                    Express matches routes <strong>from top to bottom</strong>.
+                  </li>
+
+                  <li>
+                    The <strong>first matching route</strong> is executed, and
+                    Express stops checking the remaining routes.
+                  </li>
+
+                  <li>
+                    A dynamic route like <code>/users/:id</code> matches
+                    <strong>any value</strong> after <code>/users/</code>.
+                  </li>
+
+                  <li>
+                    Therefore, <code>/users/profile</code> also matches
+                    <code>/users/:id</code> because
+                    <code>req.params.id = "profile"</code>.
+                  </li>
+
+                  <li>
+                    If the dynamic route is declared first, the static route
+                    <code>/users/profile</code> will never execute.
+                  </li>
+
+                  <li>
+                    Always place
+                    <strong>static routes before dynamic routes</strong>
+                    so that specific URLs are matched first.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card bg-light border mt-3">
+                <div class="card-body">
+                  <pre class="mb-0"><code>❌ Wrong Order
+
+/users/:id
+/users/profile
+
+GET /users/profile
+↓
+
+Matches :id
+↓
+
+Static route never executes
+
+
+✅ Correct Order
+
+/users/profile
+/users/:id
+
+GET /users/profile
+↓
+
+Matches static route
+↓
+
+Correct response returned</code></pre>
+                </div>
+              </div>
+
+              <div class="alert alert-success mt-3">
+                <strong>Interview Tip:</strong>
+
+                <br>
+
+                <strong>Express follows "First Match Wins".</strong>
+                Since dynamic routes match any value, always define
+                <strong>static routes before dynamic routes</strong>.
+              </div>
+            </section>
+
+            <!-- post method -->
+            <section>
+              <div class="card shadow">
+                <div class="card-body">
+                  <h1 class="text-primary">Express.js Interview Handbook</h1>
+                  <h3>Chapter 2 - POST Method (20 Coding Questions)</h3>
+                  <div class="alert alert-info">
+                    Topics: req.body, Validation, Duplicate Checking, Status
+                    Codes, express.json(), Registration APIs, Output Prediction.
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 1: Why is req.body undefined?</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why does req.body
+                        print undefined?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.post("/users",(req,res)=&gt;{
+  console.log(req.body);
+  res.send("OK");
+ });</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Register
+                        app.use(express.json()) before routes.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Express does not parse
+                        JSON automatically.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 2: express.json()</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Explain the output.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use(express.json());
+ app.post("/users",(req,res)=&gt;{
+  res.json(req.body);
+ });</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Returns the same
+                        JSON sent by the client.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> express.json() parses JSON
+                        into req.body.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 3: Validation</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Validate that name
+                        is required.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.post("/users",(req,res)=&gt;{
+  if(!req.body.name){
+    return res.status(400).json({message:"Name required"});
+  }
+  res.send("Success");
+ });</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Returns 400 if
+                        name is missing.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Validate user input before
+                        processing.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 4: Duplicate Check</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Prevent duplicate
+                        email registration.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>const exists=users.find(u=&gt;u.email===req.body.email);
+ if(exists){
+  return res.status(409).json({message:"Email exists"});
+ }</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>409 Conflict
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use 409 for duplicate
+                        resources.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 5: 201 Status</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why use 201 instead
+                        of 200?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>res.status(201).json(user);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>201 Created
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use 201 when a new
+                        resource is created.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 6: Missing Response</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What is the bug?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.post("/users",(req,res)=&gt;{
+  users.push(req.body);
+ });</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Request hangs.
+                      </div>
+                      <p><strong>Explanation:</strong> No response is sent.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 7: Output Prediction</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict output.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users.push(req.body);
+ res.json(users);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Returns updated
+                        array.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> json() serializes the
+                        array.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 8: Registration API</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Design a
+                        registration endpoint.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>POST /register
+ Body:{name,email,password}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Validate, check
+                        duplicate, hash password, save, return 201.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Typical production
+                        registration flow.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 9: Status Codes</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> When should 422 be
+                        used?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// validation</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Invalid request
+                        data.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> 422 is common for semantic
+                        validation errors.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 10: Invalid JSON</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What happens if
+                        client sends malformed JSON?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use(express.json());</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Express returns a
+                        parsing error.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Handled by Express/error
+                        middleware.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 11: Find the Bug</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Identify the issue.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users.push({...req.body});
+ res.status(201);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>No response body
+                        is sent.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Call res.json() or
+                        res.send().
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 12: Body Parsing Order</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> What is wrong?</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.post("/u",(req,res)=&gt;res.json(req.body));
+ app.use(express.json());</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Middleware
+                        registered too late.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Register body parser
+                        before routes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 13: Async Save</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Predict flow.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.post("/u",async(req,res)=&gt;{
+  const u=await save(req.body);
+  res.status(201).json(u);
+ });</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Waits for save
+                        then returns 201.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use async/await for DB
+                        calls.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 14: Duplicate Username</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Choose status code.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(exists){
+  return res.status(?)
+ }</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>409 Conflict
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Resource already exists.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 15: Password Missing</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Return proper
+                        status.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(!req.body.password){...}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>400 Bad Request
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Client request is
+                        incomplete.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 16: Trim Input</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why sanitize input?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>req.body.name=req.body.name.trim();</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Removes unwanted
+                        spaces.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Improves data quality.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 17: Hash Password</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Where should
+                        hashing happen?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// before save</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Before storing
+                        user.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Never store plain text
+                        passwords.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 18: POST Idempotency</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Is POST idempotent?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>POST /users</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>No.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Repeated POSTs usually
+                        create multiple resources.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 19: Registration Flow</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Arrange steps.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Validate -&gt; Duplicate -&gt; Hash -&gt; Save -&gt; 201</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Correct
+                        production order.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Prevents invalid or
+                        duplicate records.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 20: Real Interview</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based / 4-5 YOE</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Build POST /users
+                        with validation, duplicate check and status codes.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// Implement endpoint</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Use
+                        express.json(), validate input, check duplicates, return
+                        201 or relevant error.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Combines common interview
+                        expectations.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="alert alert-success">
+                    <h4>Quick Revision</h4>
+                    <ul>
+                      <li>
+                        Register <code>express.json()</code> before routes.
+                      </li>
+                      <li>Use <code>req.body</code> for POST data.</li>
+                      <li>Validate all required fields.</li>
+                      <li>Return <code>201</code> for successful creation.</li>
+                      <li>
+                        Return <code>400</code> for bad requests and
+                        <code>409</code> for duplicates.
+                      </li>
+                      <li>Hash passwords before storing them.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- put method -->
+
+            <section class="container my-5">
+              <div class="card shadow">
+                <div class="card-body">
+                  <h1 class="text-primary">Express.js Interview Handbook</h1>
+                  <h3>Chapter 3 - PUT Method (20 Coding Questions)</h3>
+                  <div class="alert alert-info">
+                    Topics: Full Resource Replacement, PUT vs PATCH, Error
+                    Handling, Status Codes, Common Bugs.
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 1: Full Resource Replacement</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What does PUT do?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.put("/users/:id",(req,res)=&gt;{
+ users[index]={...req.body};
+ res.send("Updated");
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Replaces the
+                        entire resource.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> PUT is intended to replace
+                        the complete resource.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 2: PUT vs PATCH</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Difference between
+                        PUT and PATCH?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PUT /users/1
+PATCH /users/1</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>PUT replaces,
+                        PATCH partially updates.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use PUT for full
+                        replacement, PATCH for partial updates.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 3: Find the Bug</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Identify the issue.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users[index]={id:index,...req.body};</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Should use id
+                        from route, not array index.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Array index and resource
+                        ID are different.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 4: Missing User</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> How do you handle
+                        invalid IDs?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(index===-1){
+ return res.status(404).json({message:"Not Found"});
+}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Return 404.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Resource does not exist.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 5: Status Code</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Which status code
+                        for successful PUT?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>res.status(200).json(user);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>200 OK
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Common response for
+                        successful replacement.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 6: Output Prediction</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict final
+                        object.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Existing:{id:1,name:"Sai",age:20}
+PUT Body:{name:"Ram"}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Only provided
+                        fields remain if implemented as replacement.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> PUT replaces the whole
+                        resource.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 7: Merge Bug</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Find the mistake.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users[index]={...users[index],...req.body};</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>This behaves like
+                        PATCH.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> PUT should replace, not
+                        merge.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 8: Route Params</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Read the user ID.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>const id=Number(req.params.id);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Converts string
+                        to number.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Route params are strings.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 9: Validation</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why validate before
+                        replacing?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(!req.body.name)...</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Avoid incomplete
+                        resources.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> PUT should receive a
+                        complete valid resource.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 10: Missing Response</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Find the bug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.put("/u/:id",(req,res)=&gt;{
+ users[index]=req.body;
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Request hangs.
+                      </div>
+                      <p><strong>Explanation:</strong> No response sent.</p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 11: Duplicate Email</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Check duplicate
+                        before update.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// find(u=&gt;u.email===req.body.email)</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Return 409
+                        Conflict.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Prevent duplicate unique
+                        values.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 12: Immutable Update</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why avoid mutating
+                        directly?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users=[...users];</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Improves
+                        predictable state.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Useful in many
+                        applications.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 13: Invalid JSON</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What happens with
+                        malformed JSON?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use(express.json());</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Parsing error.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Handled by Express/error
+                        middleware.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 14: Async PUT</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Predict flow.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.put("/u/:id",async(req,res)=&gt;{
+ const u=await update(req.body);
+ res.json(u);
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Waits for update
+                        then responds.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use async/await for DB
+                        operations.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 15: Error Handling</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Handle DB failure.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>try/catch around update</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Return 500.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Unexpected server errors
+                        should return 500.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 16: Idempotency</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Is PUT idempotent?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PUT /users/1</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Yes.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Multiple identical PUTs
+                        produce the same result.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 17: Common Bug</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Find issue.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users[index]=req.body;
+// id missing</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Resource ID may
+                        be lost.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Preserve or reassign ID.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 18: Replace API</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Write a full
+                        replacement API.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// PUT /users/:id</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Replace complete
+                        object.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Validate then replace.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 19: Status Codes</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Choose status code
+                        for invalid body.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>400 Bad Request</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>400
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Client sent invalid data.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 20: Real Interview</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based / 4-5 YOE</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Design PUT
+                        /users/:id with validation, 404 handling, duplicate
+                        check.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// implement</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Validate → Find →
+                        Duplicate Check → Replace → 200
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Typical production
+                        interview flow.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="alert alert-success">
+                    <h4>Quick Revision</h4>
+                    <ul>
+                      <li>PUT replaces the entire resource.</li>
+                      <li>PUT is idempotent.</li>
+                      <li>Validate request body before replacing.</li>
+                      <li>Return 404 if the resource doesn't exist.</li>
+                      <li>Return 200 for successful updates.</li>
+                      <li>Don't confuse array index with resource ID.</li>
+                      <li>Use PATCH for partial updates.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- patch method -->
+            <section class="container my-5">
+              <div class="card shadow">
+                <div class="card-body">
+                  <h1 class="text-primary">Express.js Interview Handbook</h1>
+                  <h3>Chapter 4 - PATCH Method (20 Coding Questions)</h3>
+                  <div class="alert alert-info">
+                    Topics: Partial Updates, Merging Objects, Common Mistakes,
+                    Real-world React Scenarios.
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 1: What is PATCH?</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What does PATCH do?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.patch("/users/:id",(req,res)=&gt;{
+ users[index]={...users[index],...req.body};
+ res.send("Updated");
+});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Updates only
+                        specified fields.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> PATCH performs partial
+                        updates.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 2: PATCH vs PUT</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Difference?</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PUT replaces entire object.
+PATCH updates only provided fields.</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>PATCH preserves
+                        unspecified fields.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use PATCH for partial
+                        updates.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 3: Merge Objects</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why merge objects?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users[index]={...users[index],...req.body};</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Keeps existing
+                        properties.
+                      </div>
+                      <p><strong>Explanation:</strong> Avoids losing fields.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 4: Find the Bug</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Identify the issue.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users[index]={...req.body};</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Existing fields
+                        are lost.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Merge with existing
+                        object.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 5: Output Prediction</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict final
+                        object.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Existing:{id:1,name:'Sai',age:20}
+PATCH:{age:25}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>{id:1,name:'Sai',age:25}
+                      </div>
+                      <p><strong>Explanation:</strong> Only age changes.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 6: Missing User</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Handle invalid ID.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(index===-1)return res.status(404).json({message:'Not Found'});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>404 Not Found
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Resource doesn't
+                        exist.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 7: Validation</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Should PATCH
+                        validate fields?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(req.body.email &amp;&amp; !validEmail)...</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Yes.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Validate only supplied
+                        fields.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 8: Status Code</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Success status?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>res.status(200).json(user);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>200 OK
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Common PATCH response.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 9: React Scenario</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why React apps
+                        prefer PATCH?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PATCH /users/1
+Body:{name:'Sai'}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Less data
+                        transferred.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Frontend sends only
+                        changed fields.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 10: Optimistic UI</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> How does PATCH
+                        help?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Update UI then send PATCH.</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Small payload.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Efficient network usage.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 11: Undefined Fields</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Common mistake.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>{...user,...req.body}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Don't
+                        overwrite with undefined values.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Validate incoming payload.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 12: Nested Objects</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Will shallow merge
+                        update nested objects correctly?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>user={profile:{city:'A'}}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Not always.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Deep merge may be
+                        required.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 13: Async PATCH</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Predict flow.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>async(req,res)=&gt;{const u=await update(req.body);res.json(u);}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Waits for DB
+                        update.
+                      </div>
+                      <p><strong>Explanation:</strong> Use async/await.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 14: Duplicate Email</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> User changes email.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Check existing email before update.</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>409 Conflict
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Protect unique fields.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 15: Error Handling</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> DB update fails.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>try/catch</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Return 500.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Unexpected server errors.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 16: Idempotency</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Is PATCH
+                        idempotent?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PATCH /users/1</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Can be, depending
+                        on implementation.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Unlike PUT, not guaranteed
+                        by semantics.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 17: Find Bug 2</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Spot the bug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>req.body.age++</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Don't mutate
+                        client payload unnecessarily.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Prefer sanitized copy.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 18: Audit Fields</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Update modifiedAt.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>user.modifiedAt=new Date();</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Track changes.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Common production
+                        practice.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 19: Security</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Should clients
+                        update role?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PATCH {role:'admin'}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>No, validate
+                        allowed fields.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Whitelist updatable
+                        fields.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 20: Real Interview</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based / 4-5 YOE</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Design PATCH
+                        /users/:id.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Validate → Find → Merge → Save → Return 200</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Partial update
+                        API.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Typical interview
+                        scenario.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="alert alert-success">
+                    <h4>Quick Revision</h4>
+                    <ul>
+                      <li>PATCH updates only the provided fields.</li>
+                      <li>Merge existing object with incoming data.</li>
+                      <li>Validate only supplied fields.</li>
+                      <li>Return 404 if the resource is missing.</li>
+                      <li>React apps commonly use PATCH for profile edits.</li>
+                      <li>
+                        Whitelist fields that clients are allowed to update.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Delete method -->
+
+            <section class="container my-5">
+              <div class="card shadow">
+                <div class="card-body">
+                  <h1 class="text-primary">Express.js Interview Handbook</h1>
+                  <h3>Chapter 5 - DELETE Method (20 Coding Questions)</h3>
+                  <div class="alert alert-info">
+                    Topics: Soft Delete vs Hard Delete, Proper Status Codes,
+                    Invalid IDs, Production Scenarios.
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 1: What is DELETE?</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> What does DELETE
+                        do?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.delete('/users/:id', handler);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Removes the
+                        resource.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> DELETE is used to remove
+                        an existing resource.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 2: Invalid ID</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Handle a missing
+                        user.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(index===-1){ return res.status(404).json({message:'User not found'});}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>404 Not Found
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Return 404 when the
+                        resource doesn't exist.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 3: Status Code</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Best success
+                        status?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>res.status(200).json({message:'Deleted'});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>200 OK (or 204 No
+                        Content)
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> 200 when returning a
+                        message, 204 when returning no body.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 4: Find the Bug</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Spot the issue.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>res.send('Deleted');
+users.splice(index,1);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Delete first,
+                        then respond.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Modify data before sending
+                        the response.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 5: Output Prediction</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict array
+                        length.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users.splice(index,1);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Length decreases
+                        by 1.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> splice() removes one
+                        element.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 6: Route Params</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Read the ID.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>const id=Number(req.params.id);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Convert to
+                        number.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Route params are strings.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 7: Soft Delete</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Implement soft
+                        delete.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>user.isDeleted=true;</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Record remains in
+                        DB.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Used for recovery and
+                        auditing.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 8: Hard Delete</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Implement hard
+                        delete.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users.splice(index,1);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Record is
+                        permanently removed.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Cannot be recovered
+                        easily.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 9: Soft vs Hard</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> When should each be
+                        used?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// discussion</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Soft for business
+                        data; hard for temporary data.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Choose based on business
+                        needs.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 10: 204 No Content</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Service-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> When to return 204?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>res.sendStatus(204);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>When no response
+                        body is needed.
+                      </div>
+                      <p><strong>Explanation:</strong> Common REST practice.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 11: Delete Authorization</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Who can delete?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(req.user.role!=='admin') return res.sendStatus(403);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>403 Forbidden
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Protect destructive
+                        operations.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 12: Async Delete</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Predict flow.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>await User.deleteOne({_id:id});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Waits for DB
+                        delete.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use async/await for DB
+                        calls.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 13: Error Handling</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> DB delete fails.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>try/catch</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Return 500.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Unexpected server errors.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 14: Already Deleted</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Soft-deleted user
+                        requested again.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Check isDeleted.</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Return 404 or 410
+                        based on API design.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Avoid exposing deleted
+                        resources.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 15: Delete with Relations</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Delete a user with
+                        orders?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// discussion</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Use transactions
+                        or cascading.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Maintain data consistency.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 16: Find the Bug 2</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Identify issue.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users.splice(id,1);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>id is not array
+                        index.
+                      </div>
+                      <p><strong>Explanation:</strong> Find the index first.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 17: Idempotency</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Is DELETE
+                        idempotent?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>DELETE /users/1</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Yes.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Repeating DELETE leaves
+                        the resource absent.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 18: Audit Log</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Why log deletes?
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>// log action</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Track who deleted
+                        what.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Useful for compliance.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 19: Production Scenario</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Delete profile
+                        picture.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Delete file + DB reference.</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Clean up storage.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Handle both resources
+                        safely.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 20: Real Interview</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based / 4-5 YOE</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Design DELETE
+                        /users/:id.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Validate → Find → Authorize → Delete → Return 200/204</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Production-ready
+                        flow.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Covers common interview
+                        expectations.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="alert alert-success">
+                    <h4>Quick Revision</h4>
+                    <ul>
+                      <li>DELETE removes an existing resource.</li>
+                      <li>Use 404 when the resource doesn't exist.</li>
+                      <li>
+                        Use 200 with a message or 204 with no response body.
+                      </li>
+                      <li>
+                        Soft delete marks data as deleted; hard delete removes
+                        it permanently.
+                      </li>
+                      <li>DELETE is idempotent.</li>
+                      <li>
+                        Always validate IDs and authorize destructive actions.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- all crud  operations -->
+            <section class="container my-5">
+              <div class="card shadow">
+                <div class="card-body">
+                  <h1 class="text-primary">Express.js Interview Handbook</h1>
+                  <h3>Chapter 6 - Mixed CRUD Round (30 Coding Questions)</h3>
+                  <div class="alert alert-info">
+                    Real interview-style questions covering GET, POST, PUT,
+                    PATCH, DELETE, debugging, API design and best practices.
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 1: Route Order</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict the output.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.get('/users/:id',a);
+app.get('/users/profile',b);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Dynamic route
+                        executes because it is registered first.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Place static routes before
+                        dynamic routes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 2: Missing express.json</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Find the bug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.post('/users',(req,res)=&gt;{console.log(req.body);});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>req.body is
+                        undefined.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Register express.json()
+                        before routes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 3: Missing next/response</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Debug the API.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((req,res,next)=&gt;{console.log('MW');});</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Request hangs.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Call next() or send a
+                        response.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 4: Wrong Status</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Choose status code.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>POST /users created</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>201 Created
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Use 201 after successful
+                        creation.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 5: PUT vs PATCH</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p>
+                        <strong>Interview Question:</strong> Predict DB result.
+                      </p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PUT body:{name:'A'}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>PUT replaces the
+                        resource.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> PATCH is for partial
+                        updates.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 6: Delete Invalid ID</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Handle error.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>DELETE /users/100</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>404 Not Found
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Return 404 if resource
+                        doesn't exist.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 7: Duplicate Email</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design API.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>POST /register</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>409 Conflict
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Prevent duplicate users.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 8: Validation</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Find bug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>if(!req.body.name){}</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Return 400.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Validate required fields.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 9: Route Params</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Output?</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>GET /users/5</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>req.params.id='5'
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Route params are strings.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 10: Query Params</h5>
+                      <span class="badge bg-success">Easy</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Output?</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>GET /users?page=2</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>req.query.page='2'
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Used for
+                        filtering/pagination.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 11: Merge Object</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Find bug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>user={...req.body};</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Existing fields
+                        lost.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Merge existing object for
+                        PATCH.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 12: Missing Response</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Debug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>users.push(req.body);</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Browser waits
+                        forever.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Always send a response.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 13: Async Handler</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Predict flow.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>await save(); res.json();</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Wait then
+                        respond.
+                      </div>
+                      <p><strong>Explanation:</strong> Use async/await.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 14: 404 Middleware</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Find bug.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>404 middleware before routes</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Routes never
+                        execute.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> 404 middleware should be
+                        last.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 15: Error Middleware</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Identify.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>app.use((err,req,res,next)=&gt;{})</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Error middleware.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Requires 4 parameters.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 16: Route Conflict</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Output.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>/products/search vs /products/:id</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Depends on order.
+                      </div>
+                      <p><strong>Explanation:</strong> First match wins.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 17: DELETE Idempotent</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Concept.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>DELETE twice</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Resource remains
+                        deleted.
+                      </div>
+                      <p><strong>Explanation:</strong> DELETE is idempotent.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 18: PUT Idempotent</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Concept.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>PUT same payload twice</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Same final state.
+                      </div>
+                      <p><strong>Explanation:</strong> PUT is idempotent.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 19: PATCH React</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Why PATCH?</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Update profile</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Smaller payload.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Send only changed fields.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 20: Soft Delete</h5>
+                      <span class="badge bg-success">Intermediate</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>DELETE user</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Set
+                        isDeleted=true
+                      </div>
+                      <p><strong>Explanation:</strong> Keep audit history.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 21: Hard Delete</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>DELETE user</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Remove record.
+                      </div>
+                      <p><strong>Explanation:</strong> Permanent removal.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 22: Status 204</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> When?</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>DELETE success</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>204 No Content
+                      </div>
+                      <p><strong>Explanation:</strong> No response body.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 23: Authorization</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>DELETE /users/:id</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Check role first.
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Protect sensitive routes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 24: Rate Limit</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Best practice.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>POST /login</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Limit requests.
+                      </div>
+                      <p><strong>Explanation:</strong> Prevent abuse.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 25: Transactions</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Scenario.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Delete user + orders</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Use transaction.
+                      </div>
+                      <p><strong>Explanation:</strong> Maintain consistency.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 26: REST Naming</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Best practice.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>/getUsers</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Use GET /users
+                      </div>
+                      <p><strong>Explanation:</strong> Use nouns, not verbs.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 27: Pagination</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>GET /users?page=1</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Use req.query
+                      </div>
+                      <p><strong>Explanation:</strong> Common API pattern.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 28: Sorting</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>GET /users?sort=name</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Use query params.
+                      </div>
+                      <p><strong>Explanation:</strong> Flexible APIs.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 29: Search</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>GET /users?name=sai</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>Filter results.
+                      </div>
+                      <p><strong>Explanation:</strong> Search endpoint.</p>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h5>Question 30: Complete CRUD</h5>
+                      <span class="badge bg-success">Advanced</span>
+                      <span class="badge bg-dark">Product-Based</span>
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Interview Question:</strong> Design.</p>
+                      <pre class="bg-dark text-white p-3 rounded"><code>Users API</code></pre>
+                      <div class="alert alert-warning">
+                        <strong>Expected Answer:</strong><br>GET/POST/PUT/PATCH/DELETE
+                      </div>
+                      <p>
+                        <strong>Explanation:</strong> Follow REST conventions.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="alert alert-success">
+                    <h4>Best Practices</h4>
+                    <ul>
+                      <li>Validate every request.</li>
+                      <li>Use correct HTTP status codes.</li>
+                      <li>Keep routes RESTful.</li>
+                      <li>Register middleware before routes.</li>
+                      <li>Handle errors consistently.</li>
+                      <li>Return meaningful JSON responses.</li>
+                      <li>
+                        Protect sensitive endpoints with authentication and
+                        authorization.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+          <hr>
+
+          <!-- Idempotency -->

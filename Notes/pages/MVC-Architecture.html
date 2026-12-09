@@ -1,0 +1,346 @@
+<section id="MVC-Architecture" class="container my-5">
+            <div class="card shadow border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  MVC Architecture (Node.js + Express + EJS) - Interview Quick
+                  Revision
+                  <small class="fs-6">
+                    <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+
+                <!-- MVC -->
+                <div class="mb-4">
+                  <h4>What is MVC Architecture?</h4>
+
+                  <p>
+                    <strong>MVC (Model View Controller)</strong> is a software
+                    design pattern that separates an application into three
+                    different parts:
+                  </p>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Component</th>
+                        <th>Responsibility</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><strong>Model</strong></td>
+                        <td>Handles data and business logic.</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>View</strong></td>
+                        <td>Displays data to the user (EJS, HTML).</td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>Controller</strong></td>
+                        <td>
+                          Receives requests, processes data, and connects Model
+                          with View.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Why MVC -->
+                <div class="mb-4">
+                  <h4>Why do we use MVC Architecture?</h4>
+
+                  <ul class="list-group">
+                    <li class="list-group-item">
+                      ✔ Separates business logic from UI.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Makes code clean and organized.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Easy to maintain and debug.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Improves code reusability.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Multiple developers can work independently.
+                    </li>
+                    <li class="list-group-item">
+                      ✔ Commonly used in Node.js, Express, Laravel, Spring Boot,
+                      Django, etc.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Flow -->
+                <div class="mb-4">
+                  <h4>MVC Request Flow</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>User Request
+      │
+      ▼
+Routes
+      │
+      ▼
+Controller
+      │
+      ▼
+Model
+      │
+      ▼
+Controller
+      │
+      ▼
+View (EJS)
+      │
+      ▼
+Browser</code></pre>
+                </div>
+
+                <!-- Folder Structure -->
+                <div class="mb-4">
+                  <h4>Project Structure</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>project/
+│
+├── configuration/
+│      └── config.js
+│
+├── controllers/
+│      └── home.controller.js
+│
+├── models/
+│      └── homeData.js
+│
+├── routes/
+│      └── home.route.js
+│
+├── views/
+│      └── home.ejs
+│
+└── index.js</code></pre>
+                </div>
+
+                <!-- Main Server -->
+                <div class="mb-4">
+                  <h4>1. index.js (Main Server)</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+import { VIEW_ENIGNE, PORT } from "./configuration/config.js";
+import homeRoutes from "./routes/home.route.js";
+
+const app = express();
+
+// Configure Template Engine
+app.set("view engine", VIEW_ENIGNE);
+
+// Register Routes
+app.use("/home", homeRoutes);
+
+// Start Server
+app.listen(PORT, () =&gt; {
+    console.log("SERVER IS RUNNING ON PORT:3000");
+});</code></pre>
+                </div>
+
+                <!-- Route -->
+                <div class="mb-4">
+                  <h4>2. Route Layer</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+import { homeControllerLogic } from "../controllers/home.controller.js";
+
+const route = express.Router();
+
+route.get("/", homeControllerLogic);
+
+export default route;</code></pre>
+
+                  <div class="alert alert-info">
+                    <strong>Purpose:</strong> Receives incoming request and
+                    forwards it to the Controller.
+                  </div>
+                </div>
+
+                <!-- Controller -->
+                <div class="mb-4">
+                  <h4>3. Controller Layer</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import { homeData } from "../models/homeData.js";
+
+export const homeControllerLogic = (req, res) =&gt; {
+
+    const data = homeData();
+
+    res.render("home", data);
+
+};</code></pre>
+
+                  <div class="alert alert-info">
+                    <strong>Purpose:</strong> Gets data from Model and sends it
+                    to the View.
+                  </div>
+                </div>
+
+                <!-- Model -->
+                <div class="mb-4">
+                  <h4>4. Model Layer</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>// Dummy data
+
+export const homeData = () =&gt; {
+
+    return {
+
+        title: "Home page",
+        description: "Welcome to Home Page"
+
+    };
+
+};</code></pre>
+
+                  <div class="alert alert-info">
+                    <strong>Purpose:</strong> Stores or fetches data from the
+                    database or APIs.
+                  </div>
+                </div>
+
+                <!-- Config -->
+                <div class="mb-4">
+                  <h4>5. Configuration File</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>export const PORT = 3000;
+
+export const VIEW_ENIGNE = "ejs";</code></pre>
+                </div>
+
+                <!-- View -->
+                <div class="mb-4">
+                  <h4>6. View (home.ejs)</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;&lt;%= title %&gt;&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;&lt;%= title %&gt;&lt;/h1&gt;
+
+    &lt;p&gt;&lt;%= description %&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+
+                  <div class="alert alert-info">
+                    <strong>Purpose:</strong> Displays dynamic data using EJS.
+                  </div>
+                </div>
+
+                <!-- Complete Flow -->
+                <div class="mb-4">
+                  <h4>Complete Flow Example</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>Browser
+   │
+   ▼
+GET /home
+   │
+   ▼
+Route
+   │
+   ▼
+Controller
+   │
+   ▼
+Model (Returns Data)
+   │
+   ▼
+Controller
+   │
+   ▼
+home.ejs
+   │
+   ▼
+HTML Response
+   │
+   ▼
+Browser</code></pre>
+                </div>
+
+                <!-- Interview -->
+                <div class="alert alert-warning">
+                  <h4>Interview Quick Answers</h4>
+
+                  <table class="table table-bordered mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Question</th>
+                        <th>Short Answer</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>What is MVC?</td>
+                        <td>
+                          MVC is a design pattern that separates an application
+                          into Model, View, and Controller.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>What does Model do?</td>
+                        <td>Handles data and business logic.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What does View do?</td>
+                        <td>Displays data to the user using EJS or HTML.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What does Controller do?</td>
+                        <td>Handles requests and connects Model with View.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Why use MVC?</td>
+                        <td>
+                          To keep code clean, organized, reusable, and easy to
+                          maintain.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Who calls the Model?</td>
+                        <td>The Controller.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Who renders the View?</td>
+                        <td>The Controller using <code>res.render()</code>.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Can View directly access Model?</td>
+                        <td>
+                          No. View receives data only through the Controller.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- dynmaic rendering of html  -->

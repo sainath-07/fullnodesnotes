@@ -1,0 +1,169 @@
+<section id="diff-get-use-method" class="container my-5">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Difference Between Route Handler and Middleware
+                </h2>
+
+                <!-- Introduction -->
+
+                <div class="alert alert-info">
+                  <strong>Interview Answer:</strong><br>
+
+                  A route handler is responsible for sending the final response
+                  to the client, whereas middleware executes before the route
+                  handler to perform tasks such as logging, authentication,
+                  validation, or modifying the request/response.
+                </div>
+
+                <!-- Comparison -->
+
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Feature</th>
+
+                        <th>Route Handler</th>
+
+                        <th>Middleware</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>Method</td>
+
+                        <td><code>app.get()</code></td>
+
+                        <td><code>app.use()</code></td>
+                      </tr>
+
+                      <tr>
+                        <td>Purpose</td>
+
+                        <td>Send the final response.</td>
+
+                        <td>Execute logic before the response.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Runs</td>
+
+                        <td>Only when the route matches.</td>
+
+                        <td>Before reaching the route handler.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Uses <code>next()</code></td>
+
+                        <td>No (usually not required).</td>
+
+                        <td>
+                          Yes, to continue to the next middleware or route.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>Ends Request?</td>
+
+                        <td>Usually Yes.</td>
+
+                        <td>No (unless it sends a response).</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Route Handler -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">Route Handler</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.get("/", (req, res) =&gt; {
+
+    res.send("Home Page");
+
+});</code></pre>
+
+                  <p>
+                    A route handler generally has
+                    <code>(req, res)</code> because it sends the final response.
+                  </p>
+                </div>
+
+                <!-- Middleware -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">Middleware</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.use((req, res, next) =&gt; {
+
+    console.log("Middleware Executed");
+
+    next();
+
+});</code></pre>
+
+                  <p>
+                    Middleware usually has
+                    <code>(req, res, next)</code>. It performs some work and
+                    then calls <code>next()</code> to continue.
+                  </p>
+                </div>
+
+                <!-- Route with Middleware -->
+
+                <div class="mt-5">
+                  <h4 class="text-success">Route with Middleware</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>app.get(
+
+    "/admin",
+
+    authMiddleware,
+
+    (req, res) =&gt; {
+
+        res.send("Welcome Admin");
+
+    }
+
+);</code></pre>
+
+                  <div class="alert alert-secondary">
+                    <strong>Execution Flow</strong>
+
+                    <pre class="mb-0"><code>Client Request
+      │
+      ▼
+authMiddleware
+      │
+   next()
+      │
+      ▼
+Route Handler
+      │
+      ▼
+Response</code></pre>
+                  </div>
+                </div>
+
+                <!-- Interview Tip -->
+
+                <div class="alert alert-warning mt-4">
+                  <strong>Interview Tip:</strong><br>
+
+                  A middleware function usually has
+                  <code>(req, res, next)</code> because it passes control to the
+                  next middleware or route handler using <code>next()</code>. A
+                  route handler usually has <code>(req, res)</code> because it
+                  sends the final response.
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- EJS-TEMPLATE-ENGINE -->

@@ -1,0 +1,321 @@
+<section id="dynmaic-rendering-html-conditionally" class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-body">
+                <h2 class="text-primary mb-4">
+                  Displaying Data with EJS (Conditionals &amp; Route Params) -
+                  Interview Quick Revision
+                </h2>
+
+                <!-- Display Data -->
+                <div class="mb-4">
+                  <h4>What is Displaying Data in EJS?</h4>
+
+                  <p>
+                    EJS allows us to display
+                    <strong>dynamic data</strong> received from the Express
+                    server inside HTML pages.
+                  </p>
+
+                  <div class="alert alert-info">
+                    <strong>Interview Answer:</strong><br>
+                    EJS displays server-side data inside HTML using
+                    <code>&lt;%= %&gt;</code>.
+                  </div>
+                </div>
+
+                <!-- Conditionals -->
+                <div class="mb-4">
+                  <h4>Conditionals (if / else) in EJS</h4>
+
+                  <p>
+                    EJS supports JavaScript conditional statements like
+                    <strong>if</strong>, <strong>else</strong>, and
+                    <strong>else if</strong>.
+                  </p>
+
+                  <div class="alert alert-success">
+                    They are used to display different HTML based on conditions.
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>&lt;% if(condition){ %&gt;
+
+    HTML Content
+
+&lt;% } else { %&gt;
+
+    Another HTML Content
+
+&lt;% } %&gt;</code></pre>
+                </div>
+
+                <!-- Route Params -->
+                <div class="mb-4">
+                  <h4>Displaying Data using Route Parameters</h4>
+
+                  <p>
+                    Route parameters allow us to send dynamic values through the
+                    URL.
+                  </p>
+
+                  <div class="alert alert-warning">
+                    <strong>Example:</strong><br>
+                    <code>/users/2</code><br>
+                    Here, <strong>2</strong> is the route parameter.
+                  </div>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>const id = req.params.id;</code></pre>
+                </div>
+
+                <!-- Express Example -->
+                <div class="mb-4">
+                  <h4>Express Server Example</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>import express from "express";
+
+const app = express();
+
+app.set("view engine", "ejs");
+
+// Dummy Data
+const users = [
+
+    { name: "Rohith", id: 1, role: "admin" },
+
+    { name: "Sainath", id: 2, role: "admin" },
+
+    { name: "Venu", id: 3, role: "admin" }
+
+];
+
+// Home Route
+app.get("/", (req, res) =&gt; {
+
+    res.send("Home Page");
+
+});
+
+// Dynamic Route
+app.get("/users/:id", (req, res) =&gt; {
+
+    const id = req.params.id;
+
+    const user = users.find(item =&gt; item.id === parseInt(id));
+
+    if(user){
+
+        res.render("user",{ user });
+
+    }else{
+
+        res.status(404).send("User Not Found");
+
+    }
+
+});
+
+app.listen(3000, () =&gt; {
+
+    console.log("SERVER RUNNING ON PORT:3000");
+
+});</code></pre>
+                </div>
+
+                <!-- EJS Example -->
+                <div class="mb-4">
+                  <h4>views/user.ejs</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+    &lt;title&gt;User&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;User Page&lt;/h1&gt;
+
+    &lt;% if(user){ %&gt;
+
+        &lt;% if(user.role === "admin"){ %&gt;
+
+            &lt;h2&gt;&lt;%= user.name %&gt;&lt;/h2&gt;
+
+            &lt;h4&gt;&lt;%= user.role %&gt;&lt;/h4&gt;
+
+            &lt;p&gt;ID : &lt;%= user.id %&gt;&lt;/p&gt;
+
+        &lt;% } else { %&gt;
+
+            &lt;h2&gt;No User Data Available&lt;/h2&gt;
+
+        &lt;% } %&gt;
+
+    &lt;% } %&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <!-- Flow -->
+                <div class="mb-4">
+                  <h4>Execution Flow</h4>
+
+                  <pre class="bg-dark text-white p-3 rounded"><code>Browser
+      │
+      ▼
+GET /users/2
+      │
+      ▼
+req.params.id = 2
+      │
+      ▼
+Find User
+      │
+      ▼
+User Found?
+      │
+ ┌────┴────┐
+ │         │
+Yes        No
+ │         │
+ ▼         ▼
+Render    404
+user.ejs  User Not Found
+      │
+      ▼
+Browser</code></pre>
+                </div>
+
+                <!-- Output -->
+                <div class="mb-4">
+                  <h4>Example Outputs</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>URL</th>
+                        <th>Output</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>localhost:3000/users/1</td>
+                        <td>Displays Rohith's details.</td>
+                      </tr>
+
+                      <tr>
+                        <td>localhost:3000/users/2</td>
+                        <td>Displays Sainath's details.</td>
+                      </tr>
+
+                      <tr>
+                        <td>localhost:3000/users/3</td>
+                        <td>Displays Venu's details.</td>
+                      </tr>
+
+                      <tr>
+                        <td>localhost:3000/users/10</td>
+                        <td>User Not Found (404)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- EJS Syntax -->
+                <div class="mb-4">
+                  <h4>Common EJS Syntax</h4>
+
+                  <table class="table table-bordered">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Syntax</th>
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td><code>&lt;%= value %&gt;</code></td>
+                        <td>Display data.</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>&lt;% if() { %&gt;</code></td>
+                        <td>Start if condition.</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>&lt;% } else { %&gt;</code></td>
+                        <td>Else block.</td>
+                      </tr>
+
+                      <tr>
+                        <td><code>&lt;% } %&gt;</code></td>
+                        <td>Close condition.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Interview -->
+                <div class="alert alert-warning">
+                  <h4>Interview Quick Answers</h4>
+
+                  <table class="table table-bordered mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Question</th>
+                        <th>Short Answer</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>How do you display data in EJS?</td>
+                        <td>Using <code>&lt;%= variable %&gt;</code>.</td>
+                      </tr>
+
+                      <tr>
+                        <td>How do you write if condition in EJS?</td>
+                        <td>Using <code>&lt;% if(condition){ %&gt;</code>.</td>
+                      </tr>
+
+                      <tr>
+                        <td>How do you access route parameters?</td>
+                        <td>Using <code>req.params</code>.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What does <code>req.params.id</code> return?</td>
+                        <td>The value passed in the URL.</td>
+                      </tr>
+
+                      <tr>
+                        <td>How is HTML rendered?</td>
+                        <td>Using <code>res.render()</code>.</td>
+                      </tr>
+
+                      <tr>
+                        <td>What happens if data is not found?</td>
+                        <td>The server returns a 404 response.</td>
+                      </tr>
+
+                      <tr>
+                        <td>Can EJS use JavaScript conditions?</td>
+                        <td>
+                          Yes. It supports if, else, else if, loops, and
+                          variables.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- datafetching aand rendering in html -->

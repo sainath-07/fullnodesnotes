@@ -1,0 +1,397 @@
+<section class="container py-5">
+            <!-- Header -->
+            <section id="Express.js Application Setup Order">
+              <div class="text-center mb-5">
+                <span class="badge bg-success fs-6 px-3 py-2">
+                  Express.js Quick Revision
+                </span>
+
+                <h3 class="fw-bold mt-3">
+                  Express.js Application Order
+                  <small class="fs-6">
+                    <a href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h3>
+
+                <p class="text-secondary fs-5">
+                  Standard Order Followed in Most Production Express
+                  Applications
+                </p>
+              </div>
+            </section>
+
+            <!-- Flow -->
+            <div class="card shadow-lg border-0 mb-5">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">
+                  <i class="bi bi-diagram-3-fill"></i>
+                  Application Flow
+                </h3>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-info">
+                  <strong>Interview Tip:</strong>
+                  This is the recommended order while building an Express.js
+                  application.
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-12">
+                    <div class="card border-primary shadow-sm">
+                      <div class="card-body text-center">
+                        <h4>1️⃣ Import Modules</h4>
+                        <code>import express from "express"</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center fs-2 text-primary">↓</div>
+
+                  <div class="col-md-12">
+                    <div class="card border-success shadow-sm">
+                      <div class="card-body text-center">
+                        <h4>2️⃣ Create Express App</h4>
+                        <code>const app = express();</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center fs-2 text-success">↓</div>
+
+                  <div class="col-md-12">
+                    <div class="card border-warning shadow-sm">
+                      <div class="card-body text-center">
+                        <h4>3️⃣ App Settings</h4>
+                        <code>app.set()</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center fs-2 text-warning">↓</div>
+
+                  <div class="col-md-12">
+                    <div class="card border-info shadow-sm">
+                      <div class="card-body text-center">
+                        <h4>4️⃣ Global Middlewares</h4>
+                        <code>app.use()</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center fs-2 text-info">↓</div>
+
+                  <div class="col-md-12">
+                    <div class="card border-danger shadow-sm">
+                      <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">5️⃣ Routes</h4>
+                      </div>
+
+                      <div class="card-body">
+                        <div class="row g-3">
+                          <div class="col-md-6">
+                            <div class="alert alert-primary mb-0">
+                              <strong>GET</strong><br>
+                              <code>app.get()</code>
+                            </div>
+                          </div>
+
+                          <div class="col-md-6">
+                            <div class="alert alert-success mb-0">
+                              <strong>POST</strong><br>
+                              <code>app.post()</code>
+                            </div>
+                          </div>
+
+                          <div class="col-md-6">
+                            <div class="alert alert-warning mb-0">
+                              <strong>PUT</strong><br>
+                              <code>app.put()</code>
+                            </div>
+                          </div>
+
+                          <div class="col-md-6">
+                            <div class="alert alert-info mb-0">
+                              <strong>PATCH</strong><br>
+                              <code>app.patch()</code>
+                            </div>
+                          </div>
+
+                          <div class="col-md-12">
+                            <div class="alert alert-danger mb-0">
+                              <strong>DELETE</strong><br>
+                              <code>app.delete()</code>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center fs-2 text-danger">↓</div>
+
+                  <div class="col-md-12">
+                    <div class="card border-dark shadow-sm">
+                      <div class="card-body text-center">
+                        <h4>6️⃣ 404 Route (Optional)</h4>
+                        <code>app.use((req,res)=&gt;{})</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center fs-2">↓</div>
+
+                  <div class="col-md-12">
+                    <div class="card border-secondary shadow-sm">
+                      <div class="card-body text-center">
+                        <h4>7️⃣ Global Error Handler</h4>
+                        <code>app.use((err,req,res,next)=&gt;{})</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center fs-2">↓</div>
+
+                  <div class="col-md-12">
+                    <div class="card border-success shadow-sm">
+                      <div class="card-body text-center">
+                        <h4>8️⃣ Start Server</h4>
+                        <code>app.listen()</code>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="card shadow-lg border-0 mb-5">
+              <div class="card-header bg-dark text-white">
+                <h3 class="mb-0">
+                  <i class="bi bi-table"></i>
+                  Quick Revision Table
+                </h3>
+              </div>
+
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-primary">
+                      <tr>
+                        <th width="8%">#</th>
+                        <th width="20%">Method</th>
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td><code>app.set()</code></td>
+                        <td>
+                          Configure Express application settings like view
+                          engine, trust proxy, etc.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>2</td>
+                        <td><code>app.use()</code></td>
+                        <td>
+                          Register global middleware such as express.json(),
+                          CORS, static files, authentication, routers, logging,
+                          etc.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>3</td>
+                        <td><code>app.get()</code></td>
+                        <td>Retrieve or Read data.</td>
+                      </tr>
+
+                      <tr>
+                        <td>4</td>
+                        <td><code>app.post()</code></td>
+                        <td>Create new resources or data.</td>
+                      </tr>
+
+                      <tr>
+                        <td>5</td>
+                        <td><code>app.put()</code></td>
+                        <td>Replace an entire existing resource.</td>
+                      </tr>
+
+                      <tr>
+                        <td>6</td>
+                        <td><code>app.patch()</code></td>
+                        <td>
+                          Update only selected fields of an existing resource.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>7</td>
+                        <td><code>app.delete()</code></td>
+                        <td>Delete an existing resource.</td>
+                      </tr>
+
+                      <tr>
+                        <td>8</td>
+                        <td><code>404 Handler</code></td>
+                        <td>Handles requests for routes that do not exist.</td>
+                      </tr>
+
+                      <tr>
+                        <td>9</td>
+                        <td><code>Error Handler</code></td>
+                        <td>
+                          Handles all application errors in one central place.
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td>10</td>
+                        <td><code>app.listen()</code></td>
+                        <td>
+                          Starts the Express server and begins listening for
+                          incoming requests.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Complete Structure -->
+            <div class="card shadow-lg border-0 mb-5">
+              <div class="card-header bg-success text-white">
+                <h3 class="mb-0">
+                  <i class="bi bi-file-earmark-code"></i>
+                  Typical Express.js Structure
+                </h3>
+              </div>
+
+              <div class="card-body">
+                <pre class="bg-dark text-light rounded p-4"><code>// 1. Imports
+import express from "express";
+
+// 2. Create App
+const app = express();
+
+// 3. App Settings
+app.set("view engine", "ejs");
+
+// 4. Global Middlewares
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// 5. Routes
+app.get("/", getUsers);
+app.post("/users", createUser);
+app.put("/users/:id", replaceUser);
+app.patch("/users/:id", updateUser);
+app.delete("/users/:id", deleteUser);
+
+// 6. 404 Route
+app.use((req, res) =&gt; {
+    res.status(404).json({
+        message: "Route Not Found"
+    });
+});
+
+// 7. Global Error Handler
+app.use((err, req, res, next) =&gt; {
+    res.status(500).json({
+        message: err.message
+    });
+});
+
+// 8. Start Server
+app.listen(3000, () =&gt; {
+    console.log("Server Running...");
+});</code></pre>
+              </div>
+            </div>
+
+            <!-- Interview Tips -->
+            <div class="card shadow-lg border-0 mb-5">
+              <div class="card-header bg-warning">
+                <h3 class="mb-0">
+                  <i class="bi bi-lightbulb-fill"></i>
+                  Interview Tips
+                </h3>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-success">
+                  <strong>Remember:</strong>
+                  <br><br>
+
+                  ✔ Always register <strong>app.set()</strong> before middleware
+                  if your middleware depends on application settings.
+                  <br><br>
+
+                  ✔ Register <strong>app.use()</strong> before routes so
+                  incoming requests pass through middleware first. <br><br>
+
+                  ✔ Keep all route definitions together.
+                  <br><br>
+
+                  ✔ Place the <strong>404 Handler</strong> after all routes so
+                  it only catches unmatched requests. <br><br>
+
+                  ✔ Place the <strong>Global Error Handler</strong> at the very
+                  end because Express forwards errors to the next error-handling
+                  middleware. <br><br>
+
+                  ✔ <strong>app.listen()</strong> should always be the last line
+                  because it starts the server after everything has been
+                  configured.
+                </div>
+              </div>
+            </div>
+
+            <!-- Memory Trick -->
+            <div class="card shadow-lg border-primary">
+              <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">
+                  <i class="bi bi-brain"></i>
+                  Easy Memory Trick
+                </h3>
+              </div>
+
+              <div class="card-body">
+                <div class="alert alert-primary">
+                  <pre class="mb-0 fw-bold">Imports
+   ↓
+App
+   ↓
+Settings
+   ↓
+Middlewares
+   ↓
+Routes
+   ↓
+404
+   ↓
+Error Handler
+   ↓
+Listen</pre>
+                </div>
+
+                <div class="alert alert-warning mb-0">
+                  <h5 class="fw-bold">Shortcut</h5>
+
+                  <p class="mb-0 fs-5">
+                    <strong>
+                      Import → App → Set → Use → Routes → 404 → Error → Listen
+                    </strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- request order sequence -->

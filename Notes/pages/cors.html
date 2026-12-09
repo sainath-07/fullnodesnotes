@@ -1,0 +1,216 @@
+<section id="cors" class="container py-5">
+            <h1 class="text-center mb-4">
+              CORS (Cross-Origin Resource Sharing) - Interview Notes
+            </h1>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>1. What is CORS?</h2>
+                <p>
+                  <strong>CORS (Cross-Origin Resource Sharing)</strong> is a
+                  browser security mechanism that controls whether a web page
+                  from one origin can access resources from another origin.
+                </p>
+                <p><strong>Origin = Protocol + Domain + Port</strong></p>
+                <pre><code>http://localhost:3000
+http://localhost:5000
+Different origin because port is different.</code></pre>
+                <p>
+                  <strong>Interview:</strong> CORS allows or blocks cross-origin
+                  requests based on server response headers.
+                </p>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>2. Why CORS?</h2>
+                <p>
+                  Without CORS, any website could try to read sensitive data
+                  from another website. Browsers block such requests by default.
+                </p>
+                <pre><code>evilwebsite.com ----X----&gt; bank.com/api/account</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>3. Layman Example</h2>
+                <p>
+                  Imagine a gated apartment. The security guard checks whether
+                  your name is on the visitor list.
+                </p>
+                <ul>
+                  <li>Security Guard = Browser CORS</li>
+                  <li>Visitor List = Allowed Origins</li>
+                  <li>Apartment = Backend API</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>4. How CORS Works Internally</h2>
+                <pre><code>Frontend
+   |
+GET /users
+   |
+Browser adds:
+Origin: http://localhost:3000
+   |
+Backend checks allowed origin
+   |
+Returns:
+Access-Control-Allow-Origin: http://localhost:3000
+   |
+Browser compares Origin with header
+Match -&gt; Allow
+No Match -&gt; Block</code></pre>
+                <p>
+                  The browser enforces CORS. The backend only sends CORS
+                  headers.
+                </p>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>5. Preflight (OPTIONS)</h2>
+                <p>
+                  For PUT, PATCH, DELETE or custom headers, the browser first
+                  sends an OPTIONS request.
+                </p>
+                <pre><code>OPTIONS /users
+
+Access-Control-Allow-Origin
+Access-Control-Allow-Methods
+Access-Control-Allow-Headers</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>6. Install</h2>
+                <pre><code>npm install cors</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>7. Allow All Origins</h2>
+                <pre><code>const express = require("express");
+const cors = require("cors");
+const app = express();
+
+app.use(cors());</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>8. Allow Single Origin</h2>
+                <pre><code>app.use(cors({
+  origin: "http://localhost:3000"
+}));</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>9. Allow Multiple Origins</h2>
+                <pre><code>const allowedOrigins = [
+ "http://localhost:3000",
+ "http://localhost:5173",
+ "https://mywebsite.com"
+];
+
+app.use(cors({
+ origin: allowedOrigins
+}));</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>10. Dynamic Origin Validation</h2>
+                <pre><code>const allowedOrigins = [
+ "http://localhost:3000",
+ "https://mywebsite.com"
+];
+
+app.use(cors({
+ origin: function(origin, callback){
+   if(!origin) return callback(null,true);
+
+   if(allowedOrigins.includes(origin)){
+      callback(null,true);
+   }else{
+      callback(new Error("Not allowed by CORS"));
+   }
+ }
+}));</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>11. Credentials</h2>
+                <pre><code>app.use(cors({
+ origin:"http://localhost:3000",
+ credentials:true
+}));
+
+fetch("http://localhost:5000/users",{
+ credentials:"include"
+});</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>12. Methods</h2>
+                <pre><code>app.use(cors({
+ origin:"http://localhost:3000",
+ methods:["GET","POST","PUT","DELETE"]
+}));</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>13. Allowed Headers</h2>
+                <pre><code>app.use(cors({
+ origin:"http://localhost:3000",
+ allowedHeaders:["Content-Type","Authorization"]
+}));</code></pre>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>14. Alternatives to CORS</h2>
+                <ul>
+                  <li>Proxy Server (React/Vite/Nginx)</li>
+                  <li>Backend for Frontend (BFF)</li>
+                  <li>Serve frontend and backend from the same origin</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card bg-dark my-2 text-white">
+              <div class="card-body">
+                <h2>15. Common Interview Questions</h2>
+                <ol>
+                  <li>What is CORS? → Browser security mechanism.</li>
+                  <li>Who enforces CORS? → Browser.</li>
+                  <li>What is Origin? → Protocol + Domain + Port.</li>
+                  <li>What is Preflight? → OPTIONS request.</li>
+                  <li>Does Postman follow CORS? → No.</li>
+                  <li>Can origin="*" be used with credentials=true? → No.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- Multer -->

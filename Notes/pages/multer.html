@@ -1,0 +1,572 @@
+<section id="multer" class="container my-5">
+            <div class="card shadow-lg border-0">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">
+                  📁 Express.js Multer - File Upload (Interview Notes)
+                  <small class="fs-6">
+                    <a class="text-white" href="#nodejs-quick-cheetsheet">(cheat sheet)</a>
+                  </small>
+                </h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Introduction -->
+                <div class="alert alert-info">
+                  <h4>What is Multer?</h4>
+                  <p class="mb-0">
+                    <strong>Multer</strong> is an Express.js middleware used to
+                    upload files such as images, PDFs, videos, documents, etc.
+                    It processes <code>multipart/form-data</code>, which is
+                    required for file uploads.
+                  </p>
+                </div>
+
+                <hr>
+
+                <!-- Why Multer -->
+                <h3 class="text-primary">Why do we use Multer?</h3>
+
+                <ul class="list-group mb-4">
+                  <li class="list-group-item">
+                    ✔ Upload images, videos, PDFs and documents.
+                  </li>
+                  <li class="list-group-item">
+                    ✔ Save files on local storage or cloud storage.
+                  </li>
+                  <li class="list-group-item">
+                    ✔ Automatically parses multipart/form-data.
+                  </li>
+                  <li class="list-group-item">
+                    ✔ Easy integration with Express.js.
+                  </li>
+                  <li class="list-group-item">
+                    ✔ Supports single and multiple file uploads.
+                  </li>
+                </ul>
+
+                <hr>
+
+                <!-- Installation -->
+                <h3 class="text-success">Installation</h3>
+
+                <pre class="bg-dark text-white p-3 rounded">npm install multer
+</pre>
+
+                <hr>
+
+                <!-- Flow -->
+                <h3 class="text-primary">Multer Upload Flow</h3>
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <ol>
+                      <li>User selects a file from the browser.</li>
+                      <li>
+                        Browser sends the file using
+                        <code>multipart/form-data</code>.
+                      </li>
+                      <li>Multer receives the file.</li>
+                      <li>Multer stores the file in the uploads folder.</li>
+                      <li>
+                        Express receives file information through
+                        <code>req.file</code>.
+                      </li>
+                      <li>Response is sent back to the client.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <hr>
+
+                <!-- Code Explanation -->
+
+                <h2 class="text-danger">Step 1 - Import Required Modules</h2>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Module</th>
+                      <th>Purpose</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>express</td>
+                      <td>Create Express server.</td>
+                    </tr>
+
+                    <tr>
+                      <td>path</td>
+                      <td>Extract file extension.</td>
+                    </tr>
+
+                    <tr>
+                      <td>multer</td>
+                      <td>Upload files.</td>
+                    </tr>
+
+                    <tr>
+                      <td>fs</td>
+                      <td>Create uploads folder if it doesn't exist.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <pre class="bg-dark text-white p-3 rounded">import express from "express";
+import path from "path";
+import multer from "multer";
+import fs from "fs";
+
+const app = express();
+</pre>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  These modules are required to create an Express server, upload
+                  files, work with file paths and interact with the file system.
+                </div>
+
+                <hr>
+
+                <h2 class="text-danger">Step 2 - Configure Storage</h2>
+
+                <p>Multer needs to know:</p>
+
+                <ul>
+                  <li>Where to store uploaded files.</li>
+                  <li>What filename should be assigned.</li>
+                </ul>
+
+                <pre class="bg-dark text-white p-3 rounded">const storage = multer.diskStorage({
+
+  destination: function (req, file, cb) {
+    cb(null, "uploads/");
+  },
+
+  filename: function (req, file, cb) {
+    const uniqueFileName =
+      Date.now() + path.extname(file.originalname);
+
+    cb(null, uniqueFileName);
+  }
+
+});
+</pre>
+
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <h5>destination()</h5>
+
+                    <p>
+                      Specifies the folder where uploaded files should be
+                      stored.
+                    </p>
+
+                    <h5>filename()</h5>
+
+                    <p>
+                      Creates a unique filename using current timestamp and
+                      keeps the original extension.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  <code>diskStorage()</code> allows us to customize the upload
+                  folder and filename.
+                </div>
+
+                <hr>
+
+                <h2 class="text-danger">Step 3 - Create Upload Middleware</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">const upload = multer({
+    storage
+});
+</pre>
+
+                <p>
+                  This middleware tells Multer to use the above storage
+                  configuration.
+                </p>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  The upload middleware processes incoming files before the
+                  request reaches the route handler.
+                </div>
+
+                <hr>
+
+                <h2 class="text-danger">Step 4 - Create Upload Folder</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">if (!fs.existsSync("uploads")) {
+    fs.mkdirSync("uploads");
+}
+</pre>
+
+                <p>
+                  Checks whether the uploads folder exists. If not, it creates
+                  one automatically.
+                </p>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  This prevents errors when uploading files for the first time.
+                </div>
+
+                <hr>
+
+                <h2 class="text-danger">Step 5 - Create Home Route</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">app.get("/", (req, res) =&gt; {
+
+  res.send(`
+    &lt;form
+      action="/upload"
+      method="POST"
+      enctype="multipart/form-data"&gt;
+
+      &lt;input type="file" name="myfile"&gt;
+
+      &lt;button&gt;Upload&lt;/button&gt;
+
+    &lt;/form&gt;
+  `);
+
+});
+</pre>
+
+                <h5>Why enctype="multipart/form-data"?</h5>
+
+                <p>Without this attribute the browser cannot send files.</p>
+
+                <div class="alert alert-info">
+                  <strong>Interview Answer:</strong><br>
+                  <code>multipart/form-data</code> is required whenever a form
+                  uploads files.
+                </div>
+
+                <hr>
+
+                <h2 class="text-danger">Step 6 - Upload Route</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">app.post(
+    "/upload",
+    upload.single("myfile"),
+    (req, res) =&gt; {
+
+        res.send(
+            `File uploaded successfully:
+             ${req.file.filename}`
+        );
+
+});
+</pre>
+
+                <h5>upload.single("myfile")</h5>
+
+                <p>Accepts only one uploaded file.</p>
+
+                <h5>req.file</h5>
+
+                <p>Contains uploaded file information.</p>
+
+                <table class="table table-bordered">
+                  <thead class="table-secondary">
+                    <tr>
+                      <th>Property</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>filename</td>
+                      <td>Stored filename</td>
+                    </tr>
+
+                    <tr>
+                      <td>originalname</td>
+                      <td>Original filename</td>
+                    </tr>
+
+                    <tr>
+                      <td>size</td>
+                      <td>File size</td>
+                    </tr>
+
+                    <tr>
+                      <td>mimetype</td>
+                      <td>File type</td>
+                    </tr>
+
+                    <tr>
+                      <td>destination</td>
+                      <td>Upload folder</td>
+                    </tr>
+
+                    <tr>
+                      <td>path</td>
+                      <td>Full file path</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="alert alert-success">
+                  <strong>Interview Answer:</strong><br>
+                  <code>upload.single()</code> uploads one file and stores file
+                  information inside <code>req.file</code>.
+                </div>
+
+                <hr>
+
+                <h2 class="text-danger">Step 7 - Start Server</h2>
+
+                <pre class="bg-dark text-white p-3 rounded">app.listen(3000, () =&gt; {
+    console.log("Server is running on port 3000");
+});
+</pre>
+
+                <div class="alert alert-warning">
+                  <strong>Interview Answer:</strong><br>
+                  Starts the Express server on port 3000.
+                </div>
+
+                <hr>
+
+                <h2 class="text-primary">Complete Example</h2>
+
+                <pre class="bg-dark text-white p-3 rounded" style="font-size: 14px">import express from "express";
+import path from "path";
+import multer from "multer";
+import fs from "fs";
+
+const app = express();
+
+// Step-1: Store configuration
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, "uploads/");
+  },
+
+  filename: function (req, file, cb) {
+    const uniqueFileName =
+      Date.now() + path.extname(file.originalname);
+
+    cb(null, uniqueFileName);
+  },
+});
+
+// Step-2: Upload middleware
+const upload = multer({ storage });
+
+// Step-3: Create uploads folder
+if (!fs.existsSync("uploads")) {
+  fs.mkdirSync("uploads");
+}
+
+// Step-4: Routes
+app.get("/", (req, res) =&gt; {
+  res.send(`
+    &lt;h2&gt;File Upload&lt;/h2&gt;
+
+    &lt;form
+      action="/upload"
+      method="POST"
+      enctype="multipart/form-data"&gt;
+
+      &lt;input type="file" name="myfile"&gt;
+      &lt;button&gt;Upload&lt;/button&gt;
+
+    &lt;/form&gt;
+  `);
+});
+
+app.post(
+  "/upload",
+  upload.single("myfile"),
+  (req, res) =&gt; {
+
+    res.send(
+      `File uploaded successfully:
+      ${req.file.filename}`
+    );
+
+});
+
+app.listen(3000, () =&gt; {
+  console.log("Server running on port 3000");
+});
+</pre>
+
+                <hr>
+
+                <h2 class="text-success">Multer Methods</h2>
+
+                <table class="table table-bordered">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Method</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>upload.single("field")</td>
+                      <td>Upload one file.</td>
+                    </tr>
+
+                    <tr>
+                      <td>upload.array("field",5)</td>
+                      <td>Upload multiple files.</td>
+                    </tr>
+
+                    <tr>
+                      <td>upload.fields()</td>
+                      <td>Upload multiple fields with different names.</td>
+                    </tr>
+
+                    <tr>
+                      <td>upload.none()</td>
+                      <td>No file upload, only text fields.</td>
+                    </tr>
+
+                    <tr>
+                      <td>upload.any()</td>
+                      <td>Accept any uploaded files.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <h2 class="text-success">Common Interview Questions</h2>
+
+                <div class="accordion" id="faq">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        1. What is Multer?
+                      </button>
+                    </h2>
+
+                    <div id="q1" class="accordion-collapse collapse show">
+                      <div class="accordion-body">
+                        Multer is an Express middleware used for uploading
+                        files.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        2. Why do we use diskStorage()?
+                      </button>
+                    </h2>
+
+                    <div id="q2" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        To customize the upload folder and filename.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        3. Why use path.extname()?
+                      </button>
+                    </h2>
+
+                    <div id="q3" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        To preserve the original file extension (.jpg, .png,
+                        .pdf).
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">
+                        4. What is req.file?
+                      </button>
+                    </h2>
+
+                    <div id="q4" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        It contains uploaded file information like filename,
+                        size, mimetype and path.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q5">
+                        5. Why is multipart/form-data required?
+                      </button>
+                    </h2>
+
+                    <div id="q5" class="accordion-collapse collapse">
+                      <div class="accordion-body">
+                        Because browsers use this encoding to send files to the
+                        server.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div class="alert alert-primary">
+                  <h4>Quick Interview Revision</h4>
+
+                  <ul class="mb-0">
+                    <li>Multer is used for uploading files in Express.js.</li>
+
+                    <li>
+                      <code>diskStorage()</code> customizes upload location and
+                      filename.
+                    </li>
+
+                    <li>
+                      <code>destination()</code> specifies the upload folder.
+                    </li>
+
+                    <li><code>filename()</code> creates a custom filename.</li>
+
+                    <li><code>upload.single()</code> uploads one file.</li>
+
+                    <li><code>upload.array()</code> uploads multiple files.</li>
+
+                    <li><code>req.file</code> stores uploaded file details.</li>
+
+                    <li>
+                      <code>multipart/form-data</code> is mandatory for file
+                      uploads.
+                    </li>
+
+                    <li>
+                      <code>fs.existsSync()</code> checks whether a folder
+                      exists.
+                    </li>
+
+                    <li><code>fs.mkdirSync()</code> creates a folder.</li>
+
+                    <li>
+                      <code>path.extname()</code> returns the file extension.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+          <hr>
+
+          <!-- dotenv -->

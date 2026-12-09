@@ -1,0 +1,230 @@
+<section id="datafetching" class="container my-5">
+            <div class="card shadow">
+              <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Node.js Data Fetching - Quick Revision</h2>
+              </div>
+
+              <div class="card-body">
+                <!-- Introduction -->
+                <div class="alert alert-info">
+                  <h5>📌 What is Data Fetching?</h5>
+                  <p class="mb-0">
+                    Data Fetching means requesting data from an API or server
+                    and using the response inside our application.
+                  </p>
+                </div>
+
+                <!-- HTTPS -->
+                <h4 class="text-primary mt-4">1️⃣ HTTPS Module</h4>
+
+                <ul>
+                  <li>✔ Built-in Node.js module (No installation required).</li>
+                  <li>✔ Used for making HTTP/HTTPS requests.</li>
+                  <li>✔ Event-driven (Streams).</li>
+                  <li>✔ Response data comes in chunks.</li>
+                </ul>
+
+                <pre class="bg-light p-3 border rounded">// Import HTTPS module
+const https = require("https");
+
+// Send GET request
+https.get(url, (res) =&gt; {
+
+    // Store incoming data
+    let data = "";
+
+    // Receive data chunk by chunk
+    res.on("data", (chunk) =&gt; {
+        data += chunk;
+    });
+
+    // Called when response is complete
+    res.on("end", () =&gt; {
+        JSON.parse(data);
+    });
+
+    // Handle errors
+    res.on("error", (error) =&gt; {
+        console.error(error);
+    });
+
+});
+</pre>
+
+                <div class="alert alert-warning">
+                  <strong>Flow:</strong><br>
+                  Request → Response → data event → end event → JSON.parse()
+                </div>
+
+                <hr>
+
+                <!-- Fetch -->
+                <h4 class="text-success">2️⃣ Fetch API</h4>
+
+                <ul>
+                  <li>✔ Promise-based API.</li>
+                  <li>✔ Uses async/await.</li>
+                  <li>✔ Returns a Response object.</li>
+                  <li>
+                    ✔ Convert response using <code>response.json()</code>.
+                  </li>
+                </ul>
+
+                <pre class="bg-light p-3 border rounded">// Send request
+const response = await fetch(url);
+
+// Convert JSON
+const data = await response.json();
+</pre>
+
+                <div class="alert alert-secondary">
+                  <strong>Flow:</strong><br>
+                  fetch() → Response Object → response.json() → JavaScript
+                  Object
+                </div>
+
+                <hr>
+
+                <!-- Axios -->
+                <h4 class="text-danger">3️⃣ Axios</h4>
+
+                <ul>
+                  <li>✔ Third-party library.</li>
+                  <li>✔ Easy to use.</li>
+                  <li>✔ Automatically converts JSON.</li>
+                  <li>✔ No need for <code>response.json()</code>.</li>
+                </ul>
+
+                <pre class="bg-light p-3 border rounded">const response = await axios.get(url);
+
+// Access data directly
+response.data;
+</pre>
+
+                <div class="alert alert-success">
+                  <strong>Flow:</strong><br>
+                  axios.get() → Response → response.data
+                </div>
+
+                <hr>
+
+                <!-- Promise.all -->
+                <h4 class="text-warning">
+                  4️⃣ Multiple API Calls (Promise.all)
+                </h4>
+
+                <ul>
+                  <li>✔ Executes multiple promises in parallel.</li>
+                  <li>✔ Faster than calling APIs one after another.</li>
+                  <li>✔ Waits until all requests complete.</li>
+                  <li>✔ Returns an array of responses.</li>
+                  <li>✔ If one promise fails, Promise.all() rejects.</li>
+                </ul>
+
+                <pre class="bg-light p-3 border rounded">// Execute all requests together
+const [response1, response2, response3] =
+await Promise.all([
+
+    axios.get(url1),
+    axios.get(url2),
+    axios.get(url3)
+
+]);
+
+// Access data
+response1.data;
+response2.data;
+response3.data;
+</pre>
+
+                <div class="alert alert-warning">
+                  <strong>Flow:</strong><br>
+                  API 1 ↘<br>
+                  API 2 → Promise.all() → Wait → Array of Responses<br>
+                  API 3 ↗
+                </div>
+
+                <hr>
+
+                <!-- Comparison -->
+                <h4 class="text-primary">📊 Quick Comparison</h4>
+
+                <table class="table table-bordered table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>Feature</th>
+                      <th>HTTPS</th>
+                      <th>Fetch</th>
+                      <th>Axios</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>Built-in</td>
+                      <td>✅ Yes</td>
+                      <td>✅ Node 18+</td>
+                      <td>❌ Install Required</td>
+                    </tr>
+
+                    <tr>
+                      <td>Promises</td>
+                      <td>❌ No</td>
+                      <td>✅ Yes</td>
+                      <td>✅ Yes</td>
+                    </tr>
+
+                    <tr>
+                      <td>JSON Parsing</td>
+                      <td>Manual</td>
+                      <td>response.json()</td>
+                      <td>Automatic</td>
+                    </tr>
+
+                    <tr>
+                      <td>Easy to Use</td>
+                      <td>⭐</td>
+                      <td>⭐⭐⭐⭐</td>
+                      <td>⭐⭐⭐⭐⭐</td>
+                    </tr>
+
+                    <tr>
+                      <td>Supports Interceptors</td>
+                      <td>❌</td>
+                      <td>❌</td>
+                      <td>✅</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Interview Notes -->
+                <h4 class="text-success">🎯 Interview Quick Notes</h4>
+
+                <ul>
+                  <li>HTTPS module is built into Node.js.</li>
+                  <li>Fetch returns a Response object.</li>
+                  <li>
+                    Fetch requires <code>response.json()</code> to read JSON.
+                  </li>
+                  <li>
+                    Axios automatically parses JSON into
+                    <code>response.data</code>.
+                  </li>
+                  <li>Axios provides request/response interceptors.</li>
+                  <li>
+                    Promise.all() runs independent API requests concurrently.
+                  </li>
+                  <li>
+                    If one Promise fails, Promise.all() immediately rejects.
+                  </li>
+                  <li>
+                    Use Promise.all() to improve performance for multiple
+                    independent API calls.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <hr>
