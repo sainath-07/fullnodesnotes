@@ -1,22 +1,12 @@
 #### THINGS TO DO.......>>>>>>>.
 
+
+### Mistakes ================================================
+
+
 ### To do ================================================
- 1. complete Kubernetes
 
-2. Daily mrng devops 
-one video of devops in ofc
-mrng devops practice.
-weekends only devops
-daily 15 minutes before leave revise yesterday devops class
-complete devops as soon as possible WITH IN DECEMEBER.
-
-
-
-10 class of devops
-linkedlist
-react.
-
-========
+## ============== React task practice list =======
 1. debounce with controlled component
 2. debounce with uncontrolled component
 3. infinite scroll
@@ -46,51 +36,55 @@ react.
 23. Kanban_Board
 24. File_Explorer
 25. Checkbox_Tree
+26. tooltip.
 
 
+###  complete tasks ================================================
 
-3. complete tasks
-practice once again both design linkedlist and middle element of linked list.
-search more about slow and fast pointer.
-revise git,linux,jenkins,docker,k8s.
-react
+10 class of devops
+linkedlist
+
+full nodejs revision of notes
+complete nodejs task
+learn schema design
+node projects
+
+full Django revision of notes 
+practice quick revision topics
+complete Django task
+Django projects
+
+internals & top interview question & coding question - ask chpt like common and most asked topics 
+js
 node
-Django 
-both sql and mongodb.
+react
+Django
 
-create a notes of task, at home, practice at ofc
+quick revision 
 
+complete revision and question practice - sql, postgres,mongodb
+remaining topics like redux toolkit, 
+zod, react hook from -crud operation or some task to learn and implement in interview
 
-4. complete sql, mongodb top 50 interview question and revision.
-practice curd operation with zod,reacthookform , tanstack query, redux toolkit.
+go through ofc projects
 
-5. January
-5.1 - complete full stack projects of both node and Django on weekends with ai and manual.
-5.2 - revise all topics prepare for interview at ofc ,if revision is completed start AI engineering at ofc.
-5.3 - daily 2 items DSA. or system design one time and dsa one time.
-5.4 - once comfortable with projects start solving more problems of dsa and practice system design task daily + weekends also. 
+create and update resume and LinkedIn
+apply for jobs
 
 remeber - not salary , higher salary is important.
 
-### Things to know ================================================
 
-Check in January while starting system design
-1. how to practice system design tasks.
-2. how to get list of all task asked in previously interview of various companies
 
 
 ## DSA ======================:
 
-========= problems to practice 
-saturday - 05-12-2026
-1. design linke list
-2. middle element of linked list with slow and fast pointer
-3. Reverse Linked List
 
 
 ========== How to solve dsa problem?
 1. NO SOLUTION FOR PROBLEM
-2. UNDERSTAND PROBLEM
+2. UNDERSTAND PROBLEM AND APPROACH -- MAIN IMPORTANT POINT.
+EVEN THOUGH YOU DONT KNOW HOW TO WRITE A CODE, NO UNDERSTAND APPROACH...********************* VERY IMP.
+
 3. REVISE 10 TIMES AS IF YOU ARE EXPLAINING TO SOME ONE WHO DONT KNOW ABOUT IT.
 AFTER REVISION WRITE A FULL CODE LIKE STEP BY STEP ANSWER ,HOW YOU WRITE A ANSWER AS ESSAY.
 4. PRACTICE IT ONCE

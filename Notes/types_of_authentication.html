@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Types of authentication in Node.js</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container py-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <h1 class="fw-bold text-primary">
+            Types of authentication in Node.js (Express.js)
+          </h1>
+          <p class="lead">
+            Several authentication methods are used in real-world applications.
+            This page explains how each works, where it is used, and which ones
+            to practice for interviews.
+          </p>
+
+          <h2 class="mt-5">1. Types of authentication in Node.js</h2>
+          <ol class="list-group list-group-numbered mb-4">
+            <li class="list-group-item">
+              <strong>Session-Based Authentication</strong> – server stores
+              session information
+            </li>
+            <li class="list-group-item">
+              <strong>JWT-Based Authentication</strong> – client sends a signed
+              token with requests
+            </li>
+            <li class="list-group-item">
+              <strong>OAuth 2.0 / Social Login</strong> – Google, GitHub,
+              Facebook login
+            </li>
+            <li class="list-group-item">
+              <strong>API Key Authentication</strong> – client identifies itself
+              using an API key
+            </li>
+            <li class="list-group-item">
+              <strong>Basic Authentication</strong> – username and password sent
+              with requests
+            </li>
+            <li class="list-group-item">
+              <strong>Multi-Factor Authentication (MFA)</strong> – password plus
+              another verification factor
+            </li>
+            <li class="list-group-item">
+              <strong>Passwordless Authentication</strong> – OTP, magic links,
+              passkeys
+            </li>
+          </ol>
+
+          <h2 class="mt-5">2. Session-Based Authentication</h2>
+          <div class="alert alert-info">
+            <strong>Layman explanation:</strong> You log in to an e-commerce
+            website. The server remembers you by creating a session, and your
+            browser stores the session ID in a cookie. On every request the
+            browser sends that ID, and the server checks that the session exists
+            before allowing access.
+          </div>
+          <h5>How it works</h5>
+          <ol>
+            <li>User logs in with email and password.</li>
+            <li>Server validates the credentials.</li>
+            <li>Server creates a session, stored on the server or in a session store.</li>
+            <li>Browser receives the session cookie.</li>
+            <li>On the next request the cookie is sent automatically.</li>
+            <li>Server validates the session. A valid session gets access.</li>
+          </ol>
+          <h5>Packages</h5>
+          <pre class="bg-dark text-light p-3 rounded">npm install express-session connect-mongo</pre>
+          <ul>
+            <li><code>express-session</code> – manages sessions.</li>
+            <li><code>connect-mongo</code> – stores sessions in MongoDB.</li>
+          </ul>
+          <h5>Where is it used?</h5>
+          <ul>
+            <li>Traditional web applications.</li>
+            <li>Admin dashboards.</li>
+            <li>Applications where server-managed login state is preferred.</li>
+          </ul>
+
+          <h2 class="mt-5">
+            3. JWT-Based Authentication
+            <span class="badge bg-danger fs-6">High priority for MERN</span>
+          </h2>
+          <p>JWT stands for JSON Web Token.</p>
+          <div class="alert alert-info">
+            <strong>Layman explanation:</strong> You log in to a Swiggy-style
+            application. The backend checks your email and password and
+            generates a JWT. You send the token with later API requests, and the
+            backend verifies it before allowing access to protected resources.
+          </div>
+          <h5>How it works</h5>
+          <ol>
+            <li>User logs in.</li>
+            <li>Backend validates the credentials.</li>
+            <li>Backend generates a signed access token (JWT).</li>
+            <li>Frontend stores the token.</li>
+            <li>Frontend sends <code>Authorization: Bearer token</code>.</li>
+            <li>Backend verifies the JWT. A valid token gets access.</li>
+          </ol>
+          <h5>Packages</h5>
+          <pre class="bg-dark text-light p-3 rounded">npm install jsonwebtoken bcryptjs</pre>
+          <h5>Create a token</h5>
+          <pre class="bg-dark text-light p-3 rounded">const jwt = require("jsonwebtoken");
+
+const token = jwt.sign(
+  { userId: user._id },
+  process.env.JWT_SECRET,
+  { expiresIn: "15m" }
+);</pre>
+          <h5>Verify the token</h5>
+          <pre class="bg-dark text-light p-3 rounded">const decoded = jwt.verify(
+  token,
+  process.env.JWT_SECRET
+);
+
+console.log(decoded.userId);</pre>
+          <h5>Where is it used?</h5>
+          <ul>
+            <li>MERN stack applications.</li>
+            <li>REST APIs.</li>
+            <li>Mobile applications.</li>
+            <li>Microservices (with appropriate token validation architecture).</li>
+          </ul>
+          <div class="alert alert-warning">
+            <strong>Important:</strong> JWT is a token format, not an entire
+            authentication system. A JWT is signed, not encrypted by default.
+            Never put passwords or sensitive secrets in its payload.
+          </div>
+
+          <h2 class="mt-5">4. OAuth 2.0 / Social Login</h2>
+          <div class="alert alert-info">
+            <strong>Layman explanation:</strong> An application shows "Continue
+            with Google". Instead of creating a separate password, you
+            authenticate with your Google account. Google handles the user
+            authentication, and the application receives the authorization
+            information through the OAuth flow (commonly OpenID Connect for
+            login).
+          </div>
+          <h5>How it works</h5>
+          <ol>
+            <li>User clicks Continue with Google.</li>
+            <li>Application redirects to Google.</li>
+            <li>User authenticates with Google.</li>
+            <li>Google redirects back with an authorization code.</li>
+            <li>Backend exchanges the code for tokens.</li>
+            <li>User is authenticated.</li>
+          </ol>
+          <h5>Packages</h5>
+          <pre class="bg-dark text-light p-3 rounded">npm install passport passport-google-oauth20</pre>
+          <h5>Where is it used?</h5>
+          <ul>
+            <li>Login with Google.</li>
+            <li>Login with GitHub.</li>
+            <li>Login with Facebook.</li>
+          </ul>
+
+          <h2 class="mt-5">5. API Key Authentication</h2>
+          <div class="alert alert-info">
+            <strong>Layman explanation:</strong> A company wants to access your
+            application's API. You give them a unique API key, they include it
+            in their requests, and your backend checks that the key is valid
+            before allowing access.
+          </div>
+          <pre class="bg-dark text-light p-3 rounded">GET /api/products
+x-api-key: your-secret-api-key</pre>
+          <h5>Where is it used?</h5>
+          <ul>
+            <li>Third-party API integrations.</li>
+            <li>Payment service integrations.</li>
+            <li>Server-to-server communication.</li>
+          </ul>
+          <p>
+            API keys identify clients but should not be treated as sufficient
+            user authentication for sensitive operations.
+          </p>
+
+          <h2 class="mt-5">6. Basic Authentication</h2>
+          <p>
+            One of the simplest mechanisms. The client sends a username and
+            password with every request, encoded using Base64.
+          </p>
+          <pre class="bg-dark text-light p-3 rounded">Authorization: Basic dXNlcjpwYXNzd29yZA==</pre>
+          <div class="alert alert-warning">
+            Base64 is encoding, not encryption. Basic authentication should only
+            be used over HTTPS.
+          </div>
+          <h5>Where is it used?</h5>
+          <ul>
+            <li>Simple internal APIs.</li>
+            <li>Development and testing.</li>
+            <li>Some legacy systems.</li>
+          </ul>
+
+          <h2 class="mt-5">7. Multi-Factor Authentication (MFA)</h2>
+          <p>
+            MFA verifies a user's identity using multiple independent factors.
+            For example, in a banking application you enter your username and
+            password, then an OTP sent to your registered device. Even if
+            someone knows your password, they still need the extra factor.
+          </p>
+          <h5>Common factors</h5>
+          <ul>
+            <li>Something you know – password.</li>
+            <li>Something you have – authenticator app or security key.</li>
+            <li>Something you are – biometric verification.</li>
+          </ul>
+          <h5>Where is it used?</h5>
+          <ul>
+            <li>Banking applications.</li>
+            <li>Financial platforms.</li>
+            <li>Enterprise applications.</li>
+          </ul>
+
+          <h2 class="mt-5">8. Passwordless Authentication</h2>
+          <p>
+            The user authenticates without entering a traditional password.
+            These approaches are increasingly used to improve the login
+            experience.
+          </p>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+              <thead class="table-dark">
+                <tr><th>Method</th><th>Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Email OTP</td><td>Receive a six-digit code</td></tr>
+                <tr><td>Magic link</td><td>Click a login link in email</td></tr>
+                <tr><td>Passkeys</td><td>Login using device biometrics or PIN</td></tr>
+                <tr><td>SMS OTP</td><td>Receive a code on mobile</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="mt-5">9. Comparison of authentication methods</h2>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>Authentication</th>
+                  <th>Server stores session?</th>
+                  <th>Typical usage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Session-based</td><td>Yes</td><td>Traditional web apps</td></tr>
+                <tr><td>JWT-based</td><td>Not necessarily</td><td>REST APIs</td></tr>
+                <tr><td>OAuth / OIDC</td><td>Depends on application</td><td>Social login</td></tr>
+                <tr><td>API Key</td><td>Not necessarily</td><td>API integrations</td></tr>
+                <tr><td>Basic Auth</td><td>No</td><td>Simple or legacy APIs</td></tr>
+                <tr><td>MFA</td><td>Depends on primary method</td><td>Additional security</td></tr>
+                <tr><td>Passwordless</td><td>Depends on implementation</td><td>Modern login systems</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            These are not mutually exclusive. For example, you can use OAuth
+            login followed by a session cookie, or JWT authentication combined
+            with MFA.
+          </p>
+
+          <h2 class="mt-5">10. Which authentication methods should you practice?</h2>
+          <h5>Authentication learning roadmap</h5>
+          <ol>
+            <li>
+              <strong>JWT Authentication</strong>
+              <ul>
+                <li>Registration</li>
+                <li>Login</li>
+                <li>Password hashing with bcrypt</li>
+                <li>JWT generation and verification</li>
+                <li>Authentication middleware</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Access Token + Refresh Token</strong>
+              <ul>
+                <li>Short-lived access token</li>
+                <li>Refresh token rotation</li>
+                <li>Logout</li>
+                <li>Token expiration</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Role-Based Authentication</strong>
+              <ul>
+                <li>Admin</li>
+                <li>Vendor</li>
+                <li>Customer</li>
+                <li>Authorization middleware</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Session-Based Authentication</strong>
+              <ul>
+                <li>express-session</li>
+                <li>MongoDB session store</li>
+                <li>Cookie configuration</li>
+              </ul>
+            </li>
+            <li>
+              <strong>OAuth 2.0 / Google Login</strong>
+              <ul>
+                <li>Passport.js</li>
+                <li>Google login</li>
+                <li>OAuth callback</li>
+              </ul>
+            </li>
+            <li>
+              <strong>MFA and Passwordless</strong>
+              <ul>
+                <li>OTP verification</li>
+                <li>Email verification</li>
+                <li>Magic links</li>
+                <li>Passkeys</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h2 class="mt-5">11. Test your understanding</h2>
+          <form id="quiz">
+            <div class="mb-4" data-answer="1">
+              <p class="fw-bold">
+                Q1. In session-based authentication, where is the session
+                information generally stored?
+              </p>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="0" id="q1a" /><label class="form-check-label" for="q1a">Only in the JWT</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="1" id="q1b" /><label class="form-check-label" for="q1b">On the server or a session store</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="2" id="q1c" /><label class="form-check-label" for="q1c">Inside the URL</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q1" value="3" id="q1d" /><label class="form-check-label" for="q1d">Inside localStorage</label></div>
+              <div class="result mt-2 fw-bold"></div>
+            </div>
+            <div class="mb-4" data-answer="1">
+              <p class="fw-bold">Q2. What does the backend do when it receives a JWT?</p>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="0" id="q2a" /><label class="form-check-label" for="q2a">Decrypts the password</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="1" id="q2b" /><label class="form-check-label" for="q2b">Verifies the token's signature and claims</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="2" id="q2c" /><label class="form-check-label" for="q2c">Creates a MongoDB collection</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q2" value="3" id="q2d" /><label class="form-check-label" for="q2d">Hashes the entire request</label></div>
+              <div class="result mt-2 fw-bold"></div>
+            </div>
+            <div class="mb-4" data-answer="2">
+              <p class="fw-bold">Q3. Which approach is commonly used for Google login?</p>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="0" id="q3a" /><label class="form-check-label" for="q3a">Basic authentication</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="1" id="q3b" /><label class="form-check-label" for="q3b">API key</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="2" id="q3c" /><label class="form-check-label" for="q3c">OAuth 2.0 / OpenID Connect</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q3" value="3" id="q3d" /><label class="form-check-label" for="q3d">Multer</label></div>
+              <div class="result mt-2 fw-bold"></div>
+            </div>
+            <div class="mb-4" data-answer="1">
+              <p class="fw-bold">Q4. Is Base64 encoding in Basic Authentication encryption?</p>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="0" id="q4a" /><label class="form-check-label" for="q4a">Yes</label></div>
+              <div class="form-check"><input class="form-check-input" type="radio" name="q4" value="1" id="q4b" /><label class="form-check-label" for="q4b">No</label></div>
+              <div class="result mt-2 fw-bold"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit answers</button>
+            <span id="score" class="ms-3 fw-bold"></span>
+          </form>
+
+          <div class="alert alert-success mt-5">
+            <strong>My suggestion:</strong> Start with JWT authentication, then
+            implement access token + refresh token authentication in your User
+            Management API. These concepts give you a strong foundation for MERN
+            backend interviews.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("quiz").addEventListener("submit", (e) => {
+        e.preventDefault();
+        let score = 0;
+        const questions = e.target.querySelectorAll("[data-answer]");
+        questions.forEach((q) => {
+          const picked = q.querySelector("input:checked");
+          const out = q.querySelector(".result");
+          const ok = picked && picked.value === q.dataset.answer;
+          if (ok) score++;
+          const right = q.querySelector(`input[value="${q.dataset.answer}"] + label`).textContent;
+          out.className = "result mt-2 fw-bold " + (ok ? "text-success" : "text-danger");
+          out.textContent = ok ? "Correct" : "Answer: " + right;
+        });
+        document.getElementById("score").textContent = `Score: ${score}/${questions.length}`;
+      });
+    </script>
+  </body>
+</html>
