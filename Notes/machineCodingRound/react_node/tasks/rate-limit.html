@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- Source view of middleware/rateLimiter.js, styled like index.html. Open this file directly in a browser. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rateLimiter.js</title>
+  </head>
+  <body
+    style="
+      margin: 0;
+      background: #f3f4f6;
+      font-family:
+        Segoe UI,
+        Arial,
+        sans-serif;
+      color: #1f2937;
+      line-height: 1.6;
+    "
+  >
+    <div style="max-width: 880px; margin: 0 auto; padding: 24px">
+      <!-- HEADER -->
+      <h1 style="margin: 0 0 4px; color: #111827">rateLimiter.js</h1>
+      <p style="margin: 0 0 24px; color: #6b7280">
+        File: <code>rate-limiting/middleware/rateLimiter.js</code>. A middleware
+        factory that allows <code>max</code> requests per IP in each
+        <code>windowMs</code> window and answers HTTP 429 after that.
+      </p>
+
+      <!-- USAGE -->
+      <div
+        style="
+          background: #eff6ff;
+          border-left: 5px solid #2563eb;
+          padding: 16px;
+          border-radius: 6px;
+          margin-bottom: 20px;
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #1e40af">Usage</h2>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+          "
+        >
+const rateLimiter = require("../middleware/rateLimiter");
+const loginLimiter = rateLimiter({ windowMs: 60 * 1000, max: 5 });
+router.post("/login", loginLimiter, login);</pre
+        >
+      </div>
+
+      <!-- FULL CODE -->
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin-bottom: 20px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #111827">
+          Full code
+        </h2>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+          "
+        >
+// Our expected-error class, so the error handler formats the 429 like every other error
+const ApiError = require("../utils/ApiError");
+
+// MIDDLEWARE FACTORY: a function that RETURNS a middleware, so each route can have its own limits.
+// Usage: rateLimiter({ windowMs: 60 * 1000, max: 5 })  -&gt;  5 requests per 60 seconds
+const rateLimiter = ({ windowMs = 60 * 1000, max = 5 } = {}) =&gt; {
+  // In-memory store: key (client IP) -&gt; { count, resetTime }
+  // NOTE: memory belongs to ONE server process. With many servers, use a shared store like Redis.
+  const hits = new Map();
+
+  // Housekeeping: once per window, delete expired entries so the Map does not grow forever
+  const cleaner = setInterval(() =&gt; {
+    // Current time in milliseconds
+    const now = Date.now();
+    // Remove every entry whose window has finished
+    for (const [key, entry] of hits) {
+      if (entry.resetTime &lt;= now) hits.delete(key);
+    }
+  }, windowMs);
+  // unref() lets Node exit normally even though this timer is still scheduled
+  cleaner.unref();
+
+  // The real middleware: Express calls it for every request that reaches this route
+  return (req, res, next) =&gt; {
+    // Identify the client by IP address (behind a proxy, set app.set("trust proxy", 1))
+    const key = req.ip;
+    // Current time in milliseconds
+    const now = Date.now();
+    // Look up what we already know about this client
+    let entry = hits.get(key);
+
+    // First request, or the previous window has expired: start a fresh window
+    if (!entry || entry.resetTime &lt;= now) {
+      entry = { count: 0, resetTime: now + windowMs };
+      hits.set(key, entry);
+    }
+
+    // Count this request
+    entry.count += 1;
+
+    // Seconds left until the window resets (rounded up so clients never retry too early)
+    const secondsLeft = Math.ceil((entry.resetTime - now) / 1000);
+
+    // Headers so clients can see their quota
+    res.set("X-RateLimit-Limit", String(max));
+    res.set("X-RateLimit-Remaining", String(Math.max(0, max - entry.count)));
+
+    // Over the limit: stop here and answer 429 Too Many Requests
+    if (entry.count &gt; max) {
+      // Retry-After tells the client how many seconds to wait
+      res.set("Retry-After", String(secondsLeft));
+      // Pass to the error handler; "return" stops this function from also calling next() below
+      return next(
+        new ApiError(
+          429,
+          `Too many login attempts. Try again in ${secondsLeft} seconds.`,
+        ),
+      );
+    }
+
+    // Under the limit: continue to the next middleware or the controller
+    next();
+  };
+};
+
+// Export the factory
+module.exports = rateLimiter;</pre
+        >
+      </div>
+
+      <!-- STEP BY STEP -->
+      <h2
+        style="
+          color: #065f46;
+          border-bottom: 2px solid #10b981;
+          padding-bottom: 4px;
+        "
+      >
+        How it works
+      </h2>
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          1. Factory and closure
+        </p>
+        <p style="margin: 0">
+          The outer function takes <code>windowMs</code> and
+          <code>max</code> and creates a private <code>hits</code> Map. The
+          returned middleware keeps access to that Map, so each route gets its
+          own counters.
+        </p>
+      </div>
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          2. Fixed window counter
+        </p>
+        <p style="margin: 0">
+          Each IP maps to <code>{ count, resetTime }</code>. A new IP or an
+          expired window starts a fresh entry. Every request adds 1 to
+          <code>count</code>.
+        </p>
+      </div>
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          3. Headers and 429
+        </p>
+        <p style="margin: 0">
+          Every response carries <code>X-RateLimit-Limit</code> and
+          <code>X-RateLimit-Remaining</code>. When <code>count</code> is above
+          <code>max</code>, the middleware sets <code>Retry-After</code> and
+          passes an <code>ApiError(429)</code> to the central error handler.
+        </p>
+      </div>
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          4. Cleanup
+        </p>
+        <p style="margin: 0">
+          <code>setInterval</code> deletes expired entries once per window so
+          the Map does not leak memory. <code>unref()</code> lets Node exit even
+          though the timer is still scheduled.
+        </p>
+      </div>
+
+      <!-- LIMITS -->
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 24px 0 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Limits to know
+        </p>
+        <p style="margin: 0">
+          The counters live in one process. With several server instances or
+          after a restart they are not shared or are lost, so use Redis in
+          production. Behind a proxy, set
+          <code>app.set("trust proxy", 1)</code> or every user shares one IP.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

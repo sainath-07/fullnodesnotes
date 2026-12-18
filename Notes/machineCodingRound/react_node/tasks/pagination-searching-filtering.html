@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination, Searching and Filtering: Full Guide</title>
+<style>
+  /* All CSS lives in this file so index.html works on its own, with no other files. */
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#4ade80; --bad:#f87171; --warn:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.65 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:48px 24px 24px; max-width:960px; margin:auto; }
+  h1 { margin:0 0 8px; font-size:2rem; }
+  h2 { margin-top:56px; padding-top:8px; border-top:1px solid #334155; color:var(--accent); }
+  h3 { margin-top:28px; }
+  main, nav { max-width:960px; margin:auto; padding:0 24px 64px; }
+  nav { padding-bottom:0; }
+  nav ul { columns:2; list-style:none; padding:16px 24px; background:var(--card); border-radius:10px; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); }
+  pre { background:#020617; border:1px solid #334155; border-radius:8px; padding:14px 16px; overflow:auto; font-size:.88rem; line-height:1.5; }
+  code { font-family:Consolas,Menlo,monospace; }
+  :not(pre) > code { background:#334155; padding:1px 6px; border-radius:4px; font-size:.9em; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; background:var(--card); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #334155; vertical-align:top; font-size:.93rem; }
+  th { background:#334155; }
+  .box { background:var(--card); border-left:4px solid var(--accent); padding:12px 18px; border-radius:6px; margin:16px 0; }
+  .box.warn { border-color:var(--warn); } .box.bad { border-color:var(--bad); } .box.ok { border-color:var(--ok); }
+  .step-title { margin-top:40px; padding:10px 16px; background:#0b3b52; border-radius:8px; color:#e0f2fe; }
+  .qa details { background:var(--card); border-radius:8px; margin:10px 0; padding:4px 16px; }
+  .qa summary { cursor:pointer; padding:10px 0; font-weight:600; }
+  .qa details[open] summary { color:var(--accent); }
+  .tag { display:inline-block; font-size:.72rem; padding:1px 8px; border-radius:99px; background:#334155; color:var(--muted); margin-left:6px; }
+  .tag.tricky { background:#78350f; color:#fde68a; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0; }
+  .flow .step { background:var(--card); border:1px solid #475569; padding:6px 12px; border-radius:8px; font-size:.88rem; }
+  .flow .arrow { color:var(--muted); }
+  .flow .stop { border-color:var(--bad); } .flow .go { border-color:var(--ok); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pagination, Searching, Filtering and Sorting</h1>
+  <p class="muted">Products API with Node.js, Express 5, MongoDB and Mongoose. Covers the flow, the reason for each piece of code, and interview questions in step-by-step order.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#task">1. The task</a></li>
+    <li><a href="#flow">2. Request flow</a></li>
+    <li><a href="#structure">3. Project structure</a></li>
+    <li><a href="#code">4. Full code, step by step</a></li>
+    <li><a href="#parts">5. Every part: what, why, when</a></li>
+    <li><a href="#api">6. API reference and examples</a></li>
+    <li><a href="#concepts">7. skip, limit and the maths</a></li>
+    <li><a href="#large">8. Large datasets</a></li>
+    <li><a href="#run">9. Run it</a></li>
+    <li><a href="#interview">10. Interview questions (step by step)</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<h2 id="task">1. The task</h2>
+<div class="box"><strong>Products API.</strong> Fetch products with pagination, search by name, filter by category, filter by minimum and maximum price, sort by price (ascending or descending), and return total records and total pages.</div>
+<p>Example: <code>GET /api/products?page=1&amp;limit=10&amp;search=mobile&amp;category=electronics&amp;sort=price</code></p>
+
+<h2 id="flow">2. Request flow</h2>
+<div class="flow">
+  <span class="step">Client</span><span class="arrow">→</span>
+  <span class="step"><code>express.json()</code></span><span class="arrow">→</span>
+  <span class="step">Router <code>/api/products</code></span><span class="arrow">→</span>
+  <span class="step stop"><code>validateProductQuery</code> (bad input → 400)</span><span class="arrow">→</span>
+  <span class="step">Controller</span><span class="arrow">→</span>
+  <span class="step">Service: build filter</span><span class="arrow">→</span>
+  <span class="step">MongoDB: <code>find</code> + <code>countDocuments</code> in parallel</span><span class="arrow">→</span>
+  <span class="step go">JSON: data + pagination</span>
+</div>
+<ol>
+  <li>The client sends query parameters in the URL.</li>
+  <li>The validation middleware checks every parameter, applies defaults, and converts the <code>sort</code> key into a safe Mongo sort object. Invalid input returns 400 with a list of field errors.</li>
+  <li>The controller passes the cleaned values to the service.</li>
+  <li>The service builds a Mongo filter from the search, category and price values. Only conditions the client asked for are added.</li>
+  <li>It runs two queries at once: one page of documents (<code>sort</code> → <code>skip</code> → <code>limit</code>) and a count of all matching documents.</li>
+  <li>It computes <code>totalPages = ceil(totalRecords / limit)</code> and returns the data plus pagination metadata.</li>
+</ol>
+
+<h2 id="structure">3. Project structure</h2>
+<pre><code>Pagination-Searching-Filtering/
+├── server.js                         Connects DB, builds indexes, starts HTTP server
+├── app.js                            Express app (no listen), middleware order
+├── config/env.js                     Env vars + pagination limits (default 10, max 100)
+├── config/db.js                      Mongoose connect / disconnect
+├── models/Product.js                 Schema + indexes
+├── middleware/validateProductQuery.js  Validates and normalises query params
+├── middleware/errorHandler.js        404 + central error handler
+├── routes/                           URL → middleware → controller
+├── controllers/productController.js  HTTP in / out only
+├── services/productService.js        Filter building + queries + page maths
+├── utils/ApiError.js, escapeRegex.js
+└── scripts/seedProducts.js           69 sample products (npm run seed)</code></pre>
+
+<h2 id="code">4. Full code, step by step</h2>
+<p>Build the project in this order. Each file only depends on files above it, so you can run and test as you go.</p>
+<h3>Folder structure (complete)</h3>
+<pre><code>Pagination-Searching-Filtering/
+├── .env                  real values (not committed)
+├── .env.example          template for .env
+├── .gitignore
+├── package.json
+├── server.js             entry point
+├── app.js                Express app
+├── config/
+│   ├── env.js            env vars + pagination limits
+│   └── db.js             MongoDB connection
+├── models/
+│   └── Product.js        schema + indexes
+├── middleware/
+│   ├── validateProductQuery.js
+│   └── errorHandler.js
+├── routes/
+│   ├── index.js          /api router (health + mounts)
+│   └── productRoutes.js  /api/products routes
+├── controllers/
+│   └── productController.js
+├── services/
+│   └── productService.js filter + queries + page maths
+├── utils/
+│   ├── ApiError.js
+│   └── escapeRegex.js
+└── scripts/
+    └── seedProducts.js   sample data</code></pre>
+<div class="box"><strong>Layers:</strong> route → middleware (validate) → controller (HTTP) → service (logic + queries) → model (MongoDB). Each layer has one job.</div>
+<h3 class="step-title">Step 1: package.json</h3>
+<p>Create the project with <code>npm init</code>, then install <code>express</code>, <code>mongoose</code> and <code>dotenv</code>. The <code>seed</code> script loads sample data.</p>
+<pre><code>{
+  "name": "pagination-searching-filtering",
+  "version": "1.0.0",
+  "description": "Products API with pagination, search, filtering and sorting (Express + MongoDB + Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seedProducts.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": "&gt;=18"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}</code></pre>
+<h3 class="step-title">Step 2: .env.example (copy to .env)</h3>
+<p>Environment variables. <code>.env</code> holds real values and is never committed; <code>.env.example</code> documents what is needed.</p>
+<pre><code>NODE_ENV=development
+PORT=5001
+MONGO_URI=mongodb://127.0.0.1:27017/products_pagination</code></pre>
+<h3 class="step-title">Step 3: .gitignore</h3>
+<p>Keeps dependencies and secrets out of git.</p>
+<pre><code>node_modules
+.env</code></pre>
+<h3 class="step-title">Step 4: config/env.js</h3>
+<p>Loads <code>.env</code>, fails fast if <code>MONGO_URI</code> is missing, and holds the pagination limits (default 10, max 100).</p>
+<pre><code>// Load variables from the .env file into process.env (quiet: no banner in the console)
+require("dotenv").config({ quiet: true });
+
+// Helper: read a variable that MUST exist, otherwise crash at startup (fail fast)
+const required = (name) =&gt; {
+  // Read the raw value from the environment
+  const value = process.env[name];
+  // A missing value is a setup mistake, so stop immediately with a clear message
+  if (!value) throw new Error(`Missing required environment variable: ${name}`);
+  // Return the value when it exists
+  return value;
+};
+
+// Export one frozen (read-only) config object so no file can change it by accident
+module.exports = Object.freeze({
+  // Which environment we run in: development | production | test
+  nodeEnv: process.env.NODE_ENV || "development",
+  // Flag used to hide stack traces in production
+  isProduction: process.env.NODE_ENV === "production",
+  // Port the HTTP server listens on (default 5001)
+  port: Number(process.env.PORT) || 5001,
+  // MongoDB connection string (required)
+  mongoUri: required("MONGO_URI"),
+  // Pagination rules live in config so they are easy to tune in one place
+  pagination: Object.freeze({
+    // Page size used when the client sends no ?limit
+    defaultLimit: 10,
+    // Hard cap: stops a client asking for ?limit=1000000 and overloading the database
+    maxLimit: 100,
+  }),
+});</code></pre>
+<h3 class="step-title">Step 5: config/db.js</h3>
+<p>Connects and disconnects Mongoose. <code>strictQuery</code> rejects filters on fields that are not in the schema.</p>
+<pre><code>// Mongoose is the ODM (object-document mapper) that talks to MongoDB
+const mongoose = require("mongoose");
+// Our validated configuration
+const config = require("./env");
+
+// Open the database connection (called once at startup)
+const connectDB = async () =&gt; {
+  // Reject filters on fields that are not in the schema instead of silently ignoring them
+  mongoose.set("strictQuery", true);
+  // Connect and wait; if MongoDB is down this throws and server.js exits
+  await mongoose.connect(config.mongoUri);
+  // Tell the developer which database we are using
+  console.log(`MongoDB connected: ${mongoose.connection.name}`);
+};
+
+// Close the connection (used during graceful shutdown)
+const disconnectDB = () =&gt; mongoose.disconnect();
+
+// Share both helpers
+module.exports = { connectDB, disconnectDB };</code></pre>
+<h3 class="step-title">Step 6: utils/ApiError.js</h3>
+<p>An error class for expected problems (400, 404). The error handler turns it into JSON.</p>
+<pre><code>// A custom error for problems we EXPECT (bad input, not found).
+// Anything that is not an ApiError is treated as a bug and becomes HTTP 500.
+class ApiError extends Error {
+  // statusCode: HTTP status, message: safe text for the client, details: optional extra info
+  constructor(statusCode, message, details) {
+    // Call the built-in Error constructor so `message` and `stack` work normally
+    super(message);
+    // Name shows up in logs, which makes debugging easier
+    this.name = "ApiError";
+    // HTTP status the error handler will send (e.g. 400, 404)
+    this.statusCode = statusCode;
+    // Optional structured info, e.g. a list of field validation errors
+    this.details = details;
+    // Marks this as an "operational" (expected) error
+    this.isOperational = true;
+    // Remove this constructor from the stack trace so it starts where the error was created
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+// Export so other files can `throw new ApiError(400, "Bad input")`
+module.exports = ApiError;</code></pre>
+<h3 class="step-title">Step 7: utils/escapeRegex.js</h3>
+<p>Makes user search text safe to use inside <code>$regex</code>.</p>
+<pre><code>// Turn user text into a SAFE regular-expression string.
+// Characters like . * + ? ( ) [ ] { } | \ ^ $ have special meaning in a regex.
+// Without escaping, a search for "a(" would crash, and "(a+)+$" could freeze the server (ReDoS).
+const escapeRegex = (text) =&gt;
+  // Put a backslash before every special character so it is matched literally
+  text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&amp;");
+
+// Export the helper
+module.exports = escapeRegex;</code></pre>
+<h3 class="step-title">Step 8: models/Product.js</h3>
+<p>The schema, validation rules and the four indexes that keep list queries fast.</p>
+<pre><code>// Mongoose gives us Schema (shape of a document) and model (the collection API)
+const mongoose = require("mongoose");
+
+// Describe what a product document looks like in MongoDB
+const productSchema = new mongoose.Schema(
+  {
+    // Product name: this is what the ?search parameter looks at
+    name: { type: String, required: [true, "Name is required"], trim: true, minlength: 2, maxlength: 120 },
+    // Short description (optional)
+    description: { type: String, trim: true, maxlength: 1000, default: "" },
+    // Category, stored lowercase so "Electronics" and "electronics" are the same value
+    // (this makes exact-match filtering simple and index-friendly)
+    category: { type: String, required: [true, "Category is required"], trim: true, lowercase: true },
+    // Price must not be negative. (In production money is often stored as integer cents to avoid float errors.)
+    price: { type: Number, required: [true, "Price is required"], min: [0, "Price cannot be negative"] },
+    // Units in stock
+    stock: { type: Number, default: 0, min: 0 },
+  },
+  // Adds createdAt and updatedAt automatically
+  { timestamps: true }
+);
+
+// ---------- INDEXES: the reason queries stay fast as data grows ----------
+// Supports: filter by category AND range on price AND sort by price
+productSchema.index({ category: 1, price: 1 });
+// Supports: sort by price (or a price range) without a category filter
+productSchema.index({ price: 1 });
+// Supports: the default sort (newest first)
+productSchema.index({ createdAt: -1 });
+// Supports: sort by name
+productSchema.index({ name: 1 });
+
+// Hide Mongoose's internal version key from API responses
+productSchema.set("toJSON", {
+  // Runs whenever a document is converted to JSON
+  transform: (_doc, ret) =&gt; {
+    // Remove __v
+    delete ret.__v;
+    // Return the cleaned object
+    return ret;
+  },
+});
+
+// Create (or reuse) the "Product" model, which maps to the "products" collection
+module.exports = mongoose.model("Product", productSchema);</code></pre>
+<h3 class="step-title">Step 9: middleware/validateProductQuery.js</h3>
+<p>Validates <code>page</code>, <code>limit</code>, <code>search</code>, <code>category</code>, <code>minPrice</code>, <code>maxPrice</code>, <code>sort</code>. Stores clean values in <code>req.validated.query</code>.</p>
+<pre><code>// Our expected-error class
+const ApiError = require("../utils/ApiError");
+// Config holds the default and maximum page size
+const config = require("../config/env");
+
+// WHITELIST of allowed sort values. The client sends a KEY; we map it to a safe Mongo sort object.
+// Never pass ?sort straight into .sort(): a client could sort by a field you don't want to expose.
+const SORT_OPTIONS = Object.freeze({
+  // Price low -&gt; high
+  price: { price: 1 },
+  // Price high -&gt; low (the leading "-" is the usual convention for descending)
+  "-price": { price: -1 },
+  // Name A -&gt; Z
+  name: { name: 1 },
+  // Name Z -&gt; A
+  "-name": { name: -1 },
+  // Oldest first
+  createdAt: { createdAt: 1 },
+  // Newest first (this is the default)
+  "-createdAt": { createdAt: -1 },
+});
+
+// Read a query value that must be a plain string. Returns undefined when it is absent or empty.
+// Query strings can be arrays (?a=1&amp;a=2) or objects (?a[$ne]=x). Rejecting them blocks NoSQL injection.
+const readString = (query, name, errors) =&gt; {
+  // The raw value from the URL
+  const value = query[name];
+  // Not provided (or empty): treat as "no filter"
+  if (value === undefined || value === "") return undefined;
+  // Arrays or objects are not allowed here
+  if (typeof value !== "string") {
+    // Record the problem and stop processing this field
+    errors.push({ field: name, message: `${name} must be a single text value` });
+    return undefined;
+  }
+  // Remove surrounding spaces
+  return value.trim();
+};
+
+// Parse a whole number, enforce a minimum (and optional maximum). Returns the default if absent.
+const readInteger = (query, name, { fallback, min, max }, errors) =&gt; {
+  // Read it as text first
+  const raw = readString(query, name, errors);
+  // Not provided: use the default
+  if (raw === undefined) return fallback;
+  // Convert text to a number ("12abc" becomes NaN, which fails the integer check)
+  const value = Number(raw);
+  // Must be a whole number inside the allowed range
+  if (!Number.isSafeInteger(value) || value &lt; min || (max !== undefined &amp;&amp; value &gt; max)) {
+    // Build a helpful message that states the allowed range
+    const range = max !== undefined ? `between ${min} and ${max}` : `at least ${min}`;
+    errors.push({ field: name, message: `${name} must be a whole number ${range}` });
+    return fallback;
+  }
+  // Valid number
+  return value;
+};
+
+// Parse a price (decimal allowed, not negative). Returns undefined when absent.
+const readPrice = (query, name, errors) =&gt; {
+  // Read it as text first
+  const raw = readString(query, name, errors);
+  // Not provided: no price filter on this side
+  if (raw === undefined) return undefined;
+  // Convert to a number
+  const value = Number(raw);
+  // Must be a real, finite, non-negative number
+  if (!Number.isFinite(value) || value &lt; 0) {
+    errors.push({ field: name, message: `${name} must be a number greater than or equal to 0` });
+    return undefined;
+  }
+  // Valid price
+  return value;
+};
+
+// MIDDLEWARE: validates and normalises GET /api/products query parameters.
+// After it runs, the controller can trust req.validated.query completely.
+const validateProductQuery = (req, _res, next) =&gt; {
+  // Collect ALL problems so the client can fix everything in one go
+  const errors = [];
+  // The raw query object parsed by Express
+  const query = req.query;
+
+  // ?page=2  (default 1, minimum 1)
+  const page = readInteger(query, "page", { fallback: 1, min: 1 }, errors);
+  // ?limit=20  (default 10, between 1 and the configured maximum)
+  const limit = readInteger(
+    query,
+    "limit",
+    { fallback: config.pagination.defaultLimit, min: 1, max: config.pagination.maxLimit },
+    errors
+  );
+  // ?search=mobile  (limit the length so nobody sends a 1 MB search string)
+  const search = readString(query, "search", errors);
+  if (search !== undefined &amp;&amp; search.length &gt; 100) {
+    errors.push({ field: "search", message: "search must be at most 100 characters" });
+  }
+  // ?category=electronics  (lowercase to match how categories are stored)
+  const category = readString(query, "category", errors)?.toLowerCase();
+  // ?minPrice=100 and ?maxPrice=500
+  const minPrice = readPrice(query, "minPrice", errors);
+  const maxPrice = readPrice(query, "maxPrice", errors);
+  // A range where min is above max can never match anything, so tell the client
+  if (minPrice !== undefined &amp;&amp; maxPrice !== undefined &amp;&amp; minPrice &gt; maxPrice) {
+    errors.push({ field: "minPrice", message: "minPrice cannot be greater than maxPrice" });
+  }
+  // ?sort=price or ?sort=-price  (default newest first)
+  const sort = readString(query, "sort", errors) ?? "-createdAt";
+  // Only whitelisted keys are allowed
+  if (!Object.hasOwn(SORT_OPTIONS, sort)) {
+    errors.push({ field: "sort", message: `sort must be one of: ${Object.keys(SORT_OPTIONS).join(", ")}` });
+  }
+
+  // If anything failed, stop here with a 400: the controller never runs with bad input
+  if (errors.length &gt; 0) throw new ApiError(400, "Invalid query parameters", errors);
+
+  // Express 5 makes req.query read-only, so store the cleaned values on our own property
+  req.validated = {
+    ...req.validated,
+    query: { page, limit, search, category, minPrice, maxPrice, sort: SORT_OPTIONS[sort] },
+  };
+  // Valid: continue to the controller
+  next();
+};
+
+// Export the middleware
+module.exports = validateProductQuery;</code></pre>
+<h3 class="step-title">Step 10: services/productService.js</h3>
+<p>Builds the Mongo filter, runs <code>find</code> and <code>countDocuments</code> in parallel, and computes the pagination numbers.</p>
+<pre><code>// The Product model (collection API)
+const Product = require("../models/Product");
+// Safely escape user text before using it inside a regular expression
+const escapeRegex = require("../utils/escapeRegex");
+
+// Turn the validated query values into a MongoDB filter object.
+// Only add a condition when the client asked for it, so the database does the minimum work.
+const buildFilter = ({ search, category, minPrice, maxPrice }) =&gt; {
+  // Start with "match everything"
+  const filter = {};
+
+  // SEARCH by name: partial, case-insensitive match ("mob" finds "Mobile Phone")
+  if (search) filter.name = { $regex: escapeRegex(search), $options: "i" };
+
+  // FILTER by category: exact match on the lowercase stored value (can use the index)
+  if (category) filter.category = category;
+
+  // FILTER by price range: $gte = greater than or equal, $lte = less than or equal
+  if (minPrice !== undefined || maxPrice !== undefined) {
+    // Build the price condition piece by piece
+    filter.price = {};
+    // Lower bound, only if given (0 is valid, so compare with undefined)
+    if (minPrice !== undefined) filter.price.$gte = minPrice;
+    // Upper bound, only if given
+    if (maxPrice !== undefined) filter.price.$lte = maxPrice;
+  }
+
+  // Return the finished filter
+  return filter;
+};
+
+// Main use case: one page of products plus the numbers the client needs to build page links
+const listProducts = async (query) =&gt; {
+  // Destructure the cleaned values from the validate middleware
+  const { page, limit, sort } = query;
+  // Build the filter once and use it for BOTH the page query and the count query
+  const filter = buildFilter(query);
+  // How many documents to skip: page 1 skips 0, page 2 skips `limit`, page 3 skips 2 * limit ...
+  const skip = (page - 1) * limit;
+
+  // Run the two independent queries IN PARALLEL (about half the waiting time of running them in turn)
+  const [products, totalRecords] = await Promise.all([
+    Product.find(filter)
+      // Order results. Adding _id as a tie-breaker makes the order fully deterministic:
+      // without it, products with the same price can appear on two pages or on none while paging.
+      .sort({ ...sort, _id: 1 })
+      // Jump over the documents of previous pages
+      .skip(skip)
+      // Return at most one page of documents
+      .limit(limit)
+      // .lean() returns plain objects instead of heavy Mongoose documents (faster, less memory).
+      // It skips the toJSON transform, so we remove __v ourselves below.
+      .lean(),
+    // Count ALL documents matching the filter (ignores skip/limit) to calculate total pages
+    Product.countDocuments(filter),
+  ]);
+
+  // Total pages = total records divided by page size, rounded UP (21 records at 10 per page = 3 pages)
+  const totalPages = Math.ceil(totalRecords / limit);
+
+  // Shape the final result
+  return {
+    // Remove the internal version key from each plain object
+    products: products.map(({ __v, ...rest }) =&gt; rest),
+    // Metadata that lets the client render "Page 2 of 5" and Next / Previous buttons
+    pagination: {
+      page,
+      limit,
+      totalRecords,
+      totalPages,
+      // There is a next page only if we are before the last page
+      hasNextPage: page &lt; totalPages,
+      // There is a previous page for every page after the first
+      hasPrevPage: page &gt; 1,
+    },
+  };
+};
+
+// Create one product (used to add data for testing the list endpoint)
+const createProduct = (data) =&gt; Product.create(data);
+
+// Export the use cases
+module.exports = { listProducts, createProduct };</code></pre>
+<h3 class="step-title">Step 11: controllers/productController.js</h3>
+<p>HTTP in and out only. Calls the service and sends JSON.</p>
+<pre><code>// Business logic lives in the service; the controller only handles HTTP in and out
+const productService = require("../services/productService");
+
+// GET /api/products
+// `async` is fine in Express 5: a rejected promise goes to the error handler automatically.
+const getProducts = async (req, res) =&gt; {
+  // Ask the service for one page (query was already validated by the middleware)
+  const { products, pagination } = await productService.listProducts(req.validated.query);
+  // 200 OK with the data and the pagination metadata
+  res.status(200).json({ success: true, count: products.length, pagination, data: products });
+};
+
+// POST /api/products
+const createProduct = async (req, res) =&gt; {
+  // Pick ONLY the fields we allow. Never pass req.body straight in (mass-assignment risk).
+  const { name, description, category, price, stock } = req.body || {};
+  // Create the product; Mongoose validation errors become a 400 in the error handler
+  const product = await productService.createProduct({ name, description, category, price, stock });
+  // 201 Created with the new product
+  res.status(201).json({ success: true, data: product });
+};
+
+// Export handlers
+module.exports = { getProducts, createProduct };</code></pre>
+<h3 class="step-title">Step 12: routes/productRoutes.js</h3>
+<p>Maps <code>GET /</code> to validation then controller, and <code>POST /</code> to create.</p>
+<pre><code>// Express Router groups related routes in one file
+const { Router } = require("express");
+// The query-validation middleware
+const validateProductQuery = require("../middleware/validateProductQuery");
+// Handlers
+const { getProducts, createProduct } = require("../controllers/productController");
+
+// Create the router
+const router = Router();
+
+// GET /api/products?page=1&amp;limit=10&amp;search=mobile&amp;category=electronics&amp;sort=price
+// Order: validate the query first, then run the controller
+router.get("/", validateProductQuery, getProducts);
+// POST /api/products (adds a product; in a real app this would also require admin authentication)
+router.post("/", createProduct);
+
+// Export to be mounted at /api/products
+module.exports = router;</code></pre>
+<h3 class="step-title">Step 13: routes/index.js</h3>
+<p>Main router: health check and the <code>/products</code> mount.</p>
+<pre><code>// Express Router
+const { Router } = require("express");
+// Feature router
+const productRoutes = require("./productRoutes");
+
+// Create the main router
+const router = Router();
+
+// Health check: used by load balancers and uptime monitors
+router.get("/health", (_req, res) =&gt; {
+  res.status(200).json({ success: true, status: "ok" });
+});
+
+// Mount the products router under /products
+router.use("/products", productRoutes);
+
+// Export to be mounted at /api
+module.exports = router;</code></pre>
+<h3 class="step-title">Step 14: middleware/errorHandler.js</h3>
+<p><code>notFound</code> for unknown routes and one central <code>errorHandler</code> that sends every error in the same JSON shape.</p>
+<pre><code>// Our expected-error class
+const ApiError = require("../utils/ApiError");
+// Config tells us whether we are in production
+const config = require("../config/env");
+
+// 404 handler. Placed after all routes, so it only runs if nothing matched.
+const notFound = (req, _res, next) =&gt; {
+  // Turn "no route matched" into a normal error; the error handler will format it
+  next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl.split("?")[0]}`));
+};
+
+// Central error handler.
+// Express recognises an error handler by its FOUR parameters (err, req, res, next).
+// Keep all four even if `next` is unused. It must be registered LAST.
+// eslint-disable-next-line no-unused-vars
+const errorHandler = (err, req, res, next) =&gt; {
+  // If a response is already partly sent we cannot send another; let Express close the connection
+  if (res.headersSent) return next(err);
+
+  // Defaults for an unknown error: hide internals from the client
+  let statusCode = 500;
+  let message = "Internal server error";
+  // Extra info (e.g. validation field errors)
+  let details;
+
+  // Case 1: an error we threw on purpose
+  if (err instanceof ApiError) {
+    // Copy its status, message and details
+    ({ statusCode, message, details } = err);
+  // Case 2: Mongoose schema validation failed (e.g. negative price)
+  } else if (err.name === "ValidationError" &amp;&amp; err.errors) {
+    statusCode = 400;
+    message = "Validation failed";
+    // Convert Mongoose's error map into a simple {field, message} list
+    details = Object.values(err.errors).map((e) =&gt; ({ field: e.path, message: e.message }));
+  // Case 3: a value could not be converted to the schema type (e.g. price: "abc")
+  } else if (err.name === "CastError") {
+    statusCode = 400;
+    message = `Invalid ${err.path}`;
+  // Case 4: express.json() could not parse the body
+  } else if (err.type === "entity.parse.failed") {
+    statusCode = 400;
+    message = "Malformed JSON in request body";
+  // Case 5: body larger than the express.json() limit
+  } else if (err.type === "entity.too.large") {
+    statusCode = 413;
+    message = "Request body too large";
+  }
+
+  // Only unexpected server errors (5xx) are logged as errors; 4xx are the client's mistakes
+  if (statusCode &gt;= 500) {
+    console.error(
+      JSON.stringify({
+        level: "error",
+        method: req.method,
+        path: req.originalUrl.split("?")[0],
+        message: err.message,
+        stack: err.stack,
+      })
+    );
+  }
+
+  // Send the same JSON shape for every error so clients handle it in one place
+  res.status(statusCode).json({
+    // Easy flag for the client
+    success: false,
+    // Safe human-readable message
+    message,
+    // Include details only when present
+    ...(details &amp;&amp; { details }),
+    // Show the stack trace only outside production, and only for 500s
+    ...(!config.isProduction &amp;&amp; statusCode &gt;= 500 &amp;&amp; { stack: err.stack }),
+  });
+};
+
+// Export both
+module.exports = { notFound, errorHandler };</code></pre>
+<h3 class="step-title">Step 15: app.js</h3>
+<p>Builds the Express app and sets the middleware order: JSON parser, routes, 404, error handler. It does not call <code>listen()</code>.</p>
+<pre><code>// Express framework
+const express = require("express");
+// Routes and error middleware
+const routes = require("./routes");
+const { notFound, errorHandler } = require("./middleware/errorHandler");
+
+// Create the application
+const app = express();
+
+// Don't advertise "X-Powered-By: Express" (small information leak)
+app.disable("x-powered-by");
+
+// ORDER MATTERS: Express runs middleware top to bottom, in the order registered.
+// 1. Parse JSON bodies into req.body; the size limit blocks huge payloads
+app.use(express.json({ limit: "10kb" }));
+// 2. Our routes
+app.use("/api", routes);
+// 3. Nothing matched: create a 404 error
+app.use(notFound);
+// 4. Error handler MUST be last so it catches errors from everything above
+app.use(errorHandler);
+
+// Export without calling listen(), so the app can be tested without opening a port
+module.exports = app;</code></pre>
+<h3 class="step-title">Step 16: server.js</h3>
+<p>Entry point. Connects to MongoDB, builds indexes, starts listening, and shuts down gracefully.</p>
+<pre><code>// Config (validates env vars on load)
+const config = require("./config/env");
+// Database helpers
+const { connectDB, disconnectDB } = require("./config/db");
+// The Express app
+const app = require("./app");
+// The model, so we can build its indexes at startup
+const Product = require("./models/Product");
+
+// Start everything in order: database first, then the HTTP server
+const start = async () =&gt; {
+  // Don't accept requests until the database is ready
+  await connectDB();
+  // Make sure the indexes declared in the schema exist (Mongoose usually does this automatically;
+  // awaiting it here guarantees they are ready before the first request)
+  await Product.init();
+  // Start listening for HTTP requests
+  const server = app.listen(config.port, () =&gt; {
+    console.log(`Server running on http://localhost:${config.port} (${config.nodeEnv})`);
+  });
+
+  // Graceful shutdown: stop accepting new requests, finish current ones, close the DB
+  const shutdown = (signal) =&gt; {
+    console.log(`${signal} received, shutting down`);
+    server.close(async () =&gt; {
+      await disconnectDB();
+      process.exit(0);
+    });
+  };
+  // Ctrl+C
+  process.on("SIGINT", () =&gt; shutdown("SIGINT"));
+  // Sent by Docker, Kubernetes, PM2 when stopping
+  process.on("SIGTERM", () =&gt; shutdown("SIGTERM"));
+};
+
+// If startup fails (e.g. MongoDB is down), print the reason and exit with an error code
+start().catch((err) =&gt; {
+  console.error("Failed to start:", err.message);
+  process.exit(1);
+});</code></pre>
+<h3 class="step-title">Step 17: scripts/seedProducts.js</h3>
+<p>Inserts 69 sample products so pagination has data to page through. Run <code>npm run seed</code>. It deletes existing products first.</p>
+<pre><code>// Fills the database with sample products so you can try pagination. Run: npm run seed
+// WARNING: it deletes existing products in this database first.
+const mongoose = require("mongoose");
+const config = require("../config/env");
+const Product = require("../models/Product");
+
+// Categories and sample names to combine
+const CATEGORIES = {
+  electronics: ["Mobile Phone", "Laptop", "Headphones", "Smart Watch", "Tablet", "Camera", "Speaker", "Monitor"],
+  books: ["Node.js Guide", "MongoDB Handbook", "JavaScript Patterns", "Clean Code", "System Design Primer"],
+  clothing: ["T-Shirt", "Jeans", "Jacket", "Sneakers", "Hoodie"],
+  home: ["Desk Lamp", "Coffee Maker", "Office Chair", "Bookshelf", "Mobile Stand"],
+};
+
+// Build 60 products in a predictable (non-random) way so results are repeatable
+const buildProducts = () =&gt; {
+  // Will hold every generated product
+  const products = [];
+  // Counter used to vary price and stock
+  let n = 1;
+  // Loop over each category
+  for (const [category, names] of Object.entries(CATEGORIES)) {
+    // Create three variants of each name
+    for (const name of names) {
+      for (const variant of ["Basic", "Plus", "Pro"]) {
+        products.push({
+          name: `${name} ${variant}`,
+          description: `${variant} edition of ${name.toLowerCase()}`,
+          category,
+          // Prices between 10 and about 1500, with some repeats so sort tie-breaking matters
+          price: ((n * 37) % 150) * 10 + 10,
+          stock: (n * 7) % 50,
+        });
+        // Next product
+        n += 1;
+      }
+    }
+  }
+  // Return the list
+  return products;
+};
+
+// Connect, clear, insert, report
+const run = async () =&gt; {
+  await mongoose.connect(config.mongoUri);
+  // Remove old data so the seed can be re-run safely
+  await Product.deleteMany({});
+  // Insert all products in one round trip
+  const inserted = await Product.insertMany(buildProducts());
+  console.log(`Seeded ${inserted.length} products`);
+};
+
+// Run, report errors, always close the connection
+run()
+  .catch((err) =&gt; {
+    console.error(err.message);
+    process.exitCode = 1;
+  })
+  .finally(() =&gt; mongoose.disconnect());</code></pre>
+<h3 class="step-title">Step 18: Run and test</h3>
+<pre><code>npm install
+copy .env.example .env
+npm run seed
+npm run dev
+
+curl.exe "http://localhost:5001/api/products?page=1&amp;limit=10&amp;search=mobile&amp;category=electronics&amp;sort=price"</code></pre>
+
+<h2 id="parts">5. Every part: what, why, when</h2>
+
+<h3>Query validation middleware</h3>
+<p><strong>What:</strong> reads <code>req.query</code>, converts and checks each value, and stores the clean result in <code>req.validated.query</code>.<br>
+<strong>Why:</strong> query strings are untrusted text. Without checks, <code>?limit=1000000</code> could overload the database, <code>?page=abc</code> would produce <code>NaN</code>, and <code>?sort=password</code> could sort by any field.<br>
+<strong>When:</strong> on every endpoint that accepts query parameters. Keep controllers free of parsing code.</p>
+
+<h3>Sort whitelist</h3>
+<p><strong>What:</strong> a fixed map from allowed keys (<code>price</code>, <code>-price</code>, <code>name</code>...) to Mongo sort objects.<br>
+<strong>Why:</strong> the client can only choose from sorts you have indexes for. Passing raw input to <code>.sort()</code> lets users trigger slow, unindexed sorts.</p>
+
+<h3>Escaping the search text (<code>escapeRegex</code>)</h3>
+<p><strong>What:</strong> puts a backslash before regex special characters.<br>
+<strong>Why:</strong> <code>$regex</code> treats input as a pattern. An unescaped <code>(</code> throws an error, and a crafted pattern such as <code>(a+)+$</code> can take exponential time (ReDoS).<br>
+<strong>When:</strong> any time user text goes into <code>$regex</code>.</p>
+
+<h3><code>filter</code> object built conditionally</h3>
+<p>Only add <code>name</code>, <code>category</code> or <code>price</code> conditions when the client sent them. Empty conditions would either match nothing or force extra work. <code>minPrice=0</code> is valid, so compare against <code>undefined</code>, not truthiness.</p>
+
+<h3><code>.sort().skip().limit()</code></h3>
+<p>MongoDB always applies <strong>sort, then skip, then limit</strong>, regardless of the order you chain them in Mongoose. Pagination without a sort is not guaranteed to be stable.</p>
+
+<h3>Tie-breaker: <code>.sort({ price: 1, _id: 1 })</code></h3>
+<p><strong>Why:</strong> many products share a price. When sort values tie, MongoDB may return them in a different order between queries, so an item can show up on two pages or on none. Adding the unique <code>_id</code> makes the order total and repeatable.</p>
+
+<h3><code>Promise.all([find, countDocuments])</code></h3>
+<p>The two queries do not depend on each other, so run them together. The wait time becomes the slower of the two instead of their sum. Both use the <strong>same filter</strong>, so the total matches the data.</p>
+
+<h3><code>.lean()</code></h3>
+<p><strong>What:</strong> returns plain JavaScript objects instead of full Mongoose documents.<br>
+<strong>Why:</strong> faster and lighter for read-only list endpoints.<br>
+<strong>Trade-off:</strong> no getters, virtuals, methods, or the <code>toJSON</code> transform, so the service strips <code>__v</code> by hand.</p>
+
+<h3>Indexes in the schema</h3>
+<table>
+<tr><th>Index</th><th>Serves</th></tr>
+<tr><td><code>{ category: 1, price: 1 }</code></td><td>Filter by category, range on price, sort by price.</td></tr>
+<tr><td><code>{ price: 1 }</code></td><td>Price range or price sort without a category.</td></tr>
+<tr><td><code>{ createdAt: -1 }</code></td><td>Default "newest first" sort.</td></tr>
+<tr><td><code>{ name: 1 }</code></td><td>Name sort.</td></tr>
+</table>
+<p>Without an index, MongoDB scans the whole collection (<code>COLLSCAN</code>) for every request. Use <code>.explain("executionStats")</code> to confirm <code>IXSCAN</code>.</p>
+
+<h3><code>category</code> stored lowercase</h3>
+<p>Both the schema (<code>lowercase: true</code>) and the middleware lowercase the value, so <code>?category=ELECTRONICS</code> matches with a plain equality check that can use an index. Case-insensitive regex for categories would be slower.</p>
+
+<h3>Config limits (<code>defaultLimit</code>, <code>maxLimit</code>)</h3>
+<p>One place to tune page sizes. The max stops one request from pulling the whole collection into memory.</p>
+
+<h3>Central error handler and <code>ApiError</code></h3>
+<p>Validation failures throw <code>ApiError(400, ..., details)</code>. Express 5 forwards thrown errors and rejected promises from async handlers automatically, so no try/catch is needed in controllers.</p>
+
+<h3>Controller picks fields from <code>req.body</code></h3>
+<p><code>createProduct</code> destructures only <code>name, description, category, price, stock</code>. Passing <code>req.body</code> straight to <code>create()</code> would let clients set any field (mass assignment).</p>
+
+<h2 id="api">6. API reference and examples</h2>
+<table>
+<tr><th>Parameter</th><th>Default</th><th>Rule</th><th>Meaning</th></tr>
+<tr><td><code>page</code></td><td>1</td><td>whole number ≥ 1</td><td>Which page to return.</td></tr>
+<tr><td><code>limit</code></td><td>10</td><td>1 to 100</td><td>Items per page.</td></tr>
+<tr><td><code>search</code></td><td>none</td><td>≤ 100 chars</td><td>Case-insensitive partial match on name.</td></tr>
+<tr><td><code>category</code></td><td>none</td><td>text</td><td>Exact category (case-insensitive input).</td></tr>
+<tr><td><code>minPrice</code>, <code>maxPrice</code></td><td>none</td><td>number ≥ 0, min ≤ max</td><td>Inclusive price range.</td></tr>
+<tr><td><code>sort</code></td><td><code>-createdAt</code></td><td>price, -price, name, -name, createdAt, -createdAt</td><td><code>-</code> prefix means descending.</td></tr>
+</table>
+<pre><code>GET /api/products?page=1&amp;limit=10&amp;search=mobile&amp;category=electronics&amp;sort=price
+GET /api/products?category=electronics&amp;minPrice=500&amp;maxPrice=1000&amp;sort=-price
+GET /api/products?page=3&amp;limit=25</code></pre>
+<p>Response shape:</p>
+<pre><code>{
+  "success": true,
+  "count": 3,
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "totalRecords": 3,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPrevPage": false
+  },
+  "data": [ { "_id": "...", "name": "Mobile Phone Basic", "category": "electronics", "price": 380, "stock": 7 } ]
+}</code></pre>
+<p>Error shape (400):</p>
+<pre><code>{ "success": false, "message": "Invalid query parameters",
+  "details": [ { "field": "limit", "message": "limit must be a whole number between 1 and 100" } ] }</code></pre>
+<p>Behaviour worth knowing: a page past the end returns <strong>200 with an empty <code>data</code> array</strong> (the collection exists, the page is just empty). <code>count</code> is the number of items on this page; <code>totalRecords</code> is across all pages.</p>
+
+<h2 id="concepts">7. skip, limit and the maths</h2>
+<table>
+<tr><th>Concept</th><th>Meaning</th></tr>
+<tr><td><code>skip(n)</code></td><td>Discard the first <em>n</em> matching documents. Where the page starts.</td></tr>
+<tr><td><code>limit(n)</code></td><td>Return at most <em>n</em> documents. How big the page is.</td></tr>
+<tr><td>Offset</td><td><code>skip = (page - 1) * limit</code></td></tr>
+<tr><td>Total pages</td><td><code>Math.ceil(totalRecords / limit)</code></td></tr>
+</table>
+<p>Example: 69 records, limit 10 → 7 pages. Page 3 uses <code>skip(20).limit(10)</code> and returns records 21 to 30. Page 7 returns only 9 records.</p>
+
+<h2 id="large">8. Large datasets</h2>
+<table>
+<tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Slow filters and sorts</td><td>Compound indexes that match the query. Follow the ESR rule: <strong>E</strong>quality fields first, then <strong>S</strong>ort fields, then <strong>R</strong>ange fields.</td></tr>
+<tr><td><code>skip(1000000)</code> is slow</td><td>MongoDB still walks past every skipped entry. Use <strong>cursor (keyset) pagination</strong>: "give me items after the last one I saw".</td></tr>
+<tr><td><code>countDocuments</code> is slow on huge data</td><td>Cache the count, return an approximate count, or drop totals and return only <code>hasNextPage</code> (fetch <code>limit + 1</code> items).</td></tr>
+<tr><td>Name search is slow</td><td>Unanchored regex cannot use an index efficiently. Use a <strong>text index</strong> (<code>$text</code>), or Atlas Search / Elasticsearch for typo tolerance and ranking.</td></tr>
+<tr><td>Huge response bodies</td><td>Cap <code>limit</code>, project only needed fields, and enable HTTP compression.</td></tr>
+</table>
+<p>Cursor pagination sketch (sorted by <code>createdAt</code> desc, with <code>_id</code> as tie-breaker):</p>
+<pre><code>// Client sends the last item's values: ?after=2026-01-05T10:00:00.000Z_65f1c...
+const filter = {
+  $or: [
+    { createdAt: { $lt: lastCreatedAt } },
+    { createdAt: lastCreatedAt, _id: { $lt: lastId } },
+  ],
+};
+const items = await Product.find(filter).sort({ createdAt: -1, _id: -1 }).limit(limit + 1).lean();
+const hasNextPage = items.length &gt; limit;           // the extra item tells us more exist
+if (hasNextPage) items.pop();</code></pre>
+<p>Cost stays the same on page 1 and page 1,000,000, and new inserts do not shift results. The price: no "jump to page 50", and no easy total page count.</p>
+
+<h2 id="run">9. Run it</h2>
+<pre><code>cd Pagination-Searching-Filtering
+npm install
+# MongoDB must be running locally (see MONGO_URI in .env)
+npm run seed     # inserts 69 sample products (deletes existing ones first)
+npm run dev      # http://localhost:5001
+
+curl "http://localhost:5001/api/products?page=1&amp;limit=10&amp;search=mobile&amp;category=electronics&amp;sort=price"</code></pre>
+
+<h2 id="interview">10. Interview questions (step by step)</h2>
+<p class="muted">Read them in order. Each step builds on the previous one. Click a question to open the answer.</p>
+
+<div class="qa">
+
+<h3 class="step-title">Step 1: The basics</h3>
+
+<details><summary>1.1 What is pagination and why is it important?</summary>
+<p>Pagination splits a large result set into pages that the client requests one at a time. It matters because:</p>
+<ul>
+  <li><strong>Performance:</strong> the database reads and sends a small amount of data per request.</li>
+  <li><strong>Memory:</strong> the server and the browser never hold the whole collection.</li>
+  <li><strong>Network:</strong> smaller responses load faster, especially on mobile.</li>
+  <li><strong>Usability:</strong> users read pages, not 100,000 rows.</li>
+  <li><strong>Safety:</strong> a capped page size stops one request from taking the system down.</li>
+</ul></details>
+
+<details><summary>1.2 What is the difference between <code>skip()</code> and <code>limit()</code>?</summary>
+<p><code>skip(n)</code> ignores the first <em>n</em> matching documents, so it chooses <strong>where</strong> the page starts. <code>limit(n)</code> caps how many documents come back, so it chooses <strong>how many</strong>. Together: <code>skip((page - 1) * limit).limit(limit)</code>.</p></details>
+
+<details><summary>1.3 What do searching, filtering and sorting each do?</summary>
+<p><strong>Searching</strong> finds text that partially matches (name contains "mobile"). <strong>Filtering</strong> narrows by exact or range conditions (category equals electronics, price between 500 and 1000). <strong>Sorting</strong> orders the results. All three happen in the database query, <em>before</em> pagination.</p></details>
+
+<details><summary>1.4 Why must the filter be applied before skip and limit?</summary>
+<p>Pagination applies to the matching set. If you paginated first and filtered afterwards, pages would contain fewer matches than the page size and <code>totalRecords</code> would be wrong.</p></details>
+
+<h3 class="step-title">Step 2: The flow of this task</h3>
+
+<details><summary>2.1 Walk me through what happens for <code>GET /api/products?page=2&amp;limit=10&amp;category=books&amp;sort=-price</code>.</summary>
+<ol>
+  <li>Express routes it to <code>validateProductQuery</code>.</li>
+  <li>The middleware converts page and limit to numbers, lowercases the category, maps <code>-price</code> to <code>{ price: -1 }</code>, and stores them in <code>req.validated.query</code>.</li>
+  <li>The controller calls <code>listProducts</code>.</li>
+  <li>The service builds <code>{ category: "books" }</code>, computes <code>skip = 10</code>.</li>
+  <li>It runs <code>find().sort({ price: -1, _id: 1 }).skip(10).limit(10).lean()</code> and <code>countDocuments(filter)</code> in parallel.</li>
+  <li>It computes <code>totalPages</code> and the next/previous flags, and the controller returns JSON.</li>
+</ol></details>
+
+<details><summary>2.2 How do you calculate total pages?</summary>
+<p><code>Math.ceil(totalRecords / limit)</code>. Rounding up matters: 21 records at 10 per page is 3 pages, because the last page holds 1 record. With 0 records, total pages is 0.</p></details>
+
+<details><summary>2.3 What do you return so the frontend can build the pager?</summary>
+<p><code>page</code>, <code>limit</code>, <code>totalRecords</code>, <code>totalPages</code>, <code>hasNextPage</code>, <code>hasPrevPage</code>, and the data array. Some APIs also return ready-made <code>next</code>/<code>prev</code> URLs or a <code>Link</code> header.</p></details>
+
+<details><summary>2.4 Why is there a separate validation middleware instead of parsing inside the controller?</summary>
+<p>Single responsibility: the middleware only decides if input is acceptable, the controller only handles HTTP, the service only handles data. It also makes the rules reusable and testable on their own, and the controller code stays short.</p></details>
+
+<h3 class="step-title">Step 3: Implementation decisions</h3>
+
+<details><summary>3.1 How is the name search implemented? Is it case-sensitive?</summary>
+<p><code>{ name: { $regex: escapedText, $options: "i" } }</code>. The <code>i</code> option makes it case-insensitive, and because the pattern is not anchored it matches anywhere in the name ("mob" finds "Mobile Phone").</p></details>
+
+<details><summary>3.2 Why do you escape the search text before using it in a regex?</summary>
+<p>User input would otherwise be interpreted as a pattern. Special characters could throw errors (<code>(</code>), match unintended text (<code>.*</code>), or cause catastrophic backtracking (ReDoS) such as <code>(a+)+$</code>. Escaping makes every character literal.</p></details>
+
+<details><summary>3.3 Why validate and whitelist <code>sort</code> instead of using <code>.sort(req.query.sort)</code>?</summary>
+<p>Raw input lets a client sort on any field, including fields without indexes (slow) or sensitive ones, and invalid values cause errors. A whitelist limits sorting to fields you have indexed and tested.</p></details>
+
+<details><summary>3.4 How do you handle <code>minPrice</code> and <code>maxPrice</code> when only one is provided?</summary>
+<p>Build the <code>price</code> condition piece by piece: add <code>$gte</code> only if <code>minPrice</code> is defined and <code>$lte</code> only if <code>maxPrice</code> is defined. Compare with <code>!== undefined</code>, not truthiness, because <code>minPrice=0</code> is a valid value. Also reject <code>minPrice &gt; maxPrice</code> with a 400.</p></details>
+
+<details><summary>3.5 Why <code>Promise.all</code> for the data query and the count?</summary>
+<p>They are independent, so they can run concurrently. Total time becomes the slower query instead of the sum of both. Awaiting them one after another would waste time.</p></details>
+
+<details><summary>3.6 What does <code>.lean()</code> do? When would you not use it?</summary>
+<p>It skips creating Mongoose documents and returns plain objects, which is faster and uses less memory. Avoid it when you need virtuals, getters, instance methods, change tracking, or the schema's <code>toJSON</code> transform.</p></details>
+
+<details><summary>3.7 Why store <code>category</code> in lowercase?</summary>
+<p>So filtering is a simple exact match (<code>category: "electronics"</code>) that uses an index. Handling case with regex would be slower and could not use the index as well.</p></details>
+
+<details><summary>3.8 Why cap <code>limit</code> at 100?</summary>
+<p>Without a cap, <code>?limit=1000000</code> loads the whole collection into server memory and sends a huge response. This is both a performance problem and an easy denial-of-service vector.</p></details>
+
+<details><summary>3.9 Why does <code>createProduct</code> destructure fields instead of passing <code>req.body</code>?</summary>
+<p>To prevent mass assignment: a client could otherwise send fields such as <code>role</code>, <code>isAdmin</code> or <code>_id</code> that you never meant to accept. Whitelist what you accept.</p></details>
+
+<h3 class="step-title">Step 4: Performance and large datasets</h3>
+
+<details><summary>4.1 How would you handle large datasets?</summary>
+<ol>
+  <li>Add indexes matching your filters and sorts (compound index following the ESR rule).</li>
+  <li>Cap the page size and project only needed fields.</li>
+  <li>Switch deep paging from skip/limit to cursor (keyset) pagination.</li>
+  <li>Avoid or cache expensive <code>countDocuments</code>, or return only <code>hasNextPage</code>.</li>
+  <li>Use a text index or a search engine (Atlas Search, Elasticsearch) for text search.</li>
+  <li>Cache hot queries (Redis), and use read replicas for read-heavy traffic.</li>
+  <li>Check queries with <code>explain("executionStats")</code>: look for <code>IXSCAN</code>, and for <code>totalDocsExamined</code> close to <code>nReturned</code>.</li>
+</ol></details>
+
+<details><summary>4.2 Why does <code>skip()</code> become slow on large offsets?</summary>
+<p>MongoDB cannot jump to position N. It still walks through (and discards) all skipped entries, so the cost grows with the offset. Page 1 is cheap; page 100,000 at 10 per page walks a million entries first.</p></details>
+
+<details><summary>4.3 What is cursor (keyset) pagination and when do you prefer it?</summary>
+<p>Instead of an offset, the client sends the last item it received, and the query asks for items after it: <code>{ _id: { $gt: lastId } }</code> with a sort on the same field and <code>limit</code>. It uses the index to jump straight to the right spot, so cost is constant for any page. Prefer it for infinite scroll, feeds and very large collections. Drawbacks: no jumping to an arbitrary page, no simple total page count, and the sort field(s) must be unique or have a tie-breaker.</p></details>
+
+<details><summary>4.4 Offset vs cursor pagination: compare them.</summary>
+<table>
+<tr><th></th><th>Offset (skip/limit)</th><th>Cursor (keyset)</th></tr>
+<tr><td>Jump to page N</td><td>Yes</td><td>No</td></tr>
+<tr><td>Speed on deep pages</td><td>Degrades</td><td>Constant</td></tr>
+<tr><td>Stable when data changes</td><td>No (items shift)</td><td>Yes</td></tr>
+<tr><td>Total pages</td><td>Easy (count)</td><td>Hard</td></tr>
+<tr><td>Best for</td><td>Admin tables, small/medium data</td><td>Feeds, infinite scroll, huge data</td></tr>
+</table></details>
+
+<details><summary>4.5 How do you make the filter + sort query use an index efficiently?</summary>
+<p>Create a compound index in the order Equality, Sort, Range. For <code>category = X</code>, sorted by price, with a price range, <code>{ category: 1, price: 1 }</code> serves all three. Verify with <code>explain</code>.</p></details>
+
+<details><summary>4.6 Is <code>countDocuments</code> expensive? What are the alternatives?</summary>
+<p>It must count every matching document (using an index if possible), so on huge filtered sets it is slow. Alternatives: <code>estimatedDocumentCount()</code> (fast, but cannot take a filter), caching counts, capping the count ("1000+"), or skipping totals and using <code>limit + 1</code> to know if a next page exists.</p></details>
+
+<details><summary>4.7 How would you search names efficiently at scale?</summary>
+<p>Unanchored, case-insensitive regex scans the whole index or collection. Better: a <code>text</code> index with <code>$text</code> for word search with ranking, an anchored prefix regex (<code>^mob</code>) on a case-normalised field that can use an index range, or a dedicated search service (Atlas Search, Elasticsearch) for typo tolerance and relevance.</p></details>
+
+<h3 class="step-title">Step 5: Tricky, interview-level questions</h3>
+
+<details><summary>5.1 <span class="tag tricky">tricky</span> Users report the same product appears on page 2 and page 3, or some products never appear. What is wrong?</summary>
+<p>Two likely causes:</p>
+<ol>
+  <li><strong>Unstable sort.</strong> Many documents have the same sort value (for example the same price). Without a unique tie-breaker, MongoDB can order ties differently on each query. Fix: add <code>_id</code> to the sort, as this project does: <code>.sort({ price: 1, _id: 1 })</code>.</li>
+  <li><strong>Data changing between requests.</strong> If a product is inserted or deleted while the user pages, everything shifts by one. Offset pagination cannot avoid this; cursor pagination can.</li>
+</ol></details>
+
+<details><summary>5.2 <span class="tag tricky">tricky</span> What happens with <code>.limit(0)</code> in MongoDB? Why does that matter here?</summary>
+<p><code>limit(0)</code> means <strong>no limit</strong>, not "zero results". If a client sent <code>?limit=0</code> and you passed it through, the endpoint would return the entire collection. That is why the middleware requires <code>limit</code> to be at least 1 and at most 100.</p></details>
+
+<details><summary>5.3 <span class="tag tricky">tricky</span> Does the order you chain <code>.limit().skip().sort()</code> change the result?</summary>
+<p>No. MongoDB always applies sort first, then skip, then limit, no matter how the methods are chained. Chain them in the logical order anyway for readability.</p></details>
+
+<details><summary>5.4 <span class="tag tricky">tricky</span> What if someone requests <code>?category[$ne]=x</code> or <code>?category=a&amp;category=b</code>? Is this a NoSQL injection risk?</summary>
+<p>It can be. With a parser that builds nested objects (Express 4's default <code>qs</code>), <code>category[$ne]=x</code> becomes <code>{ $ne: "x" }</code> and, passed straight into <code>find()</code>, changes the query meaning. Repeated keys become arrays. Express 5's default "simple" parser does not build nested objects, but you should not rely on that. This project reads each parameter through <code>readString</code>, which rejects anything that is not a single string (400), so the behaviour does not depend on parser settings.</p></details>
+
+<details><summary>5.5 <span class="tag tricky">tricky</span> What should happen when <code>page</code> is larger than <code>totalPages</code>? 404 or 200?</summary>
+<p>Either can be defended; be consistent and document it. This API returns <strong>200 with an empty array</strong> and correct metadata, because the resource (the collection) exists and the query is valid. Some teams prefer 404 or clamping to the last page. Do not return a 500, and do not silently return different data than requested.</p></details>
+
+<details><summary>5.6 <span class="tag tricky">tricky</span> You run <code>find()</code> and <code>countDocuments()</code> separately. Can the two be out of sync?</summary>
+<p>Yes. They are two separate reads, so a write between them can make <code>totalRecords</code> differ from the page content by a small amount. Usually acceptable for listings. If you need one consistent snapshot, use a single aggregation with <code>$facet</code> (data and count in one pipeline), or a transaction with snapshot read concern.</p>
+<pre><code>Product.aggregate([
+  { $match: filter },
+  { $facet: {
+      data:  [{ $sort: { price: 1, _id: 1 } }, { $skip: skip }, { $limit: limit }],
+      total: [{ $count: "count" }],
+  } },
+]);</code></pre></details>
+
+<details><summary>5.7 <span class="tag tricky">tricky</span> Is <code>{ $regex: "mob", $options: "i" }</code> able to use an index?</summary>
+<p>Only partly. A case-insensitive or unanchored regex cannot do a tight index range scan. MongoDB may scan the whole index (cheaper than the collection, but still O(n)). A case-sensitive, anchored prefix (<code>/^mob/</code>) can use an index range efficiently. For real word search use a text index or a search engine.</p></details>
+
+<details><summary>5.8 <span class="tag tricky">tricky</span> Why is it risky to store money in a <code>Number</code>? What would you do in production?</summary>
+<p>JavaScript numbers are binary floating point, so <code>0.1 + 0.2 !== 0.3</code>. For prices used in calculations, store integer minor units (cents) or use <code>Decimal128</code>. Comparisons in filters (<code>$gte</code>, <code>$lte</code>) then behave exactly. This project uses <code>Number</code> to keep the lesson focused.</p></details>
+
+<details><summary>5.9 <span class="tag tricky">tricky</span> Two products have the same price, and you sort descending by price. What does <code>_id: 1</code> in the sort do, and does the direction matter?</summary>
+<p>It only breaks ties, so the full order is repeatable. The direction of the tie-breaker does not affect correctness for offset pagination, as long as it is the same on every request. For cursor pagination the tie-breaker direction must match the comparison you use in the cursor filter, and ideally the index.</p></details>
+
+<details><summary>5.10 <span class="tag tricky">tricky</span> A single request takes 4 seconds only when a user filters by category and sorts by price. How do you debug it?</summary>
+<ol>
+  <li>Reproduce the exact query and run <code>.explain("executionStats")</code>.</li>
+  <li>Look at the winning plan. <code>COLLSCAN</code> means no usable index. A <code>SORT</code> stage in memory means the index does not provide the order.</li>
+  <li>Compare <code>totalDocsExamined</code> with <code>nReturned</code>. A big gap means poor selectivity.</li>
+  <li>Add or fix the compound index (<code>{ category: 1, price: 1 }</code>), re-run, and confirm <code>IXSCAN</code> with no in-memory sort.</li>
+  <li>Check whether the slow part is actually <code>countDocuments</code>, not the data query.</li>
+</ol></details>
+
+<details><summary>5.11 <span class="tag tricky">tricky</span> Why does the project store validated values in <code>req.validated</code> instead of overwriting <code>req.query</code>?</summary>
+<p>In Express 5, <code>req.query</code> is a read-only getter, so assigning to it fails or is ignored. A separate property also keeps raw input and cleaned input distinct, which is clearer when debugging.</p></details>
+
+<details><summary>5.12 <span class="tag tricky">tricky</span> How would you let the API support unlimited filter combinations without writing an <code>if</code> per field?</summary>
+<p>Define a declarative map of allowed filters (field, type, operator) and generate the Mongo filter from it, still validating types and values. Never spread raw <code>req.query</code> into <code>find()</code>: that exposes every field and operator (<code>$where</code>, <code>$ne</code>) to the client.</p></details>
+
+</div>
+
+</main>
+</body>
+</html>

@@ -69,6 +69,7 @@ window.TASKS = [
       "Create middleware that checks whether a user has an admin role before allowing access to /api/admin/dashboard.",
     followUp:
       "What is middleware? Why do we use next()? What happens if you don't call next() or send a response?",
+    url: "tasks/custom-middleware.html",
   },
   {
     id: 4,
@@ -88,6 +89,7 @@ window.TASKS = [
       label: "Example API",
       text: "GET /api/products?page=1&limit=10&search=mobile&category=electronics&sort=price",
     },
+    url: "tasks/pagination-searching-filtering.html",
     followUp:
       "What is the difference between skip() and limit()? Why is pagination important? How would you handle large datasets?",
   },
@@ -105,6 +107,7 @@ window.TASKS = [
       "Handle duplicate key errors.",
       "Return consistent error responses.",
     ],
+    url: "tasks/global-error-handler.html",
     code: {
       label: "Expected response",
       text: '{\n  "success": false,\n  "message": "User not found"\n}',
@@ -135,7 +138,11 @@ window.TASKS = [
     priority: "High",
     title: "One-to-Many Relationship Using MongoDB",
     intro: "Build an e-commerce backend with:",
-    requirements: ["User collection.", "Product collection.", "Order collection."],
+    requirements: [
+      "User collection.",
+      "Product collection.",
+      "Order collection.",
+    ],
     requirementsTitle: "Collections",
     extra: {
       title: "Requirements",
@@ -154,6 +161,7 @@ window.TASKS = [
     level: "Level 1",
     priority: "High",
     title: "Implement Rate Limiting",
+    url: "tasks/rate-limit.html",
     intro:
       "Create an API that allows a user or IP address only a limited number of requests within a time window.",
     requirements: [
@@ -252,7 +260,10 @@ window.GUIDES = [
     id: "plan",
     title: "Practice Roadmap (4 weeks)",
     steps: [
-      ["Week 1 – API fundamentals", "Tasks 1, 3 and 5: CRUD, middleware and error handling."],
+      [
+        "Week 1 – API fundamentals",
+        "Tasks 1, 3 and 5: CRUD, middleware and error handling.",
+      ],
       [
         "Week 2 – Authentication and data handling",
         "Tasks 2, 4 and 7: JWT, pagination, searching and MongoDB relationships.",

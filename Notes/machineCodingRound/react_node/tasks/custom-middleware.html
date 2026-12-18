@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<!-- Interview prep sheet: Custom Middleware (auth, logging, validation, rate limiting, errors) in Node + Express. Open this file directly in a browser. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Custom Middleware - Interview Q&amp;A</title>
+</head>
+<body style="margin:0;background:#f3f4f6;font-family:Segoe UI,Arial,sans-serif;color:#1f2937;line-height:1.6;">
+  <div style="max-width:860px;margin:0 auto;padding:24px;">
+
+    <h1 style="margin:0 0 4px;color:#111827;">Custom Middleware: Full Code and Interview Q&amp;A</h1>
+    <p style="margin:0 0 24px;color:#6b7280;">Task: custom Express middleware for logging, rate limiting, validation, authentication, admin authorization and error handling. Below the full code is a rate limiting Q&amp;A (max 5 login attempts per IP per minute, then HTTP 429).</p>
+
+    <!-- CUSTOM MIDDLEWARE: STRUCTURE, FLOW, FULL CODE -->
+    <div style="background:#fff;border-radius:8px;padding:16px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <h2 style="margin:0 0 8px;font-size:18px;color:#111827;">Folder structure</h2>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">custom-middleware/
+├── config/
+│   ├── db.js                    # connectDB / disconnectDB
+│   └── env.js                   # reads .env, fails fast if a secret is missing
+├── controllers/
+│   ├── authController.js        # register, login, me
+│   └── adminController.js       # admin dashboard
+├── middleware/
+│   ├── requestLogger.js         # ★ 1. request id + JSON log line
+│   ├── rateLimiter.js           # ★ 2. max N requests per IP per window (factory)
+│   ├── validate.js              # ★ 3. schema validation (factory)
+│   ├── authenticate.js          # ★ 4. verify JWT, set req.user
+│   ├── authorize.js             # ★ 5. role check (factory), 403
+│   └── errorHandler.js          # ★ 6. notFound + global error handler
+├── models/
+│   └── User.js                  # schema, password hashing, role
+├── routes/
+│   ├── index.js                 # /api: health + mounts below
+│   ├── authRoutes.js            # /api/auth/*
+│   └── adminRoutes.js           # /api/admin/* (admin only)
+├── scripts/
+│   └── seedAdmin.js             # creates the first admin
+├── utils/
+│   └── ApiError.js              # custom error with statusCode
+├── validators/
+│   └── authSchemas.js           # register / login rules
+├── node_modules/                # installed packages (not committed)
+├── .env                         # real secrets (not committed)
+├── .env.example                 # template for .env
+├── .gitignore                   # node_modules, .env
+├── app.js                       # express app + middleware order
+├── server.js                    # entry point: DB, listen, graceful shutdown
+├── index.html                   # this interview sheet
+├── package.json
+└── package-lock.json</pre>
+      <p style="margin:10px 0 0;font-size:14px;color:#4b5563;">Layers: <b>routes</b> choose which middleware and controller run, <b>middleware</b> handles cross-cutting work (logging, limits, validation, auth, errors), <b>controllers</b> hold business logic, <b>models</b> talk to MongoDB, <b>validators</b> hold input rules, <b>utils</b> holds small helpers.</p>
+    </div>
+
+    <div style="background:#eff6ff;border-left:5px solid #2563eb;padding:16px;border-radius:6px;margin-bottom:20px;">
+      <h2 style="margin:0 0 8px;font-size:18px;color:#1e40af;">Middleware chain (explain this first)</h2>
+      <ol style="margin:0;padding-left:20px;">
+        <li><b>App level, every request:</b> <code>requestLogger</code>, then <code>express.json()</code>.</li>
+        <li><b>Route level:</b> each route lists its own middleware left to right, for example <code>POST /api/auth/login</code> runs <code>loginLimiter</code>, <code>validate(loginSchema)</code>, then <code>login</code>.</li>
+        <li><b>Protected route:</b> <code>GET /api/auth/me</code> runs <code>authenticate</code> then <code>me</code>.</li>
+        <li><b>Admin route:</b> <code>/api/admin/*</code> runs <code>authenticate</code> (401 if no valid token), then <code>authorizeAdmin</code> (403 if not admin), then the controller.</li>
+        <li>Each middleware either calls <code>next()</code> to continue or throws / calls <code>next(err)</code> to stop.</li>
+        <li>No route matched: <code>notFound</code> creates a 404. Every error ends in <code>errorHandler</code>, which always replies <code>{ success: false, message }</code>.</li>
+      </ol>
+    </div>
+
+    <h2 style="color:#1e3a8a;border-bottom:2px solid #3b82f6;padding-bottom:4px;margin-top:32px;">Full code, step by step</h2>
+    <p style="margin:0 0 12px;color:#4b5563;">Build the files in this order. Each step uses only files from earlier steps.</p>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Steps</p>
+      <ol style="margin:0;padding-left:22px;columns:2;column-gap:32px;">
+        <li><a href="#cm-step-1" style="color:#2563eb;text-decoration:none;">Project setup</a> <span style="color:#6b7280;font-size:13px;">(package.json)</span></li>
+        <li><a href="#cm-step-2" style="color:#2563eb;text-decoration:none;">Environment variables</a> <span style="color:#6b7280;font-size:13px;">(.env.example)</span></li>
+        <li><a href="#cm-step-3" style="color:#2563eb;text-decoration:none;">Files git must ignore</a> <span style="color:#6b7280;font-size:13px;">(.gitignore)</span></li>
+        <li><a href="#cm-step-4" style="color:#2563eb;text-decoration:none;">Config loader</a> <span style="color:#6b7280;font-size:13px;">(config/env.js)</span></li>
+        <li><a href="#cm-step-5" style="color:#2563eb;text-decoration:none;">Database connection</a> <span style="color:#6b7280;font-size:13px;">(config/db.js)</span></li>
+        <li><a href="#cm-step-6" style="color:#2563eb;text-decoration:none;">Custom error class</a> <span style="color:#6b7280;font-size:13px;">(utils/ApiError.js)</span></li>
+        <li><a href="#cm-step-7" style="color:#2563eb;text-decoration:none;">User model</a> <span style="color:#6b7280;font-size:13px;">(models/User.js)</span></li>
+        <li><a href="#cm-step-8" style="color:#2563eb;text-decoration:none;">Validation schemas</a> <span style="color:#6b7280;font-size:13px;">(validators/authSchemas.js)</span></li>
+        <li><a href="#cm-step-9" style="color:#2563eb;text-decoration:none;">Middleware 1: request logger</a> <span style="color:#6b7280;font-size:13px;">(middleware/requestLogger.js)</span></li>
+        <li><a href="#cm-step-10" style="color:#2563eb;text-decoration:none;">Middleware 2: rate limiter (factory)</a> <span style="color:#6b7280;font-size:13px;">(middleware/rateLimiter.js)</span></li>
+        <li><a href="#cm-step-11" style="color:#2563eb;text-decoration:none;">Middleware 3: validation (factory)</a> <span style="color:#6b7280;font-size:13px;">(middleware/validate.js)</span></li>
+        <li><a href="#cm-step-12" style="color:#2563eb;text-decoration:none;">Middleware 4: authentication</a> <span style="color:#6b7280;font-size:13px;">(middleware/authenticate.js)</span></li>
+        <li><a href="#cm-step-13" style="color:#2563eb;text-decoration:none;">Middleware 5: authorization (factory)</a> <span style="color:#6b7280;font-size:13px;">(middleware/authorize.js)</span></li>
+        <li><a href="#cm-step-14" style="color:#2563eb;text-decoration:none;">Middleware 6: 404 and global error handler</a> <span style="color:#6b7280;font-size:13px;">(middleware/errorHandler.js)</span></li>
+        <li><a href="#cm-step-15" style="color:#2563eb;text-decoration:none;">Auth controller</a> <span style="color:#6b7280;font-size:13px;">(controllers/authController.js)</span></li>
+        <li><a href="#cm-step-16" style="color:#2563eb;text-decoration:none;">Admin controller</a> <span style="color:#6b7280;font-size:13px;">(controllers/adminController.js)</span></li>
+        <li><a href="#cm-step-17" style="color:#2563eb;text-decoration:none;">Auth routes</a> <span style="color:#6b7280;font-size:13px;">(routes/authRoutes.js)</span></li>
+        <li><a href="#cm-step-18" style="color:#2563eb;text-decoration:none;">Admin routes</a> <span style="color:#6b7280;font-size:13px;">(routes/adminRoutes.js)</span></li>
+        <li><a href="#cm-step-19" style="color:#2563eb;text-decoration:none;">Route index</a> <span style="color:#6b7280;font-size:13px;">(routes/index.js)</span></li>
+        <li><a href="#cm-step-20" style="color:#2563eb;text-decoration:none;">Wire everything together</a> <span style="color:#6b7280;font-size:13px;">(app.js)</span></li>
+        <li><a href="#cm-step-21" style="color:#2563eb;text-decoration:none;">Entry point</a> <span style="color:#6b7280;font-size:13px;">(server.js)</span></li>
+        <li><a href="#cm-step-22" style="color:#2563eb;text-decoration:none;">Seed the first admin</a> <span style="color:#6b7280;font-size:13px;">(scripts/seedAdmin.js)</span></li>
+      </ol>
+    </div>
+
+    <!-- STEP 1: package.json -->
+    <div id="cm-step-1" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 1</span>
+        <b style="color:#111827;">Project setup</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">package.json</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Scripts and dependencies. Run <code>npm init -y</code> then <code>npm install express mongoose dotenv jsonwebtoken bcryptjs</code>.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">{
+  "name": "custom-middleware",
+  "version": "1.0.0",
+  "description": "Custom Express middleware: auth, logging, validation, error handling, admin authorization (with MongoDB + Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed:admin": "node scripts/seedAdmin.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": "&gt;=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6"
+  }
+}</pre>
+    </div>
+
+    <!-- STEP 2: .env.example -->
+    <div id="cm-step-2" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 2</span>
+        <b style="color:#111827;">Environment variables</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">.env.example</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Copy to <code>.env</code> and set real values. <code>.env</code> holds secrets and is never committed.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">NODE_ENV=development
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/custom_middleware
+JWT_SECRET=change-me-to-a-long-random-string
+JWT_EXPIRES_IN=1h
+# Used only by `npm run seed:admin`
+ADMIN_NAME=Admin
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=Admin@12345</pre>
+    </div>
+
+    <!-- STEP 3: .gitignore -->
+    <div id="cm-step-3" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 3</span>
+        <b style="color:#111827;">Files git must ignore</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">.gitignore</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Keeps <code>node_modules</code> and <code>.env</code> out of the repository.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">node_modules
+.env</pre>
+    </div>
+
+    <!-- STEP 4: config/env.js -->
+    <div id="cm-step-4" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 4</span>
+        <b style="color:#111827;">Config loader</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">config/env.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Reads <code>.env</code> once, fails fast if <code>MONGO_URI</code> or <code>JWT_SECRET</code> is missing, and exports a frozen config object.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Load variables from the .env file into process.env (quiet: don't print a banner)
+require("dotenv").config({ quiet: true });
+
+// Helper: read a variable that MUST exist, otherwise crash at startup (fail fast)
+const required = (name) =&gt; {
+  // Read the raw value from the environment
+  const value = process.env[name];
+  // A missing value is a deployment mistake, so stop immediately with a clear message
+  if (!value) throw new Error(`Missing required environment variable: ${name}`);
+  // Hand back the value when it exists
+  return value;
+};
+
+// Export one frozen (read-only) config object so no file can change it by accident
+module.exports = Object.freeze({
+  // Which environment we run in: development | production | test
+  nodeEnv: process.env.NODE_ENV || "development",
+  // Convenience flag used to hide stack traces in production
+  isProduction: process.env.NODE_ENV === "production",
+  // Port the HTTP server listens on (default 5000)
+  port: Number(process.env.PORT) || 5000,
+  // MongoDB connection string (required)
+  mongoUri: required("MONGO_URI"),
+  // JWT settings grouped together
+  jwt: Object.freeze({
+    // Secret used to sign and verify tokens (required, never hard-code it)
+    secret: required("JWT_SECRET"),
+    // How long a token stays valid
+    expiresIn: process.env.JWT_EXPIRES_IN || "1h",
+  }),
+});</pre>
+    </div>
+
+    <!-- STEP 5: config/db.js -->
+    <div id="cm-step-5" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 5</span>
+        <b style="color:#111827;">Database connection</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">config/db.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Connect and disconnect helpers used by <code>server.js</code>.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Mongoose is the ODM (object-document mapper) that talks to MongoDB
+const mongoose = require("mongoose");
+// Our validated configuration
+const config = require("./env");
+
+// Open the database connection (called once at startup)
+const connectDB = async () =&gt; {
+  // Reject queries on fields not in the schema instead of silently ignoring them
+  mongoose.set("strictQuery", true);
+  // Connect and wait; if MongoDB is down this throws and server.js exits
+  await mongoose.connect(config.mongoUri);
+  // Confirm to the developer which database we are using
+  console.log(`MongoDB connected: ${mongoose.connection.name}`);
+};
+
+// Close the connection (used during graceful shutdown)
+const disconnectDB = () =&gt; mongoose.disconnect();
+
+// Share both helpers
+module.exports = { connectDB, disconnectDB };</pre>
+    </div>
+
+    <!-- STEP 6: utils/ApiError.js -->
+    <div id="cm-step-6" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 6</span>
+        <b style="color:#111827;">Custom error class</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">utils/ApiError.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Errors we expect (401, 403, 429...). Middleware throws it, the error handler formats it.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// A custom error for problems we EXPECT (bad input, no permission, not found).
+// Anything that is not an ApiError is treated as a bug and becomes HTTP 500.
+class ApiError extends Error {
+  // statusCode: HTTP status, message: safe text for the client, details: optional extra info
+  constructor(statusCode, message, details) {
+    // Call the built-in Error constructor so `message` and `stack` work normally
+    super(message);
+    // Name shows up in logs, which makes debugging easier
+    this.name = "ApiError";
+    // HTTP status the error handler will send (e.g. 401, 403, 404)
+    this.statusCode = statusCode;
+    // Optional structured info, e.g. a list of field validation errors
+    this.details = details;
+    // Marks this as an "operational" (expected) error
+    this.isOperational = true;
+    // Remove this constructor from the stack trace so it starts where the error was created
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+// Export so other files can `throw new ApiError(404, "Not found")`
+module.exports = ApiError;</pre>
+    </div>
+
+    <!-- STEP 7: models/User.js -->
+    <div id="cm-step-7" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 7</span>
+        <b style="color:#111827;">User model</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">models/User.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Password hashing hook, <code>comparePassword</code>, <code>role</code> field and <code>toJSON</code> that hides the hash.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Mongoose gives us Schema (shape of a document) and model (the collection API)
+const mongoose = require("mongoose");
+// bcryptjs hashes passwords (pure JavaScript, no native build needed)
+const bcrypt = require("bcryptjs");
+
+// The roles our app knows about; one place to change if we add more
+const ROLES = Object.freeze({ USER: "user", ADMIN: "admin" });
+
+// Describe what a user document looks like in MongoDB
+const userSchema = new mongoose.Schema(
+  {
+    // Display name
+    name: {
+      type: String,
+      required: [true, "Name is required"],
+      trim: true,
+      minlength: 2,
+      maxlength: 50,
+    },
+    // Login identifier: unique index prevents duplicates, lowercase keeps it consistent
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    // Hashed password; select:false means queries do NOT return it unless asked explicitly
+    password: {
+      type: String,
+      required: [true, "Password is required"],
+      select: false,
+    },
+    // Role used by the admin authorization middleware; defaults to a normal user
+    role: { type: String, enum: Object.values(ROLES), default: ROLES.USER },
+    // Lets an admin disable an account without deleting it
+    isActive: { type: Boolean, default: true },
+  },
+  // Adds createdAt and updatedAt automatically
+  { timestamps: true },
+);
+
+// Runs before every save(). In Mongoose 9 an async hook needs no `next` callback.
+userSchema.pre("save", async function () {
+  // Only hash when the password was set or changed (avoid re-hashing an existing hash)
+  if (!this.isModified("password")) return;
+  // Hash with cost factor 12: slow enough to resist brute force, fast enough for login
+  this.password = await bcrypt.hash(this.password, 12);
+});
+
+// Instance method: compare a plain password with the stored hash
+userSchema.methods.comparePassword = function (plainPassword) {
+  // bcrypt re-hashes the plain text with the stored salt and compares safely
+  return bcrypt.compare(plainPassword, this.password);
+};
+
+// Control what JSON.stringify(user) outputs, so the hash can never leak in a response
+userSchema.set("toJSON", {
+  // Run on every conversion to JSON
+  transform: (_doc, ret) =&gt; {
+    // Remove the password hash
+    delete ret.password;
+    // Remove Mongoose's internal version key
+    delete ret.__v;
+    // Return the cleaned object
+    return ret;
+  },
+});
+
+// Create (or reuse) the "User" model, which maps to the "users" collection
+const User = mongoose.model("User", userSchema);
+
+// Export the model and the role constants
+module.exports = User;
+module.exports.ROLES = ROLES;</pre>
+    </div>
+
+    <!-- STEP 8: validators/authSchemas.js -->
+    <div id="cm-step-8" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 8</span>
+        <b style="color:#111827;">Validation schemas</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">validators/authSchemas.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Rules per field. <code>role</code> is deliberately absent so nobody can register as admin.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Simple email shape check: something@something.tld (no spaces)
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Rules for POST /api/auth/register
+// Only these fields are accepted. "role" is deliberately NOT here, so a client
+// cannot register themselves as an admin (this prevents mass assignment / privilege escalation).
+const registerSchema = {
+  // Name: required, 2-50 characters
+  name: { required: true, min: 2, max: 50 },
+  // Email: required, lowercase, valid format
+  email: { required: true, lowercase: true, max: 254, pattern: EMAIL_PATTERN, message: "email must be a valid email address" },
+  // Password: required, 8-72 chars (bcrypt ignores bytes after 72), spaces are kept
+  password: { required: true, min: 8, max: 72, trim: false },
+};
+
+// Rules for POST /api/auth/login
+const loginSchema = {
+  // Email must be present and well-formed
+  email: { required: true, lowercase: true, pattern: EMAIL_PATTERN, message: "email must be a valid email address" },
+  // Only require presence on login; length rules belong to registration
+  password: { required: true, trim: false },
+};
+
+// Export both schemas
+module.exports = { registerSchema, loginSchema };</pre>
+    </div>
+
+    <!-- STEP 9: middleware/requestLogger.js -->
+    <div id="cm-step-9" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 9</span>
+        <b style="color:#111827;">Middleware 1: request logger</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">middleware/requestLogger.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Adds a request id, then logs one JSON line when the response finishes.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Built-in Node module that generates random unique ids
+const crypto = require("node:crypto");
+
+// MIDDLEWARE 1: Request logging.
+// A middleware is just a function (req, res, next). Express calls it for each request.
+const requestLogger = (req, res, next) =&gt; {
+  // Give every request a unique id so one request can be traced across log lines
+  req.id = crypto.randomUUID();
+  // Also send the id to the client; support teams can ask "what is your X-Request-Id?"
+  res.setHeader("X-Request-Id", req.id);
+  // Remember when the request started (high-resolution timer, nanoseconds)
+  const startedAt = process.hrtime.bigint();
+
+  // "finish" fires AFTER the response has been fully sent, so status and duration are known
+  res.on("finish", () =&gt; {
+    // Elapsed time in milliseconds (nanoseconds / 1,000,000)
+    const durationMs = Number(process.hrtime.bigint() - startedAt) / 1e6;
+    // Log ONE JSON line: easy for tools (Datadog, ELK, CloudWatch) to parse
+    console.log(
+      JSON.stringify({
+        // When it happened
+        time: new Date().toISOString(),
+        // Which request
+        requestId: req.id,
+        // HTTP verb, e.g. GET
+        method: req.method,
+        // URL WITHOUT the query string (query strings can contain tokens or personal data)
+        path: req.originalUrl.split("?")[0],
+        // Final HTTP status code
+        status: res.statusCode,
+        // How long it took, rounded to 2 decimals
+        durationMs: Number(durationMs.toFixed(2)),
+        // Client IP address
+        ip: req.ip,
+        // Who made the call; only present if the auth middleware ran earlier
+        userId: req.user ? String(req.user._id) : undefined,
+      })
+      // NOTE: we never log request bodies or headers: they contain passwords and tokens
+    );
+  });
+
+  // Hand control to the next middleware. Without this line the request would hang forever.
+  next();
+};
+
+// Export for app.js
+module.exports = requestLogger;</pre>
+    </div>
+
+    <!-- STEP 10: middleware/rateLimiter.js -->
+    <div id="cm-step-10" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 10</span>
+        <b style="color:#111827;">Middleware 2: rate limiter (factory)</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">middleware/rateLimiter.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Limits requests per IP per time window and answers 429 when exceeded.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Our expected-error class, so the central error handler formats the 429 like every other error
+const ApiError = require("../utils/ApiError");
+
+// MIDDLEWARE FACTORY: a function that RETURNS a middleware, so each route can have its own limits.
+// Usage: rateLimiter({ windowMs: 60 * 1000, max: 5 })
+const rateLimiter = ({ windowMs = 60 * 1000, max = 5 } = {}) =&gt; {
+  // In-memory store: key (client IP) -&gt; { count, resetTime }
+  // NOTE: memory is per server process. With many servers, use a shared store like Redis.
+  const hits = new Map();
+
+  // Housekeeping: every window, delete expired entries so the Map does not grow forever
+  const cleaner = setInterval(() =&gt; {
+    // Current time in milliseconds
+    const now = Date.now();
+    // Remove every entry whose window has finished
+    for (const [key, entry] of hits) {
+      if (entry.resetTime &lt;= now) hits.delete(key);
+    }
+  }, windowMs);
+  // unref() lets Node exit normally even though this timer is still scheduled
+  cleaner.unref();
+
+  // The real middleware: Express calls it for every request that reaches this route
+  return (req, res, next) =&gt; {
+    // Identify the client by IP address (behind a proxy, set app.set("trust proxy", 1))
+    const key = req.ip;
+    // Current time in milliseconds
+    const now = Date.now();
+    // Look up what we already know about this client
+    let entry = hits.get(key);
+
+    // First request ever, or the previous window has expired: start a fresh window
+    if (!entry || entry.resetTime &lt;= now) {
+      entry = { count: 0, resetTime: now + windowMs };
+      hits.set(key, entry);
+    }
+
+    // Count this request
+    entry.count += 1;
+
+    // Seconds left until the window resets (rounded up so clients never retry too early)
+    const secondsLeft = Math.ceil((entry.resetTime - now) / 1000);
+
+    // Standard-style headers so clients can see their quota
+    res.set("X-RateLimit-Limit", String(max));
+    res.set("X-RateLimit-Remaining", String(Math.max(0, max - entry.count)));
+
+    // Over the limit: stop here and answer 429 Too Many Requests
+    if (entry.count &gt; max) {
+      // Retry-After tells the client how many seconds to wait
+      res.set("Retry-After", String(secondsLeft));
+      // Pass to the error handler; "return" stops this middleware from calling next() again
+      return next(new ApiError(429, `Too many attempts. Try again in ${secondsLeft} seconds.`));
+    }
+
+    // Under the limit: continue to the next middleware (validate -&gt; controller)
+    next();
+  };
+};
+
+// Export the factory
+module.exports = rateLimiter;</pre>
+    </div>
+
+    <!-- STEP 11: middleware/validate.js -->
+    <div id="cm-step-11" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 11</span>
+        <b style="color:#111827;">Middleware 3: validation (factory)</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">middleware/validate.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Checks the body against a schema and stores cleaned data in <code>req.validated</code>.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Our expected-error class
+const ApiError = require("../utils/ApiError");
+
+// MIDDLEWARE 4: Request validation.
+// Takes a schema (rules per field) and returns a middleware that checks the request.
+// Schema rule options: type, required, min, max, pattern, enum, lowercase, trim, message
+// `source` says where to read from: "body" (default), "query" or "params".
+const validate = (schema, source = "body") =&gt; (req, _res, next) =&gt; {
+  // The raw input; fall back to {} so a missing body doesn't crash us
+  const input = req[source] || {};
+  // Collect ALL problems so the client can fix everything in one go
+  const errors = [];
+  // The cleaned values we will keep (whitelist: unknown fields are dropped)
+  const clean = {};
+
+  // Check every field defined in the schema
+  for (const [field, rule] of Object.entries(schema)) {
+    // The value the client sent for this field
+    let value = input[field];
+
+    // Treat undefined, null and "" as "not provided"
+    if (value === undefined || value === null || value === "") {
+      // Required field missing: record an error
+      if (rule.required) errors.push({ field, message: `${field} is required` });
+      // Nothing more to check for this field
+      continue;
+    }
+
+    // The task only needs string fields; reject other types (blocks NoSQL injection like {"$gt": ""})
+    if (typeof value !== "string") {
+      // Record the type problem
+      errors.push({ field, message: `${field} must be a string` });
+      // Skip the remaining checks for this field
+      continue;
+    }
+
+    // Remove surrounding spaces unless the rule opts out (passwords must keep their spaces)
+    if (rule.trim !== false) value = value.trim();
+    // Normalise case when asked (e.g. emails)
+    if (rule.lowercase) value = value.toLowerCase();
+
+    // Minimum length check
+    if (rule.min &amp;&amp; value.length &lt; rule.min) {
+      errors.push({ field, message: `${field} must be at least ${rule.min} characters` });
+    }
+    // Maximum length check
+    if (rule.max &amp;&amp; value.length &gt; rule.max) {
+      errors.push({ field, message: `${field} must be at most ${rule.max} characters` });
+    }
+    // Pattern (regular expression) check, e.g. email format
+    if (rule.pattern &amp;&amp; !rule.pattern.test(value)) {
+      // Use the custom message if given, else a generic one
+      errors.push({ field, message: rule.message || `${field} is invalid` });
+    }
+    // Allowed-values check
+    if (rule.enum &amp;&amp; !rule.enum.includes(value)) {
+      errors.push({ field, message: `${field} must be one of: ${rule.enum.join(", ")}` });
+    }
+
+    // Keep the cleaned value
+    clean[field] = value;
+  }
+
+  // If anything failed, stop here: the controller never runs with bad data
+  if (errors.length &gt; 0) throw new ApiError(400, "Validation failed", errors);
+
+  // Express 5 makes req.query read-only, so store cleaned data on our own property for all sources
+  req.validated = { ...req.validated, [source]: clean };
+  // Valid: continue
+  next();
+};
+
+// Export for the routes
+module.exports = validate;</pre>
+    </div>
+
+    <!-- STEP 12: middleware/authenticate.js -->
+    <div id="cm-step-12" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 12</span>
+        <b style="color:#111827;">Middleware 4: authentication</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">middleware/authenticate.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Verifies the JWT and attaches the current user to <code>req.user</code>. Answers: who are you?</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Library to verify JSON Web Tokens
+const jwt = require("jsonwebtoken");
+// Our config (holds the JWT secret)
+const config = require("../config/env");
+// Our expected-error class
+const ApiError = require("../utils/ApiError");
+// The user model, to load the user the token belongs to
+const User = require("../models/User");
+
+// MIDDLEWARE 2: Authentication = "WHO are you?"
+// Reads "Authorization: Bearer &lt;token&gt;", verifies it, and attaches the user to req.user.
+// `async` is fine in Express 5: a thrown error or rejected promise is sent to the error handler automatically.
+const authenticate = async (req, _res, next) =&gt; {
+  // Read the header (may be undefined); `req.get` is case-insensitive
+  const header = req.get("authorization") || "";
+  // Expect exactly two parts: the scheme "Bearer" and the token
+  const [scheme, token] = header.split(" ");
+  // Reject if the header is missing or in the wrong format
+  if (scheme !== "Bearer" || !token) {
+    // 401 = "not authenticated"; `throw` jumps straight to the error-handling middleware
+    throw new ApiError(401, "Missing or malformed Authorization header");
+  }
+
+  // Will hold the decoded token contents
+  let payload;
+  try {
+    // Checks the signature AND the expiry; throws if either is wrong
+    payload = jwt.verify(token, config.jwt.secret);
+  } catch {
+    // Same message for expired, tampered or garbage tokens: don't help attackers
+    throw new ApiError(401, "Invalid or expired token");
+  }
+
+  // The token only holds the user id ("sub"). Load the CURRENT user from the database,
+  // so a deleted, disabled or demoted user is blocked immediately, not when the token expires.
+  const user = await User.findById(payload.sub);
+  // Token was valid but the user no longer exists, or the account is disabled
+  if (!user || !user.isActive) throw new ApiError(401, "Invalid or expired token");
+
+  // Make the user available to every later middleware and controller
+  req.user = user;
+  // Authentication passed: continue down the chain
+  next();
+};
+
+// Export for the routes
+module.exports = authenticate;</pre>
+    </div>
+
+    <!-- STEP 13: middleware/authorize.js -->
+    <div id="cm-step-13" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 13</span>
+        <b style="color:#111827;">Middleware 5: authorization (factory)</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">middleware/authorize.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Checks <code>req.user.role</code>. Answers: are you allowed? (403 if not).</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Our expected-error class
+const ApiError = require("../utils/ApiError");
+// Role constants, so we never type "admin" as a loose string
+const { ROLES } = require("../models/User");
+
+// MIDDLEWARE 3: Authorization = "WHAT are you allowed to do?"
+// This is a middleware FACTORY: a function that RETURNS a middleware.
+// Usage: authorizeRoles("admin") or authorizeRoles("admin", "manager")
+const authorizeRoles = (...allowedRoles) =&gt; (req, _res, next) =&gt; {
+  // authorize must run AFTER authenticate. If req.user is missing, we don't know who this is.
+  if (!req.user) throw new ApiError(401, "Authentication required");
+  // The user is known but their role is not in the allowed list
+  if (!allowedRoles.includes(req.user.role)) {
+    // 403 = "authenticated, but forbidden" (different from 401 = "who are you?")
+    throw new ApiError(403, "You do not have permission to access this resource");
+  }
+  // Role is allowed: continue
+  next();
+};
+
+// Ready-made shortcut for the task: only admins
+const authorizeAdmin = authorizeRoles(ROLES.ADMIN);
+
+// Export both: the factory (flexible) and the shortcut (readable in routes)
+module.exports = { authorizeRoles, authorizeAdmin };</pre>
+    </div>
+
+    <!-- STEP 14: middleware/errorHandler.js -->
+    <div id="cm-step-14" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 14</span>
+        <b style="color:#111827;">Middleware 6: 404 and global error handler</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">middleware/errorHandler.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Turns every error into one JSON shape. Registered last.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Our expected-error class
+const ApiError = require("../utils/ApiError");
+// Config tells us whether we are in production
+const config = require("../config/env");
+
+// MIDDLEWARE 5a: 404 handler. Placed after all routes, so it only runs if nothing matched.
+const notFound = (req, _res, next) =&gt; {
+  // Turn "no route matched" into a normal error; the error handler will format it
+  next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl.split("?")[0]}`));
+};
+
+// MIDDLEWARE 5b: Central error handler.
+// Express recognises an error handler by its FOUR parameters (err, req, res, next).
+// Keep all four even if `next` is unused, or Express will treat it as a normal middleware.
+// It must be registered LAST.
+// eslint-disable-next-line no-unused-vars
+const errorHandler = (err, req, res, next) =&gt; {
+  // If a response is already partly sent we cannot send another; let Express close the connection
+  if (res.headersSent) return next(err);
+
+  // Defaults for an unknown error: hide internals from the client
+  let statusCode = 500;
+  let message = "Internal server error";
+  // Extra info (e.g. validation field errors)
+  let details;
+
+  // Case 1: an error we threw on purpose
+  if (err instanceof ApiError) {
+    // Copy its status, message and details
+    ({ statusCode, message, details } = err);
+  // Case 2: Mongoose schema validation failed
+  } else if (err.name === "ValidationError" &amp;&amp; err.errors) {
+    statusCode = 400;
+    message = "Validation failed";
+    // Convert Mongoose's error map into the same {field, message} list our validator uses
+    details = Object.values(err.errors).map((e) =&gt; ({ field: e.path, message: e.message }));
+  // Case 3: invalid ObjectId such as /users/abc
+  } else if (err.name === "CastError") {
+    statusCode = 400;
+    message = `Invalid ${err.path}: ${err.value}`;
+  // Case 4: MongoDB duplicate key (unique index), error code 11000
+  } else if (err.code === 11000) {
+    statusCode = 409;
+    // keyValue holds the duplicated field, e.g. { email: "a@b.com" }
+    message = `Duplicate value for: ${Object.keys(err.keyValue || {}).join(", ")}`;
+  // Case 5: express.json() could not parse the body
+  } else if (err.type === "entity.parse.failed") {
+    statusCode = 400;
+    message = "Malformed JSON in request body";
+  // Case 6: body larger than the express.json() limit
+  } else if (err.type === "entity.too.large") {
+    statusCode = 413;
+    message = "Request body too large";
+  }
+
+  // Only unexpected server errors (5xx) are logged as errors; 4xx are the client's mistakes
+  if (statusCode &gt;= 500) {
+    console.error(
+      JSON.stringify({
+        level: "error",
+        // Same id as the request log line, to connect the two
+        requestId: req.id,
+        method: req.method,
+        path: req.originalUrl.split("?")[0],
+        message: err.message,
+        stack: err.stack,
+      })
+    );
+  }
+
+  // Send the same JSON shape for every error so clients can handle it in one place
+  res.status(statusCode).json({
+    // Easy flag for the client
+    success: false,
+    // Safe human-readable message
+    message,
+    // Include details only when present
+    ...(details &amp;&amp; { details }),
+    // Show the stack trace only outside production, and only for 500s
+    ...(!config.isProduction &amp;&amp; statusCode &gt;= 500 &amp;&amp; { stack: err.stack }),
+  });
+};
+
+// Export both
+module.exports = { notFound, errorHandler };</pre>
+    </div>
+
+    <!-- STEP 15: controllers/authController.js -->
+    <div id="cm-step-15" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 15</span>
+        <b style="color:#111827;">Auth controller</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">controllers/authController.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">register, login and me. Only business logic, no permission checks.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// JWT library to create tokens
+const jwt = require("jsonwebtoken");
+// Config for secret and expiry
+const config = require("../config/env");
+// Expected-error class
+const ApiError = require("../utils/ApiError");
+// User model
+const User = require("../models/User");
+
+// Create a signed token that only contains the user id ("sub" = subject)
+const signToken = (user) =&gt;
+  jwt.sign({ sub: String(user._id) }, config.jwt.secret, {
+    expiresIn: config.jwt.expiresIn,
+  });
+
+// POST /api/auth/register
+const register = async (req, res) =&gt; {
+  // Cleaned data from the validate middleware (only name, email, password)
+  const { name, email, password } = req.validated.body;
+  // Create the user; the pre-save hook hashes the password. Role defaults to "user".
+  // A duplicate email throws code 11000, which the error handler turns into 409.
+  const user = await User.create({ name, email, password });
+  // 201 Created; password is stripped by the model's toJSON
+  res
+    .status(201)
+    .json({ success: true, data: { user, token: signToken(user) } });
+};
+
+// POST /api/auth/login
+const login = async (req, res) =&gt; {
+  // Cleaned credentials
+  const { email, password } = req.validated.body;
+  // password has select:false, so ask for it explicitly with +password
+  const user = await User.findOne({ email }).select("+password");
+  // Same message for "no such user" and "wrong password" so attackers can't discover which emails exist
+  if (!user || !user.isActive || !(await user.comparePassword(password))) {
+    throw new ApiError(401, "Invalid email or password");
+  }
+  // 200 OK with the token
+  res
+    .status(200)
+    .json({ success: true, data: { user, token: signToken(user) } });
+};
+
+// GET /api/auth/me (needs the authenticate middleware before it)
+const me = (req, res) =&gt; {
+  // req.user was attached by the authenticate middleware
+  res.status(200).json({ success: true, data: { user: req.user } });
+};
+
+// Export handlers
+module.exports = { register, login, me };</pre>
+    </div>
+
+    <!-- STEP 16: controllers/adminController.js -->
+    <div id="cm-step-16" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 16</span>
+        <b style="color:#111827;">Admin controller</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">controllers/adminController.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Dashboard numbers. Runs only after authenticate and authorizeAdmin passed.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// User model, used to compute dashboard numbers
+const User = require("../models/User");
+
+// GET /api/admin/dashboard
+// By the time this runs, authenticate AND authorizeAdmin have both passed,
+// so the controller contains only business logic, no permission checks.
+const getDashboard = async (req, res) =&gt; {
+  // Run three independent database queries in parallel (faster than one after another)
+  const [totalUsers, activeUsers, admins] = await Promise.all([
+    // Count every user
+    User.countDocuments(),
+    // Count users that are not disabled
+    User.countDocuments({ isActive: true }),
+    // Count users with the admin role
+    User.countDocuments({ role: "admin" }),
+  ]);
+
+  // Respond with a small summary
+  res.status(200).json({
+    success: true,
+    data: {
+      // Greet the admin by name (req.user came from authenticate)
+      message: `Welcome to the admin dashboard, ${req.user.name}`,
+      stats: { totalUsers, activeUsers, admins },
+    },
+  });
+};
+
+// Export handler
+module.exports = { getDashboard };</pre>
+    </div>
+
+    <!-- STEP 17: routes/authRoutes.js -->
+    <div id="cm-step-17" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 17</span>
+        <b style="color:#111827;">Auth routes</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">routes/authRoutes.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Shows per-route middleware order: limiter, validate, controller.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Express Router lets us group related routes in one file
+const { Router } = require("express");
+// Middleware and handlers
+const validate = require("../middleware/validate");
+const authenticate = require("../middleware/authenticate");
+// Our custom rate limiter factory
+const rateLimiter = require("../middleware/rateLimiter");
+const { register, login, me } = require("../controllers/authController");
+const { registerSchema, loginSchema } = require("../validators/authSchemas");
+// Create the router
+const router = Router();
+// Login limiter: max 5 attempts per IP per 1 minute (blocks brute-force password guessing)
+const loginLimiter = rateLimiter({ windowMs: 60 * 1000, max: 5 });
+// Middleware order for a route reads left to right: validate -&gt; controller
+router.post("/register", validate(registerSchema), register);
+// Limiter runs FIRST so junk requests are counted before any validation or DB work
+router.post("/login", loginLimiter, validate(loginSchema), login);
+// authenticate -&gt; controller (no body to validate)
+router.get("/me", authenticate, me);
+// Export to be mounted at /api/auth
+module.exports = router;</pre>
+    </div>
+
+    <!-- STEP 18: routes/adminRoutes.js -->
+    <div id="cm-step-18" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 18</span>
+        <b style="color:#111827;">Admin routes</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">routes/adminRoutes.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;"><code>router.use(authenticate, authorizeAdmin)</code> protects every admin route.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Express Router
+const { Router } = require("express");
+// Our two middleware, in the order they must run
+const authenticate = require("../middleware/authenticate");
+const { authorizeAdmin } = require("../middleware/authorize");
+// Handler
+const { getDashboard } = require("../controllers/adminController");
+
+// Create the router
+const router = Router();
+
+// router.use applies middleware to EVERY route in this file, including future admin routes.
+// Order matters: 1) who are you?  2) are you an admin?
+router.use(authenticate, authorizeAdmin);
+
+// GET /api/admin/dashboard (only reached by authenticated admins)
+router.get("/dashboard", getDashboard);
+
+// Export to be mounted at /api/admin
+module.exports = router;</pre>
+    </div>
+
+    <!-- STEP 19: routes/index.js -->
+    <div id="cm-step-19" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 19</span>
+        <b style="color:#111827;">Route index</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">routes/index.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Health check plus mounting of the feature routers under <code>/api</code>.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Express Router
+const { Router } = require("express");
+// Feature routers
+const authRoutes = require("./authRoutes");
+const adminRoutes = require("./adminRoutes");
+
+// Create the main router
+const router = Router();
+
+// Public health check: no auth, handy for load balancers and uptime monitors
+router.get("/health", (_req, res) =&gt; {
+  res.status(200).json({ success: true, status: "ok" });
+});
+
+// Mount feature routers under their prefixes
+router.use("/auth", authRoutes);
+router.use("/admin", adminRoutes);
+
+// Export to be mounted at /api
+module.exports = router;</pre>
+    </div>
+
+    <!-- STEP 20: app.js -->
+    <div id="cm-step-20" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 20</span>
+        <b style="color:#111827;">Wire everything together</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">app.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Order matters: logger, JSON parser, routes, notFound, errorHandler last.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Express framework
+const express = require("express");
+// Our middleware and routes
+const requestLogger = require("./middleware/requestLogger");
+const { notFound, errorHandler } = require("./middleware/errorHandler");
+const routes = require("./routes");
+
+// Create the application
+const app = express();
+
+// Don't advertise "X-Powered-By: Express" (small information leak)
+app.disable("x-powered-by");
+
+// ORDER MATTERS: Express runs middleware top to bottom, in the order registered.
+
+// 1. Logger first, so it sees every request, even ones rejected later
+app.use(requestLogger);
+// 2. Parse JSON bodies into req.body; the size limit blocks huge payloads
+app.use(express.json({ limit: "10kb" }));
+
+//health api route
+app.get("/",(req,res)=&gt;{
+    return res.status(200).json({
+        message:'Custom middleware is running'
+    })
+})
+
+// 3. Our routes (each route adds its own authenticate / authorize / validate middleware)
+app.use("/api", routes);
+// 4. Nothing matched: create a 404 error
+app.use(notFound);
+// 5. Error handler MUST be last so it catches errors from everything above
+app.use(errorHandler);
+
+// Export without calling listen(), so the app can be tested without opening a port
+module.exports = app;</pre>
+    </div>
+
+    <!-- STEP 21: server.js -->
+    <div id="cm-step-21" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 21</span>
+        <b style="color:#111827;">Entry point</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">server.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Connects to the DB, starts listening, shuts down gracefully.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Config (validates env vars on load)
+const config = require("./config/env");
+// Database helpers
+const { connectDB, disconnectDB } = require("./config/db");
+// The Express app
+const app = require("./app");
+
+// Start everything in order: database first, then the HTTP server
+const start = async () =&gt; {
+  // Don't accept requests until the database is ready
+  await connectDB();
+  // Start listening for HTTP requests
+  const server = app.listen(config.port, () =&gt; {
+    console.log(`Server running on http://localhost:${config.port} (${config.nodeEnv})`);
+  });
+
+  // Graceful shutdown: stop accepting new requests, finish current ones, close the DB
+  const shutdown = (signal) =&gt; {
+    console.log(`${signal} received, shutting down`);
+    server.close(async () =&gt; {
+      await disconnectDB();
+      process.exit(0);
+    });
+  };
+  // Ctrl+C
+  process.on("SIGINT", () =&gt; shutdown("SIGINT"));
+  // Sent by Docker, Kubernetes, PM2 when stopping
+  process.on("SIGTERM", () =&gt; shutdown("SIGTERM"));
+};
+
+// If startup fails (e.g. MongoDB is down), print the reason and exit with an error code
+start().catch((err) =&gt; {
+  console.error("Failed to start:", err.message);
+  process.exit(1);
+});</pre>
+    </div>
+
+    <!-- STEP 22: scripts/seedAdmin.js -->
+    <div id="cm-step-22" style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 4px;">
+        <span style="display:inline-block;background:#2563eb;color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:bold;margin-right:8px;">Step 22</span>
+        <b style="color:#111827;">Seed the first admin</b>
+        <code style="margin-left:8px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:4px;font-size:13px;">scripts/seedAdmin.js</code>
+      </p>
+      <p style="margin:0 0 10px;color:#4b5563;font-size:14px;">Run <code>npm run seed:admin</code>. Admins are never created through the public API.</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:14px;border-radius:6px;overflow:auto;font-size:13px;line-height:1.5;font-family:Consolas,Menlo,monospace;">// Creates (or promotes) the first admin. Run with: npm run seed:admin
+// Admins are NOT created through the public API on purpose: that would let anyone become admin.
+require("dotenv").config({ quiet: true });
+const mongoose = require("mongoose");
+const config = require("../config/env");
+const User = require("../models/User");
+
+// Read admin details from environment variables
+const { ADMIN_NAME = "Admin", ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+
+const run = async () =&gt; {
+  // Both email and password are mandatory
+  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD in .env");
+  // Connect to MongoDB
+  await mongoose.connect(config.mongoUri);
+  // Does this email already exist?
+  const existing = await User.findOne({ email: ADMIN_EMAIL.toLowerCase() });
+  if (existing) {
+    // Promote the existing user to admin
+    existing.role = "admin";
+    await existing.save();
+    console.log(`Existing user promoted to admin: ${existing.email}`);
+  } else {
+    // Create a brand-new admin (password is hashed by the model hook)
+    await User.create({ name: ADMIN_NAME, email: ADMIN_EMAIL, password: ADMIN_PASSWORD, role: "admin" });
+    console.log(`Admin created: ${ADMIN_EMAIL}`);
+  }
+};
+
+// Run, report errors, always close the connection
+run()
+  .catch((err) =&gt; {
+    console.error(err.message);
+    process.exitCode = 1;
+  })
+  .finally(() =&gt; mongoose.disconnect());</pre>
+    </div>
+
+    <!-- END OF CUSTOM MIDDLEWARE CODE -->
+
+    <!-- FLOW: how to narrate the task in an interview -->
+    <div style="background:#eff6ff;border-left:5px solid #2563eb;padding:16px;border-radius:6px;margin-bottom:28px;">
+      <h2 style="margin:0 0 8px;font-size:18px;color:#1e40af;">Request flow (say this out loud)</h2>
+      <ol style="margin:0;padding-left:20px;">
+        <li>Client sends <code>POST /api/auth/login</code>.</li>
+        <li><code>requestLogger</code> and <code>express.json()</code> run first (app level).</li>
+        <li><code>loginLimiter</code> reads <code>req.ip</code> and looks it up in a Map.</li>
+        <li>No entry or window expired: create <code>{count: 0, resetTime: now + 60s}</code>.</li>
+        <li>Increase count. If count &gt; 5: call <code>next(ApiError 429)</code> with a <code>Retry-After</code> header.</li>
+        <li>Otherwise call <code>next()</code>: <code>validate</code>, then the <code>login</code> controller.</li>
+        <li>The central <code>errorHandler</code> turns the ApiError into the JSON response.</li>
+      </ol>
+      <p style="margin:8px 0 0;font-size:14px;">Files: <code>middleware/rateLimiter.js</code>, <code>routes/authRoutes.js</code>.</p>
+    </div>
+
+    <!-- LEVEL 1 -->
+    <h2 style="color:#065f46;border-bottom:2px solid #10b981;padding-bottom:4px;">Level 1: Basics</h2>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q1. What is rate limiting?</p>
+      <p style="margin:0;">It caps how many requests a client can make in a time window. Extra requests are rejected, usually with 429 Too Many Requests.</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q2. Why limit login attempts?</p>
+      <p style="margin:0;">To stop brute-force and credential-stuffing attacks. A bot can try thousands of passwords per minute. At 5 per minute, guessing even a weak password becomes impractical. It also protects the server and DB from overload.</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q3. Which HTTP status do you return and why?</p>
+      <p style="margin:0;">429 Too Many Requests. It tells the client the request was fine but it is sending too many. Add a <code>Retry-After</code> header (seconds to wait) so well-behaved clients know when to retry.</p>
+    </div>
+
+    <!-- LEVEL 2 -->
+    <h2 style="color:#92400e;border-bottom:2px solid #f59e0b;padding-bottom:4px;margin-top:32px;">Level 2: Middleware concepts in this task</h2>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q4. What is middleware in Express?</p>
+      <p style="margin:0;">A function <code>(req, res, next)</code> that runs between request and response. It can change <code>req/res</code>, end the response, or call <code>next()</code> to pass control on.</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q5. Why is <code>rateLimiter</code> a function that returns a function?</p>
+      <p style="margin:0;">It is a middleware factory (closure). Each call creates its own private <code>hits</code> Map and its own limits. So login can allow 5 per minute and another route 100 per minute, without sharing counters.</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q6. Why is the limiter placed before <code>validate</code> in the route?</p>
+      <p style="margin:0;">Middleware runs left to right. Placing it first means invalid or junk requests also count, and blocked clients cost almost nothing (no validation, no DB, no bcrypt).</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q7. Why <code>next(new ApiError(429))</code> instead of <code>res.status(429).json()</code>?</p>
+      <p style="margin:0;">Every error then goes through the central error handler, so all errors share one JSON shape and one place for logging. Using <code>return next(...)</code> also stops the function so <code>next()</code> is not called twice.</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q8. What is the <code>setInterval</code> and <code>unref()</code> for?</p>
+      <p style="margin:0;">The interval deletes expired entries so the Map does not grow without limit (memory leak). <code>unref()</code> stops this timer from keeping the Node process alive on shutdown or in tests.</p>
+    </div>
+
+    <!-- LEVEL 3 -->
+    <h2 style="color:#9a3412;border-bottom:2px solid #f97316;padding-bottom:4px;margin-top:32px;">Level 3: Algorithm and design</h2>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q9. Which algorithm did you use?</p>
+      <p style="margin:0;">Fixed window counter: one counter per client per window, reset when the window ends. It is simple and cheap (O(1) time and memory per client).</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q10. What are the other algorithms?</p>
+      <ul style="margin:0;padding-left:20px;">
+        <li><b>Sliding window log:</b> stores each timestamp. Accurate but uses more memory.</li>
+        <li><b>Sliding window counter:</b> blends the current and previous window counts. Good accuracy, low memory.</li>
+        <li><b>Token bucket:</b> tokens refill at a steady rate, allows short bursts.</li>
+        <li><b>Leaky bucket:</b> processes requests at a constant rate.</li>
+      </ul>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q11. Should you limit by IP or by user?</p>
+      <p style="margin:0;">Before login there is no user, so IP is the only identity. After login, limit by user id (or API key). For login, a good extra is limiting by IP and by the email being attacked, to stop attackers who rotate IPs.</p>
+    </div>
+
+    <div style="background:#fff;border-radius:8px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+      <p style="margin:0 0 6px;font-weight:bold;color:#111827;">Q12. Should successful logins count toward the 5?</p>
+      <p style="margin:0;">The task counts all attempts, which is simplest. Production systems often count only failed attempts, so normal users are not punished. That needs the limiter to know the result of the controller.</p>
+    </div>
+
+    <!-- LEVEL 4 -->
+    <h2 style="color:#991b1b;border-bottom:2px solid #ef4444;padding-bottom:4px;margin-top:32px;">Level 4: Tricky, interview-level</h2>
+
+    <div style="background:#fff7ed;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #fdba74;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#7c2d12;">Q13. The fixed window has a flaw. What is it?</p>
+      <p style="margin:0;">Burst at the boundary. A client sends 5 requests at 0:59 and 5 more at 1:01. That is 10 requests in 2 seconds, yet each window saw only 5. Fix: sliding window or token bucket.</p>
+    </div>
+
+    <div style="background:#fff7ed;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #fdba74;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#7c2d12;">Q14. Your app runs behind Nginx or a load balancer. Everyone gets blocked together. Why?</p>
+      <p style="margin:0;"><code>req.ip</code> becomes the proxy's IP, so all users share one counter. Fix: <code>app.set("trust proxy", 1)</code> so Express reads the real IP from <code>X-Forwarded-For</code>. Set the number of proxies exactly. If you trust it blindly, attackers can fake the header and bypass the limit.</p>
+    </div>
+
+    <div style="background:#fff7ed;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #fdba74;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#7c2d12;">Q15. You deploy 3 server instances. What breaks?</p>
+      <p style="margin:0;">Each instance has its own Map, so an attacker effectively gets 5 x 3 = 15 attempts (or more). Fix: a shared store such as Redis with atomic <code>INCR</code> and <code>EXPIRE</code>. The same applies after a server restart: the in-memory counters are lost.</p>
+    </div>
+
+    <div style="background:#fff7ed;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #fdba74;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#7c2d12;">Q16. Is the check-then-increment safe from race conditions in Node?</p>
+      <p style="margin:0;">Yes here. Node runs JavaScript on one thread and our code has no <code>await</code> between read and write, so no other request can interleave. With Redis you must use an atomic command (<code>INCR</code>) because the read and write become separate network calls.</p>
+    </div>
+
+    <div style="background:#fff7ed;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #fdba74;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#7c2d12;">Q17. Can an attacker abuse the limiter itself?</p>
+      <p style="margin:0;">Yes. By sending 5 bad logins from a victim's IP (shared office or NAT), they lock out everyone on that IP. Also, an attacker with many IPs (botnet) stays under the per-IP limit. Mitigations: per-account limits, progressive delays, CAPTCHA, account lockout with alerts, MFA.</p>
+    </div>
+
+    <div style="background:#fff7ed;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #fdba74;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#7c2d12;">Q18. Why not use a library like express-rate-limit?</p>
+      <p style="margin:0;">In production, use it (or rate-limiter-flexible) because it is tested and supports Redis stores. Writing it by hand here shows I understand how middleware, closures and the window logic work. I would also say the trade-offs above (Q13 to Q17) apply to the library settings too.</p>
+    </div>
+
+    <div style="background:#fff7ed;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #fdba74;">
+      <p style="margin:0 0 6px;font-weight:bold;color:#7c2d12;">Q19. Does rate limiting replace strong passwords and hashing?</p>
+      <p style="margin:0;">No. It is one layer of defense in depth. Also needed: bcrypt hashing, password rules, a generic error message ("Invalid email or password") so attackers cannot find valid emails, and monitoring. Rate limiting at the app level also does not stop large DDoS; that needs a CDN, WAF or gateway.</p>
+    </div>
+
+    <!-- HOW TO TEST -->
+    <div style="background:#ecfdf5;border-left:5px solid #10b981;padding:16px;border-radius:6px;margin-top:32px;">
+      <h2 style="margin:0 0 8px;font-size:18px;color:#065f46;">Demo for the interviewer</h2>
+      <p style="margin:0 0 8px;">Send the request 6 times in a row (PowerShell):</p>
+      <pre style="margin:0;background:#111827;color:#e5e7eb;padding:12px;border-radius:6px;overflow:auto;font-size:13px;">1..6 | % { curl.exe -s -o NUL -w "$_ -> %{http_code}`n" -X POST http://localhost:5000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"a@b.com\",\"password\":\"wrong-pass\"}" }</pre>
+      <p style="margin:8px 0 0;">Expected: attempts 1 to 5 return 400 or 401, attempt 6 returns <b>429</b> with a <code>Retry-After</code> header.</p>
+    </div>
+
+  </div>
+</body>
+</html>

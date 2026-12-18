@@ -1,0 +1,2245 @@
+<!doctype html>
+<!-- Interview prep sheet: Global Error Handling in Node + Express + MongoDB. Open this file directly in a browser. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Global Error Handling - Interview Q&amp;A</title>
+  </head>
+  <body
+    style="
+      margin: 0;
+      background: #f3f4f6;
+      font-family:
+        Segoe UI,
+        Arial,
+        sans-serif;
+      color: #1f2937;
+      line-height: 1.6;
+    "
+  >
+    <div style="max-width: 900px; margin: 0 auto; padding: 24px">
+      <!-- HEADER -->
+      <h1 style="margin: 0 0 4px; color: #111827">
+        Global Error Handling: Interview Q&amp;A
+      </h1>
+      <p style="margin: 0 0 24px; color: #6b7280">
+        Task: one central place in Express that handles sync errors, async
+        errors, 404 routes, Mongoose validation errors and duplicate keys, and
+        always returns <code>{ "success": false, "message": "..." }</code>.
+        Questions go step by step, from basic to tricky.
+      </p>
+
+      <!-- PROJECT STRUCTURE -->
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin-bottom: 20px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #111827">
+          Folder structure
+        </h2>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+global-error-handling/
+├── config/
+│   └── db.js                    # mongoose.connect
+├── controllers/
+│   └── userController.js        # business logic, only THROWS errors (no try-catch)
+├── middleware/
+│   ├── errorHandler.js          # ★ global error handler (err, req, res, next)
+│   └── notFound.js              # ★ 404 for unknown routes
+├── models/
+│   └── User.js                  # schema rules: ValidationError + unique email (11000)
+├── routes/
+│   └── userRoutes.js            # URLs -&gt; controllers, async ones wrapped in asyncHandler
+├── utils/
+│   ├── ApiError.js              # custom error with statusCode
+│   └── asyncHandler.js          # forwards async errors to next(err)
+├── node_modules/                # installed packages (not committed)
+├── .env                         # real secrets (not committed)
+├── .env.example                 # template for .env
+├── .gitignore                   # node_modules, .env
+├── app.js                       # express app + middleware order
+├── server.js                    # entry point: .env, safety nets, DB, listen
+├── index.html                   # this interview sheet
+├── package.json
+└── package-lock.json</pre
+        >
+        <p style="margin: 10px 0 0; font-size: 14px; color: #4b5563">
+          Layers: <b>routes</b> decide which code runs, <b>controllers</b> do
+          the work, <b>models</b> talk to MongoDB, <b>middleware</b> handles
+          cross-cutting work such as errors, and <b>utils</b> holds small
+          helpers.
+        </p>
+      </div>
+
+      <!-- FLOW -->
+      <div
+        style="
+          background: #eff6ff;
+          border-left: 5px solid #2563eb;
+          padding: 16px;
+          border-radius: 6px;
+          margin-bottom: 20px;
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #1e40af">
+          Error flow (explain this first in the interview)
+        </h2>
+        <ol style="margin: 0; padding-left: 20px">
+          <li>
+            A request reaches a route, for example
+            <code>GET /api/users/:id</code>.
+          </li>
+          <li>
+            The controller fails in one of these ways:
+            <ul style="margin: 4px 0; padding-left: 20px">
+              <li>
+                <b>Sync:</b> <code>throw new ApiError(400, ...)</code>. Express
+                catches it itself.
+              </li>
+              <li>
+                <b>Async:</b> <code>await User.create()</code> rejects.
+                <code>asyncHandler</code> catches it and calls
+                <code>next(err)</code>.
+              </li>
+              <li>
+                <b>Our own:</b>
+                <code>throw new ApiError(404, "User not found")</code>.
+              </li>
+            </ul>
+          </li>
+          <li>
+            Calling <code>next(err)</code> makes Express skip all normal
+            middleware and jump to the first error handler (the one with 4
+            arguments).
+          </li>
+          <li>
+            If no route matched at all, <code>notFound</code> runs and calls
+            <code>next(new ApiError(404))</code>.
+          </li>
+          <li>
+            <code>errorHandler</code> works out the status and message from the
+            error type: ApiError, ValidationError, code 11000, CastError, or bad
+            JSON.
+          </li>
+          <li>
+            Anything it doesn't recognise is a bug. It is logged and sent as 500
+            "Internal server error".
+          </li>
+          <li>
+            It always responds with <code>{ success: false, message }</code>.
+          </li>
+        </ol>
+      </div>
+
+      <!-- RESPONSE TABLE -->
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin-bottom: 28px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #111827">
+          What each error returns (tested)
+        </h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+          <tr style="background: #f9fafb">
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Case
+            </th>
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              How it is detected
+            </th>
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Status
+            </th>
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Example message
+            </th>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Our own error
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>err instanceof ApiError</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              its statusCode
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              User not found
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Mongoose validation
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>err.name === "ValidationError"</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">400</td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Name must be at least 2 characters, Email is not valid
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Duplicate key
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>err.code === 11000</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">409</td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              email already exists
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Invalid ObjectId
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>err.name === "CastError"</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">400</td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Invalid _id: abc
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Bad JSON body
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>err.type === "entity.parse.failed"</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">400</td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Malformed JSON in request body
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Unknown route
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>notFound</code> middleware
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">404</td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Route not found: GET /api/nope
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">Bug</td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              anything else
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">500</td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Internal server error
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- FULL CODE START -->
+      <h2
+        style="
+          color: #1e3a8a;
+          border-bottom: 2px solid #3b82f6;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Full code, step by step
+      </h2>
+      <p style="margin: 0 0 12px; color: #4b5563">
+        Build the files in this order. Each step uses only files from earlier
+        steps.
+      </p>
+
+      <!-- Table of contents -->
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">Steps</p>
+        <ol style="margin: 0; padding-left: 22px; columns: 2; column-gap: 32px">
+          <li>
+            <a href="#step-1" style="color: #2563eb; text-decoration: none"
+              >Project setup</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(package.json)</span>
+          </li>
+          <li>
+            <a href="#step-2" style="color: #2563eb; text-decoration: none"
+              >Environment variables</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(.env.example)</span>
+          </li>
+          <li>
+            <a href="#step-3" style="color: #2563eb; text-decoration: none"
+              >Files git must ignore</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(.gitignore)</span>
+          </li>
+          <li>
+            <a href="#step-4" style="color: #2563eb; text-decoration: none"
+              >Database connection</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(config/db.js)</span>
+          </li>
+          <li>
+            <a href="#step-5" style="color: #2563eb; text-decoration: none"
+              >User model</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(models/User.js)</span
+            >
+          </li>
+          <li>
+            <a href="#step-6" style="color: #2563eb; text-decoration: none"
+              >Custom error class</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(utils/ApiError.js)</span
+            >
+          </li>
+          <li>
+            <a href="#step-7" style="color: #2563eb; text-decoration: none"
+              >Async error wrapper</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(utils/asyncHandler.js)</span
+            >
+          </li>
+          <li>
+            <a href="#step-8" style="color: #2563eb; text-decoration: none"
+              >Controllers</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(controllers/userController.js)</span
+            >
+          </li>
+          <li>
+            <a href="#step-9" style="color: #2563eb; text-decoration: none"
+              >Routes</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(routes/userRoutes.js)</span
+            >
+          </li>
+          <li>
+            <a href="#step-10" style="color: #2563eb; text-decoration: none"
+              >404 middleware</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(middleware/notFound.js)</span
+            >
+          </li>
+          <li>
+            <a href="#step-11" style="color: #2563eb; text-decoration: none"
+              >Global error handler</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(middleware/errorHandler.js)</span
+            >
+          </li>
+          <li>
+            <a href="#step-12" style="color: #2563eb; text-decoration: none"
+              >Wire everything together</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(app.js)</span>
+          </li>
+          <li>
+            <a href="#step-13" style="color: #2563eb; text-decoration: none"
+              >Entry point</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(server.js)</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- STEP 1: package.json -->
+      <div
+        id="step-1"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 1</span
+          >
+          <b style="color: #111827">Project setup</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >package.json</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Scripts and dependencies. Run <code>npm init -y</code> then
+          <code>npm install express mongoose dotenv</code>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+{
+  "name": "global-error-handling",
+  "version": "1.0.0",
+  "description": "Centralized error handling in Express: sync, async, 404, Mongoose validation, duplicate key (Express + MongoDB + Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": "&gt;=18"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}</pre
+        >
+      </div>
+
+      <!-- STEP 2: .env.example -->
+      <div
+        id="step-2"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 2</span
+          >
+          <b style="color: #111827">Environment variables</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >.env.example</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Copy it to <code>.env</code> and fill in real values.
+          <code>.env</code> holds secrets and is never committed.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/global_error_handling
+NODE_ENV=development</pre
+        >
+      </div>
+
+      <!-- STEP 3: .gitignore -->
+      <div
+        id="step-3"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 3</span
+          >
+          <b style="color: #111827">Files git must ignore</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >.gitignore</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Keeps <code>node_modules</code> and <code>.env</code> out of the
+          repository.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+node_modules
+.env</pre
+        >
+      </div>
+
+      <!-- STEP 4: config/db.js -->
+      <div
+        id="step-4"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 4</span
+          >
+          <b style="color: #111827">Database connection</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >config/db.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Connects Mongoose to MongoDB. Called once from <code>server.js</code>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Mongoose is the MongoDB library (ODM) we use
+const mongoose = require("mongoose");
+
+// Connect to MongoDB; server.js calls this once at startup
+const connectDB = async () =&gt; {
+  // Read the connection string from the environment (never hard-code it)
+  const uri = process.env.MONGO_URI;
+  // Fail early with a clear message if it is missing
+  if (!uri) throw new Error("MONGO_URI is not set in .env");
+  // Open the connection
+  await mongoose.connect(uri);
+  // Confirm in the console
+  console.log("MongoDB connected");
+};
+
+// Export so server.js can use it
+module.exports = connectDB;</pre
+        >
+      </div>
+
+      <!-- STEP 5: models/User.js -->
+      <div
+        id="step-5"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 5</span
+          >
+          <b style="color: #111827">User model</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >models/User.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          The schema rules here create the errors we handle: breaking a rule
+          gives a <b>ValidationError</b>, and <code>unique: true</code> gives a
+          <b>duplicate key error (11000)</b>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Mongoose defines the shape and rules of documents in the "users" collection
+const mongoose = require("mongoose");
+
+// Schema = the rules for a user. Breaking a rule causes a Mongoose "ValidationError".
+const userSchema = new mongoose.Schema(
+  {
+    // name is required and must be at least 2 characters
+    name: {
+      type: String,
+      required: [true, "Name is required"],
+      trim: true,
+      minlength: [2, "Name must be at least 2 characters"],
+    },
+    // email is required, must look like an email, and must be unique
+    email: {
+      type: String,
+      required: [true, "Email is required"],
+      // unique creates a MongoDB index; a second same email causes error code 11000
+      unique: true,
+      lowercase: true,
+      trim: true,
+      match: [/^\S+@\S+\.\S+$/, "Email is not valid"],
+    },
+    // age is optional, but if given it must be between 18 and 100
+    age: {
+      type: Number,
+      min: [18, "Age must be at least 18"],
+      max: [100, "Age must be at most 100"],
+    },
+  },
+  // timestamps adds createdAt and updatedAt automatically
+  { timestamps: true }
+);
+
+// Export the model (Mongoose creates the "users" collection from "User")
+module.exports = mongoose.model("User", userSchema);</pre
+        >
+      </div>
+
+      <!-- STEP 6: utils/ApiError.js -->
+      <div
+        id="step-6"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 6</span
+          >
+          <b style="color: #111827">Custom error class</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >utils/ApiError.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Adds a <code>statusCode</code> to a normal Error, so controllers can
+          <code>throw new ApiError(404, "User not found")</code>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// A custom error for problems we EXPECT (not found, bad input, no permission).
+// Controllers write `throw new ApiError(404, "User not found")` and the global handler does the rest.
+class ApiError extends Error {
+  // statusCode: HTTP status to send, message: safe text for the client
+  constructor(statusCode, message) {
+    // Call the built-in Error constructor so `message` and `stack` work normally
+    super(message);
+    // Name shows up in logs, which makes debugging easier
+    this.name = "ApiError";
+    // HTTP status the error handler will send (e.g. 400, 404)
+    this.statusCode = statusCode;
+  }
+}
+
+// Export so any file can throw it
+module.exports = ApiError;</pre
+        >
+      </div>
+
+      <!-- STEP 7: utils/asyncHandler.js -->
+      <div
+        id="step-7"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 7</span
+          >
+          <b style="color: #111827">Async error wrapper</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >utils/asyncHandler.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Adds <code>.catch(next)</code> to every async controller, so rejected
+          promises reach the error handler without a try-catch in each
+          controller.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Wraps an async controller so any rejected promise goes to the global error handler.
+// WHY: in Express 4, an error thrown inside an async function is NOT caught by Express.
+// The request would hang and Node would warn "UnhandledPromiseRejection".
+// Express 5 does this automatically, but the wrapper makes the behavior explicit and works in both.
+const asyncHandler = (fn) =&gt; (req, res, next) =&gt; {
+  // Run the controller; Promise.resolve also handles a controller that is not async
+  // .catch(next) sends any error to next(err), and Express jumps to the error handler
+  Promise.resolve(fn(req, res, next)).catch(next);
+  // .catch(next) is short for .catch((err) =&gt; next(err)).
+};
+
+// Export so routes can wrap controllers: router.get("/", asyncHandler(getUsers))
+module.exports = asyncHandler;</pre
+        >
+      </div>
+
+      <!-- STEP 8: controllers/userController.js -->
+      <div
+        id="step-8"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 8</span
+          >
+          <b style="color: #111827">Controllers</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >controllers/userController.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Business logic only. No try-catch, no error responses. They just
+          <b>throw</b>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// User model and our custom error class
+const User = require("../models/User");
+const ApiError = require("../utils/ApiError");
+
+// NOTICE: there is no try-catch and no res.status(...).json({ success: false }) anywhere in this file.
+// Controllers only THROW errors. The global error handler decides how to respond.
+
+// POST /api/users -&gt; create a user
+// Can fail with: ValidationError (bad data) or duplicate key 11000 (email already used)
+const createUser = async (req, res) =&gt; {
+  // Pick only the fields we allow (never pass req.body straight in)
+  const { name, email, age } = req.body;
+  // If validation fails, create() rejects and asyncHandler sends the error to the handler
+  const user = await User.create({ name, email, age });
+  // 201 Created
+  res.status(201).json({ success: true, data: user });
+};
+
+// GET /api/users -&gt; list all users
+const getUsers = async (req, res) =&gt; {
+  // Fetch every user, newest first
+  const users = await User.find().sort({ createdAt: -1 });
+  // 200 OK with the list
+  res.status(200).json({ success: true, count: users.length, data: users });
+};
+
+// GET /api/users/:id -&gt; one user
+// Can fail with: CastError (id is not a valid ObjectId) or our own 404
+const getUserById = async (req, res) =&gt; {
+  // findById throws a CastError if the id is not a valid ObjectId, e.g. "abc"
+  const user = await User.findById(req.params.id);
+  // Valid id but no document: throw our own expected error
+  if (!user) throw new ApiError(404, "User not found");
+  // Found it
+  res.status(200).json({ success: true, data: user });
+};
+
+// DELETE /api/users/:id -&gt; remove a user
+const deleteUser = async (req, res) =&gt; {
+  // Delete and get back the deleted document (null if it did not exist)
+  const user = await User.findByIdAndDelete(req.params.id);
+  // Nothing was deleted
+  if (!user) throw new ApiError(404, "User not found");
+  // Deleted
+  res.status(200).json({ success: true, message: "User deleted" });
+};
+
+// GET /api/users/demo/sync-error -&gt; demonstrates a SYNCHRONOUS error (no async, no await)
+const syncErrorDemo = (req, res) =&gt; {
+  // Express catches errors thrown synchronously in a handler and sends them to the error handler
+  throw new ApiError(400, "This is a synchronous error");
+};
+
+// GET /api/users/demo/bug -&gt; demonstrates an UNEXPECTED bug (programmer error)
+const bugDemo = (req, res) =&gt; {
+  // Reading a property of undefined throws a TypeError; the handler turns it into a safe 500
+  const config = undefined;
+  // This line crashes on purpose
+  res.json({ value: config.value });
+};
+
+// Export all handlers
+module.exports = { createUser, getUsers, getUserById, deleteUser, syncErrorDemo, bugDemo };</pre
+        >
+      </div>
+
+      <!-- STEP 9: routes/userRoutes.js -->
+      <div
+        id="step-9"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 9</span
+          >
+          <b style="color: #111827">Routes</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >routes/userRoutes.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Maps URLs to controllers and wraps the async ones with
+          <code>asyncHandler</code>. Demo routes come before <code>/:id</code>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Express Router groups related routes in one file
+const { Router } = require("express");
+// Wrapper that forwards async errors to the error handler
+const asyncHandler = require("../utils/asyncHandler");
+// Controllers
+const {
+  createUser,
+  getUsers,
+  getUserById,
+  deleteUser,
+  syncErrorDemo,
+  bugDemo,
+} = require("../controllers/userController");
+
+// Create the router
+const router = Router();
+
+// Demo routes go BEFORE "/:id", otherwise "demo" would be treated as an id
+// Sync handlers need no wrapper: Express catches synchronous throws by itself
+router.get("/demo/sync-error", syncErrorDemo);
+router.get("/demo/bug", bugDemo);
+
+// Async handlers are wrapped so a rejected promise reaches the error handler
+router.post("/", asyncHandler(createUser));
+router.get("/", asyncHandler(getUsers));
+router.get("/:id", asyncHandler(getUserById));
+router.delete("/:id", asyncHandler(deleteUser));
+
+// Export to be mounted at /api/users
+module.exports = router;</pre
+        >
+      </div>
+
+      <!-- STEP 10: middleware/notFound.js -->
+      <div
+        id="step-10"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 10</span
+          >
+          <b style="color: #111827">404 middleware</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >middleware/notFound.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Runs only when no route matched. It creates an ApiError(404) and
+          passes it on, so a 404 has the same shape as every other error.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Our custom error class
+const ApiError = require("../utils/ApiError");
+
+// 404 MIDDLEWARE: registered after all routes, so it only runs when no route matched.
+// It does not send a response itself. It creates an error and passes it to the error handler,
+// so a 404 has exactly the same response shape as every other error.
+const notFound = (req, res, next) =&gt; {
+  // next(err) skips all normal middleware and jumps to the error handler
+  next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl}`));
+};
+
+// Export to be used in app.js
+module.exports = notFound;</pre
+        >
+      </div>
+
+      <!-- STEP 11: middleware/errorHandler.js -->
+      <div
+        id="step-11"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 11</span
+          >
+          <b style="color: #111827">Global error handler</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >middleware/errorHandler.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          The <b>one place</b> that turns any error into a response. It has 4
+          parameters, so Express knows it is an error handler.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Our custom error class
+const ApiError = require("../utils/ApiError");
+
+// GLOBAL ERROR HANDLER: the ONE place that turns any error into an HTTP response.
+// Express knows it is an error handler because it has FOUR parameters (err, req, res, next).
+// Keep all four, even if `next` is unused, or Express treats it as normal middleware.
+// It must be registered LAST in app.js.
+// eslint-disable-next-line no-unused-vars
+const errorHandler = (err, req, res, next) =&gt; {
+  // If part of the response was already sent we cannot send another; let Express close it
+  if (res.headersSent) return next(err);
+
+  // Defaults for an UNKNOWN error (a bug): 500 with a generic message
+  let statusCode = 500;
+  let message = "Internal server error";
+
+  // Case 1: errors we threw on purpose, e.g. throw new ApiError(404, "User not found")
+  if (err instanceof ApiError) {
+    statusCode = err.statusCode;
+    message = err.message;
+
+  // Case 2: Mongoose validation failed (required, minlength, match, min, max...)
+  } else if (err.name === "ValidationError") {
+    statusCode = 400;
+    // err.errors is an object of field errors; join their messages into one readable string
+    message = Object.values(err.errors).map((e) =&gt; e.message).join(", ");
+
+  // Case 3: MongoDB duplicate key (unique index), error code 11000
+  } else if (err.code === 11000) {
+    statusCode = 409;
+    // keyValue holds the duplicated field, e.g. { email: "a@b.com" }
+    const field = Object.keys(err.keyValue || {})[0] || "field";
+    message = `${field} already exists`;
+
+  // Case 4: invalid MongoDB ObjectId, e.g. GET /api/users/abc
+  } else if (err.name === "CastError") {
+    statusCode = 400;
+    message = `Invalid ${err.path}: ${err.value}`;
+
+  // Case 5: express.json() could not parse the request body
+  } else if (err.type === "entity.parse.failed") {
+    statusCode = 400;
+    message = "Malformed JSON in request body";
+  }
+
+  // Log only real server errors (5xx) with the stack trace, so bugs get fixed
+  if (statusCode &gt;= 500) console.error(err);
+
+  // ONE consistent response shape for every error in the app
+  res.status(statusCode).json({
+    // Easy flag for the client
+    success: false,
+    // Safe, human-readable message
+    message,
+    // Show the stack only in development and only for 500s (never leak internals in production)
+    ...(process.env.NODE_ENV === "development" &amp;&amp; statusCode &gt;= 500 &amp;&amp; { stack: err.stack }),
+  });
+};
+
+// Export to be used in app.js
+module.exports = errorHandler;</pre
+        >
+      </div>
+
+      <!-- STEP 12: app.js -->
+      <div
+        id="step-12"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 12</span
+          >
+          <b style="color: #111827">Wire everything together</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >app.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Order matters: JSON parser, then routes, then <code>notFound</code>,
+          then <code>errorHandler</code> last.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Express framework
+const express = require("express");
+// Routes and error middleware
+const userRoutes = require("./routes/userRoutes");
+const notFound = require("./middleware/notFound");
+const errorHandler = require("./middleware/errorHandler");
+
+// Create the application
+const app = express();
+
+// Hide "X-Powered-By: Express" (small information leak)
+app.disable("x-powered-by");
+
+// ORDER MATTERS: Express runs middleware top to bottom.
+// 1. Parse JSON bodies into req.body (bad JSON becomes an error for the handler)
+app.use(express.json({ limit: "10kb" }));
+
+app.get("/",(req,res)=&gt;{
+    res.status(200).json({
+        message:"global error handler running"
+    })
+})
+// 2. Routes
+app.use("/api/users", userRoutes);
+// 3. No route matched: create a 404 error (must be AFTER all routes)
+app.use(notFound);
+// 4. Global error handler (must be LAST, so it catches errors from everything above)
+app.use(errorHandler);
+
+// Export without listen(), so the app can be tested without opening a port
+module.exports = app;</pre
+        >
+      </div>
+
+      <!-- STEP 13: server.js -->
+      <div
+        id="step-13"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 13</span
+          >
+          <b style="color: #111827">Entry point</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >server.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Loads <code>.env</code>, adds the <code>uncaughtException</code> /
+          <code>unhandledRejection</code> safety nets, connects to MongoDB, then
+          starts listening.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Load variables from .env into process.env (must run before anything reads them)
+require("dotenv").config();
+// The Express app and the database connector
+const app = require("./app");
+const connectDB = require("./config/db");
+
+// Port from .env, default 5000
+const PORT = process.env.PORT || 5000;
+
+// SAFETY NET 1: an error thrown outside Express (e.g. a bug at startup) that nobody caught.
+// The process is now in an unknown state, so log it and exit. A process manager (PM2, Docker) restarts it.
+process.on("uncaughtException", (err) =&gt; {
+  console.error("UNCAUGHT EXCEPTION. Shutting down:", err);
+  process.exit(1);
+});
+
+// SAFETY NET 2: a promise rejected outside Express with no .catch() (e.g. a failed background job)
+process.on("unhandledRejection", (reason) =&gt; {
+  console.error("UNHANDLED REJECTION. Shutting down:", reason);
+  process.exit(1);
+});
+
+// Start: connect to the database first, then accept requests
+const start = async () =&gt; {
+  // If connectDB fails, the error is caught below
+  try {
+    // Wait for MongoDB
+    await connectDB();
+    // Begin listening for HTTP requests
+    app.listen(PORT, () =&gt; console.log(`Server running on http://localhost:${PORT}`));
+  } catch (error) {
+    // Could not start (e.g. DB down): print and exit with a failure code
+    console.error("Startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+// Run it
+start();</pre
+        >
+      </div>
+      <!-- FULL CODE END -->
+
+      <!-- LEVEL 1 -->
+      <h2
+        style="
+          color: #065f46;
+          border-bottom: 2px solid #10b981;
+          padding-bottom: 4px;
+        "
+      >
+        Level 1: Basics
+      </h2>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q1. What is global (centralized) error handling?
+        </p>
+        <p style="margin: 0">
+          All errors in the app go to one error-handling middleware. It decides
+          the status code and message and sends one consistent JSON response.
+          Controllers only throw errors and never format error responses
+          themselves.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q2. Why does a consistent error response matter?
+        </p>
+        <p style="margin: 0">
+          The frontend can handle every error the same way:
+          <code>if (!res.success) showToast(res.message)</code>. If each route
+          returned a different shape (<code>error</code>, <code>msg</code>,
+          <code>errors[]</code>), the client would need special code for every
+          endpoint.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q3. What is the difference between operational errors and programmer
+          errors?
+        </p>
+        <p style="margin: 0">
+          <b>Operational</b> errors are expected: user not found, invalid input,
+          duplicate email. We send a clear 4xx message. <b>Programmer</b> errors
+          are bugs, such as reading a property of undefined. We log them and
+          send a generic 500, so internal details are never shown to users.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q4. Why create a custom <code>ApiError</code> class?
+        </p>
+        <p style="margin: 0">
+          A normal <code>Error</code> has only a message.
+          <code>ApiError</code> adds a <code>statusCode</code>, so a controller
+          can write <code>throw new ApiError(404, "User not found")</code> in
+          one line. The handler checks <code>instanceof ApiError</code> to know
+          the error is expected and its message is safe to show.
+        </p>
+      </div>
+
+      <!-- LEVEL 2 -->
+      <h2
+        style="
+          color: #92400e;
+          border-bottom: 2px solid #f59e0b;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Level 2: How Express error middleware works (interview follow-up)
+      </h2>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q5. How does Express error-handling middleware work?
+        </p>
+        <ul style="margin: 0; padding-left: 20px">
+          <li>
+            It is a middleware with <b>four</b> parameters:
+            <code>(err, req, res, next)</code>. Express counts the parameters
+            (<code>fn.length</code>) to tell it apart from normal middleware.
+          </li>
+          <li>
+            When a handler throws, or calls <code>next(err)</code> with an
+            argument, Express <b>skips every normal middleware</b> after it and
+            runs the next error handler.
+          </li>
+          <li>
+            It must be registered <b>after all routes</b>, because Express only
+            passes errors forward, never backward.
+          </li>
+          <li>
+            <code>next()</code> with no argument means "continue".
+            <code>next(err)</code> means "jump to error handling". (<code
+              >next("route")</code
+            >
+            is a special case that skips to the next route.)
+          </li>
+        </ul>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q6. Why should we avoid a try-catch with duplicated error-response
+          logic in every controller?
+        </p>
+        <ul style="margin: 0 0 8px; padding-left: 20px">
+          <li>
+            <b>Duplication (DRY):</b> the same
+            <code>res.status(500).json({...})</code> gets copied into dozens of
+            controllers.
+          </li>
+          <li>
+            <b>Inconsistency:</b> one developer writes <code>{ error }</code>,
+            another <code>{ msg }</code>, another forgets <code>success</code>.
+            The API shape drifts.
+          </li>
+          <li>
+            <b>Hard to change:</b> adding logging or hiding stack traces in
+            production means editing every file.
+          </li>
+          <li>
+            <b>Wrong status codes:</b> a catch-all <code>catch</code> often
+            sends 500 for everything, including validation errors that should be
+            400.
+          </li>
+          <li>
+            <b>Noise:</b> controllers become half error handling, and the
+            business logic is hard to read.
+          </li>
+        </ul>
+        <p style="margin: 0 0 6px">Compare the two approaches:</p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+          "
+        >
+// ❌ Repeated in every controller
+const getUser = async (req, res) =&gt; {
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
+    res.json({ success: true, data: user });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message }); // leaks internals, wrong status
+  }
+};
+
+// ✅ Controller only throws; errorHandler formats the response
+const getUser = async (req, res) =&gt; {
+  const user = await User.findById(req.params.id);
+  if (!user) throw new ApiError(404, "User not found");
+  res.json({ success: true, data: user });
+};</pre
+        >
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q7. How are synchronous errors handled?
+        </p>
+        <p style="margin: 0">
+          Express runs every handler inside its own try-catch. If a handler
+          throws synchronously, Express catches it and calls
+          <code>next(err)</code> itself. No wrapper is needed. Try
+          <code>GET /api/users/demo/sync-error</code>.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q8. How are asynchronous errors handled? What does
+          <code>asyncHandler</code> do?
+        </p>
+        <p style="margin: 0 0 6px">
+          An <code>async</code> function never throws directly. It returns a
+          rejected promise. Express 4 ignores that promise, so the request hangs
+          and Node prints "UnhandledPromiseRejection".
+          <code>asyncHandler</code> adds <code>.catch(next)</code> to the
+          promise, so the error reaches the error handler:
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+          "
+        >
+const asyncHandler = (fn) =&gt; (req, res, next) =&gt;
+  Promise.resolve(fn(req, res, next)).catch(next);</pre
+        >
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q9. How is a 404 for an invalid route handled?
+        </p>
+        <p style="margin: 0">
+          The <code>notFound</code> middleware is registered after all routes.
+          Express only reaches it when no route sent a response. It doesn't
+          respond itself. It calls <code>next(new ApiError(404, ...))</code>, so
+          a 404 has the same shape as every other error.
+        </p>
+      </div>
+
+      <!-- LEVEL 3 -->
+      <h2
+        style="
+          color: #9a3412;
+          border-bottom: 2px solid #f97316;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Level 3: MongoDB and Mongoose errors
+      </h2>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q10. How do you handle a Mongoose ValidationError?
+        </p>
+        <p style="margin: 0">
+          When schema rules (<code>required</code>, <code>minlength</code>,
+          <code>match</code>, <code>min</code>) fail, Mongoose throws an error
+          with <code>name === "ValidationError"</code> and an
+          <code>errors</code> object with one entry per field. We return 400 and
+          join the field messages: "Name must be at least 2 characters, Email is
+          not valid".
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q11. How do you handle a duplicate key error? Why is it not a
+          ValidationError?
+        </p>
+        <p style="margin: 0">
+          <code>unique: true</code> is <b>not</b> a Mongoose validator. It only
+          creates a unique index in MongoDB. The check happens inside the
+          database, which returns error <code>code 11000</code> with
+          <code>keyValue</code> such as <code>{ email: "a@b.com" }</code>. We
+          return <b>409 Conflict</b> with "email already exists".
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q12. What is a CastError?
+        </p>
+        <p style="margin: 0">
+          <code>User.findById("abc")</code> fails because "abc" is not a valid
+          ObjectId. Mongoose throws a <code>CastError</code>. Without handling
+          it would become a 500, but it is really bad input, so we return 400
+          "Invalid _id: abc".
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q13. Why check <code>err.name</code> and <code>err.code</code> instead
+          of the message text?
+        </p>
+        <p style="margin: 0">
+          Messages change between library versions and languages.
+          <code>name</code> and <code>code</code> are stable identifiers.
+          Matching on message text breaks without warning after an upgrade.
+        </p>
+      </div>
+
+      <!-- LEVEL 4 -->
+      <h2
+        style="
+          color: #991b1b;
+          border-bottom: 2px solid #ef4444;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Level 4: Tricky interview questions
+      </h2>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q14. You wrote the error handler with 3 parameters
+          <code>(err, req, res)</code>. What happens?
+        </p>
+        <p style="margin: 0">
+          Express treats it as normal middleware, because it decides from the
+          parameter count. It is skipped for errors, and Express's default
+          handler sends an HTML error page. Always keep all 4 parameters, even
+          if <code>next</code> is unused.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q15. You put <code>app.use(errorHandler)</code> before the routes.
+          What happens?
+        </p>
+        <p style="margin: 0">
+          Errors from the routes are never caught by it. Express only passes
+          errors forward to handlers registered later. Order must be: body
+          parser, routes, <code>notFound</code>, <code>errorHandler</code>.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q16. In Express 5, is <code>asyncHandler</code> still needed?
+        </p>
+        <p style="margin: 0">
+          No. Express 5 catches rejected promises from route handlers and calls
+          <code>next(err)</code> for you. This project uses Express 5 but keeps
+          the wrapper, so the flow is explicit and the same code works on
+          Express 4, which many existing projects still use. Interviewers often
+          ask this to check that you know the version difference.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q17. An error is thrown inside <code>setTimeout</code> or a callback
+          in a route. Does the error handler catch it?
+        </p>
+        <p style="margin: 0 0 6px">
+          No. The callback runs later, outside Express's try-catch and outside
+          the promise. The error becomes an <code>uncaughtException</code>,
+          which crashes the process. Pass it to <code>next</code> yourself, or
+          use the promise version of the API:
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+          "
+        >
+setTimeout(() =&gt; {
+  try { doWork(); } catch (err) { next(err); }   // forward it manually
+}, 1000);</pre
+        >
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q18. What are <code>uncaughtException</code> and
+          <code>unhandledRejection</code>, and why exit the process?
+        </p>
+        <p style="margin: 0">
+          They are Node process events for errors that escaped everything,
+          including Express. After such an error the app may be in a broken
+          state, for example half-finished writes or leaked connections. The
+          safe move is to log and <code>process.exit(1)</code>, and let PM2,
+          Docker or Kubernetes restart a clean process. Keeping it running can
+          hide serious bugs.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q19. Why send "Internal server error" instead of
+          <code>err.message</code> for 500s?
+        </p>
+        <p style="margin: 0">
+          Bug messages can reveal file paths, query details, library versions or
+          database names. Attackers use that information. We log the full error
+          for developers and show the stack only when
+          <code>NODE_ENV=development</code>. The client gets a generic message.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q20. What does <code>if (res.headersSent) return next(err)</code> do?
+        </p>
+        <p style="margin: 0">
+          If the error happens after the response has started, for example
+          halfway through streaming a file, we cannot send a new status or JSON.
+          Calling <code>res.json</code> again would throw "Cannot set headers
+          after they are sent". Passing it to Express's default handler closes
+          the connection safely.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q21. <code>User.findByIdAndUpdate</code> saves an age of 10 even
+          though the schema has <code>min: 18</code>. Why?
+        </p>
+        <p style="margin: 0">
+          Mongoose runs validators on <code>save()</code> and
+          <code>create()</code>, but <b>not</b> on update queries by default.
+          Pass <code>{ runValidators: true, new: true }</code> so the update is
+          validated and the ValidationError reaches the handler.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q22. Two users register the same email at the same moment. Does a
+          "check then create" in the controller prevent duplicates?
+        </p>
+        <p style="margin: 0">
+          No. Both requests can run <code>findOne</code>, see no user, and then
+          both call <code>create</code>. Only the database unique index is
+          reliable. That is why the handler must handle code 11000 even if the
+          controller checks first.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q23. <code>unique: true</code> was added but duplicates are still
+          saved. Why?
+        </p>
+        <p style="margin: 0">
+          The unique index is built when the model first connects. If duplicate
+          data already exists in the collection, index creation fails without
+          stopping the app, so nothing is enforced. Remove the duplicates, then
+          rebuild indexes with <code>User.syncIndexes()</code>.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q24. Is a try-catch inside a controller ever correct?
+        </p>
+        <p style="margin: 0">
+          Yes, when you want to <b>do something</b> with the error, not just
+          format it. Examples: retry a call to a payment API, roll back a
+          transaction, or turn a third-party error into an
+          <code>ApiError</code> with a better message. Then rethrow or call
+          <code>next(err)</code>, so the response still comes from the global
+          handler.
+        </p>
+      </div>
+
+      <!-- DEMO -->
+      <div
+        style="
+          background: #ecfdf5;
+          border-left: 5px solid #10b981;
+          padding: 16px;
+          border-radius: 6px;
+          margin-top: 32px;
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #065f46">
+          Demo for the interviewer (Postman or curl)
+        </h2>
+        <table
+          style="
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: #fff;
+          "
+        >
+          <tr style="background: #f9fafb">
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Request
+            </th>
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Expected
+            </th>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>POST /api/users</code>
+              <code>{"name":"Sai","email":"sai@test.com","age":25}</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">201 created</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Same request again
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              409 email already exists
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>POST /api/users</code>
+              <code>{"name":"S","email":"bad","age":10}</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              400 validation messages
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>GET /api/users/507f1f77bcf86cd799439011</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              404 User not found
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>GET /api/users/abc</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              400 Invalid _id: abc
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>GET /api/users/demo/sync-error</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              400 synchronous error
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>GET /api/users/demo/bug</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              500 Internal server error
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              <code>GET /api/anything</code>
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              404 Route not found
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

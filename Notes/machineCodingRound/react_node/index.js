@@ -9,13 +9,17 @@ const DONE_KEY = "nodeTaskDone";
 const done = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
 
 const esc = (s) =>
-  String(s).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  })[c]);
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c],
+  );
 
 const priorityClass = (p) =>
   p === "Very high" ? "danger" : p === "High" ? "warning" : "secondary";
@@ -127,6 +131,9 @@ function renderTask(t) {
   if (t.code) {
     html += `<h5>${esc(t.code.label)}</h5><pre class="code-block"><code>${esc(t.code.text)}</code></pre>`;
   }
+  if (t.url) {
+    html += `<p><a class="btn btn-primary" href="${esc(t.url)}" target="_blank" rel="noopener">Open ${esc(t.title)} solution →</a></p>`;
+  }
   if (t.followUp) {
     html += `<div class="alert alert-warning"><strong>Interview follow-up:</strong> ${esc(t.followUp)}</div>`;
   }
@@ -152,10 +159,7 @@ function renderGuide(g) {
   let html = `<h2 class="content-title">${esc(g.title)}</h2>`;
   if (g.steps) {
     html += `<ol class="steps">${g.steps
-      .map(
-        ([h, d]) =>
-          `<li><strong>${esc(h)}</strong><br />${esc(d)}</li>`,
-      )
+      .map(([h, d]) => `<li><strong>${esc(h)}</strong><br />${esc(d)}</li>`)
       .join("")}</ol>`;
   }
   if (g.list) html += list(g.list);
@@ -182,7 +186,9 @@ function route() {
 
   if (t) renderTask(t);
   else if (g) renderGuide(g);
-  else content.innerHTML = '<p class="text-muted">Select a task from the list.</p>';
+  else
+    content.innerHTML =
+      '<p class="text-muted">Select a task from the list.</p>';
 
   highlightActive();
   window.scrollTo({ top: 0 });
@@ -193,7 +199,8 @@ function updateProgress() {
   const total = tasks.length;
   const count = tasks.filter((t) => done.has(t.id)).length;
   const pct = total ? Math.round((count / total) * 100) : 0;
-  document.getElementById("progressText").textContent = `${count}/${total} completed`;
+  document.getElementById("progressText").textContent =
+    `${count}/${total} completed`;
   document.getElementById("progressBar").style.width = `${pct}%`;
 }
 
