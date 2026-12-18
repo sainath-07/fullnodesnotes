@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- Source view of middleware/rateLimiter.js, styled like index.html. Open this file directly in a browser. -->
+<!-- Interview prep sheet: Rate Limiting in Node + Express + MongoDB. Open this file directly in a browser. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>rateLimiter.js</title>
+    <title>Rate Limiting - Interview Q&amp;A</title>
   </head>
   <body
     style="
@@ -20,24 +20,135 @@
   >
     <div style="max-width: 880px; margin: 0 auto; padding: 24px">
       <!-- HEADER -->
-      <h1 style="margin: 0 0 4px; color: #111827">rateLimiter.js</h1>
+      <h1 style="margin: 0 0 4px; color: #111827">
+        Rate Limiting: Interview Q&amp;A
+      </h1>
       <p style="margin: 0 0 24px; color: #6b7280">
-        File: <code>rate-limiting/middleware/rateLimiter.js</code>. A middleware
-        factory that allows <code>max</code> requests per IP in each
-        <code>windowMs</code> window and answers HTTP 429 after that.
+        Task: allow max 5 login attempts per IP per minute. Reject the rest with
+        HTTP 429. Questions go step by step, from basic to tricky.
       </p>
 
-      <!-- USAGE -->
+      <!-- STEP 0: PROJECT STRUCTURE -->
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin-bottom: 20px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #111827">
+          Folder structure
+        </h2>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+rate-limiting/
+├── config/
+│   └── db.js                    # mongoose.connect
+├── controllers/
+│   └── authController.js        # register, login
+├── middleware/
+│   ├── rateLimiter.js           # ★ the rate limiter (main task)
+│   └── errorHandler.js          # notFound + central error handler
+├── models/
+│   └── User.js                  # schema, bcrypt hash, comparePassword
+├── routes/
+│   └── authRoutes.js            # POST /login uses loginLimiter
+├── utils/
+│   └── ApiError.js              # custom error with statusCode
+├── node_modules/                # installed packages (not committed)
+├── .env                         # real secrets (not committed)
+├── .env.example                 # template for .env
+├── .gitignore                   # node_modules, .env
+├── app.js                       # express app + middleware order
+├── server.js                    # entry point: .env, DB, listen
+├── index.html                   # this interview sheet
+├── rateLimiter.html             # extra page about the limiter
+├── package.json
+└── package-lock.json</pre
+        >
+        <p style="margin: 10px 0 0; font-size: 14px; color: #4b5563">
+          Layers: <b>routes</b> choose which middleware and controller run,
+          <b>middleware</b> holds the limiter and error handling,
+          <b>controllers</b> hold business logic, <b>models</b> talk to MongoDB,
+          and <b>utils</b> holds small helpers.
+        </p>
+      </div>
+
+      <!-- STEP 1: FLOW -->
       <div
         style="
           background: #eff6ff;
           border-left: 5px solid #2563eb;
           padding: 16px;
           border-radius: 6px;
-          margin-bottom: 20px;
+          margin-bottom: 28px;
         "
       >
-        <h2 style="margin: 0 0 8px; font-size: 18px; color: #1e40af">Usage</h2>
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #1e40af">
+          Request flow (explain this first in the interview)
+        </h2>
+        <ol style="margin: 0; padding-left: 20px">
+          <li>
+            Client sends <code>POST /api/auth/login</code> with email and
+            password.
+          </li>
+          <li>
+            <code>express.json()</code> parses the body into
+            <code>req.body</code>.
+          </li>
+          <li>
+            The router runs <code>loginLimiter</code> before the controller.
+          </li>
+          <li>
+            The limiter reads <code>req.ip</code> and looks it up in a
+            <code>Map</code>.
+          </li>
+          <li>
+            No entry, or the window expired: it creates
+            <code>{ count: 0, resetTime: now + 60s }</code>.
+          </li>
+          <li>
+            It adds 1 to count. If count is more than 5, it sets
+            <code>Retry-After</code> and calls
+            <code>next(new ApiError(429))</code>.
+          </li>
+          <li>
+            Otherwise it calls <code>next()</code> and the
+            <code>login</code> controller checks the password with bcrypt.
+          </li>
+          <li>
+            The central <code>errorHandler</code> sends every error as
+            <code>{ success: false, message }</code>.
+          </li>
+        </ol>
+      </div>
+
+      <!-- STEP 2: KEY CODE -->
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin-bottom: 28px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #111827">
+          Core logic to write on a whiteboard
+        </h2>
         <pre
           style="
             margin: 0;
@@ -49,34 +160,639 @@
             font-size: 13px;
           "
         >
-const rateLimiter = require("../middleware/rateLimiter");
-const loginLimiter = rateLimiter({ windowMs: 60 * 1000, max: 5 });
-router.post("/login", loginLimiter, login);</pre
+const rateLimiter = ({ windowMs, max }) =&gt; {
+  const hits = new Map();                       // ip -&gt; { count, resetTime }
+  return (req, res, next) =&gt; {
+    const now = Date.now();
+    let entry = hits.get(req.ip);
+    if (!entry || entry.resetTime &lt;= now) {     // new client or window over
+      entry = { count: 0, resetTime: now + windowMs };
+      hits.set(req.ip, entry);
+    }
+    entry.count++;
+    if (entry.count &gt; max) {
+      res.set("Retry-After", Math.ceil((entry.resetTime - now) / 1000));
+      return next(new ApiError(429, "Too many login attempts"));
+    }
+    next();
+  };
+};
+
+router.post("/login", rateLimiter({ windowMs: 60000, max: 5 }), login);</pre
         >
       </div>
 
-      <!-- FULL CODE -->
+      <!-- FULL CODE START -->
+      <h2
+        style="
+          color: #1e3a8a;
+          border-bottom: 2px solid #3b82f6;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Full code, step by step
+      </h2>
+      <p style="margin: 0 0 12px; color: #4b5563">
+        Build the files in this order. Each step uses only files from earlier
+        steps.
+      </p>
+
       <div
         style="
           background: #fff;
           border-radius: 8px;
           padding: 16px;
-          margin-bottom: 20px;
+          margin: 12px 0;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         "
       >
-        <h2 style="margin: 0 0 8px; font-size: 18px; color: #111827">
-          Full code
-        </h2>
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">Steps</p>
+        <ol style="margin: 0; padding-left: 22px; columns: 2; column-gap: 32px">
+          <li>
+            <a href="#rl-step-1" style="color: #2563eb; text-decoration: none"
+              >Project setup</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(package.json)</span>
+          </li>
+          <li>
+            <a href="#rl-step-2" style="color: #2563eb; text-decoration: none"
+              >Environment variables</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(.env.example)</span>
+          </li>
+          <li>
+            <a href="#rl-step-3" style="color: #2563eb; text-decoration: none"
+              >Files git must ignore</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(.gitignore)</span>
+          </li>
+          <li>
+            <a href="#rl-step-4" style="color: #2563eb; text-decoration: none"
+              >Database connection</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(config/db.js)</span>
+          </li>
+          <li>
+            <a href="#rl-step-5" style="color: #2563eb; text-decoration: none"
+              >Custom error class</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(utils/ApiError.js)</span
+            >
+          </li>
+          <li>
+            <a href="#rl-step-6" style="color: #2563eb; text-decoration: none"
+              >User model</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(models/User.js)</span
+            >
+          </li>
+          <li>
+            <a href="#rl-step-7" style="color: #2563eb; text-decoration: none"
+              >Rate limiter (main task)</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(middleware/rateLimiter.js)</span
+            >
+          </li>
+          <li>
+            <a href="#rl-step-8" style="color: #2563eb; text-decoration: none"
+              >404 and central error handler</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(middleware/errorHandler.js)</span
+            >
+          </li>
+          <li>
+            <a href="#rl-step-9" style="color: #2563eb; text-decoration: none"
+              >Auth controller</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(controllers/authController.js)</span
+            >
+          </li>
+          <li>
+            <a href="#rl-step-10" style="color: #2563eb; text-decoration: none"
+              >Routes</a
+            >
+            <span style="color: #6b7280; font-size: 13px"
+              >(routes/authRoutes.js)</span
+            >
+          </li>
+          <li>
+            <a href="#rl-step-11" style="color: #2563eb; text-decoration: none"
+              >Wire everything together</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(app.js)</span>
+          </li>
+          <li>
+            <a href="#rl-step-12" style="color: #2563eb; text-decoration: none"
+              >Entry point</a
+            >
+            <span style="color: #6b7280; font-size: 13px">(server.js)</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- STEP 1: package.json -->
+      <div
+        id="rl-step-1"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 1</span
+          >
+          <b style="color: #111827">Project setup</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >package.json</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Scripts and dependencies. Run <code>npm init -y</code> then
+          <code>npm install express mongoose dotenv jsonwebtoken bcryptjs</code
+          >.
+        </p>
         <pre
           style="
             margin: 0;
             background: #111827;
             color: #e5e7eb;
-            padding: 12px;
+            padding: 14px;
             border-radius: 6px;
             overflow: auto;
             font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+{
+  "name": "rate-limiting",
+  "version": "1.0.0",
+  "description": "Rate limiting login attempts: 5 per minute per IP, then HTTP 429 (Express + MongoDB + Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": "&gt;=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6"
+  }
+}</pre
+        >
+      </div>
+
+      <!-- STEP 2: .env.example -->
+      <div
+        id="rl-step-2"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 2</span
+          >
+          <b style="color: #111827">Environment variables</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >.env.example</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Copy to <code>.env</code> and set real values. <code>.env</code> holds
+          secrets and is never committed.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/rate_limiting
+JWT_SECRET=change_me_to_a_long_random_string
+JWT_EXPIRES_IN=1d</pre
+        >
+      </div>
+
+      <!-- STEP 3: .gitignore -->
+      <div
+        id="rl-step-3"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 3</span
+          >
+          <b style="color: #111827">Files git must ignore</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >.gitignore</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Keeps <code>node_modules</code> and <code>.env</code> out of the
+          repository.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+node_modules
+.env</pre
+        >
+      </div>
+
+      <!-- STEP 4: config/db.js -->
+      <div
+        id="rl-step-4"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 4</span
+          >
+          <b style="color: #111827">Database connection</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >config/db.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Connects Mongoose to MongoDB. Called once from <code>server.js</code>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Mongoose is the MongoDB library (ODM) we use
+const mongoose = require("mongoose");
+
+// Connect to MongoDB; server.js calls this once at startup
+const connectDB = async () =&gt; {
+  // Read the connection string from the environment (never hard-code it)
+  const uri = process.env.MONGO_URI;
+  // Fail early with a clear message if it is missing
+  if (!uri) throw new Error("MONGO_URI is not set in .env");
+  // Open the connection
+  await mongoose.connect(uri);
+  // Confirm in the console
+  console.log("MongoDB connected");
+};
+
+// Export so server.js can use it
+module.exports = connectDB;</pre
+        >
+      </div>
+
+      <!-- STEP 5: utils/ApiError.js -->
+      <div
+        id="rl-step-5"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 5</span
+          >
+          <b style="color: #111827">Custom error class</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >utils/ApiError.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Used for expected errors such as 400, 401 and the 429 from the
+          limiter.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// A custom error for problems we EXPECT (bad input, wrong password, too many requests).
+// Anything that is not an ApiError is treated as a bug and becomes HTTP 500.
+class ApiError extends Error {
+  // statusCode: HTTP status, message: safe text for the client
+  constructor(statusCode, message) {
+    // Call the built-in Error constructor so `message` and `stack` work normally
+    super(message);
+    // Name shows up in logs, which makes debugging easier
+    this.name = "ApiError";
+    // HTTP status the error handler will send (e.g. 400, 401, 429)
+    this.statusCode = statusCode;
+  }
+}
+
+// Export so other files can `throw new ApiError(429, "Too many requests")`
+module.exports = ApiError;</pre
+        >
+      </div>
+
+      <!-- STEP 6: models/User.js -->
+      <div
+        id="rl-step-6"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 6</span
+          >
+          <b style="color: #111827">User model</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >models/User.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Hashes the password before saving and provides
+          <code>comparePassword</code>. Password is hidden with
+          <code>select: false</code>.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Mongoose defines the shape of documents in the "users" collection
+const mongoose = require("mongoose");
+// bcryptjs hashes passwords (never store plain text)
+const bcrypt = require("bcryptjs");
+
+// Schema = the rules for a user document
+const userSchema = new mongoose.Schema(
+  {
+    // User's email: unique, lowercased and trimmed so "A@x.com " equals "a@x.com"
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    // Password hash; select:false hides it from normal queries so it cannot leak by accident
+    password: { type: String, required: true, minlength: 6, select: false },
+  },
+  // timestamps adds createdAt and updatedAt automatically
+  { timestamps: true }
+);
+
+// Runs before every save: hash the password if it is new or changed.
+// Use a regular function (not arrow) so `this` is the document being saved.
+userSchema.pre("save", async function () {
+  // Skip when the password did not change (e.g. updating other fields)
+  if (!this.isModified("password")) return;
+  // 10 salt rounds is a common balance between speed and security
+  this.password = await bcrypt.hash(this.password, 10);
+});
+
+// Instance method: compare a typed password with the stored hash
+userSchema.methods.comparePassword = function (plainPassword) {
+  // bcrypt.compare hashes the typed value with the same salt and checks equality
+  return bcrypt.compare(plainPassword, this.password);
+};
+
+// Export the model (Mongoose creates the "users" collection from "User")
+module.exports = mongoose.model("User", userSchema);</pre
+        >
+      </div>
+
+      <!-- STEP 7: middleware/rateLimiter.js -->
+      <div
+        id="rl-step-7"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 7</span
+          >
+          <b style="color: #111827">Rate limiter (main task)</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >middleware/rateLimiter.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          A factory that returns a middleware. Counts requests per IP in a Map
+          and answers 429 with <code>Retry-After</code> after the limit.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
           "
         >
 // Our expected-error class, so the error handler formats the 429 like every other error
@@ -149,7 +865,465 @@ module.exports = rateLimiter;</pre
         >
       </div>
 
-      <!-- STEP BY STEP -->
+      <!-- STEP 8: middleware/errorHandler.js -->
+      <div
+        id="rl-step-8"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 8</span
+          >
+          <b style="color: #111827">404 and central error handler</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >middleware/errorHandler.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Turns every error, including the limiter's 429, into
+          <code>{ success: false, message }</code>. Registered last.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Our expected-error class
+const ApiError = require("../utils/ApiError");
+
+// MIDDLEWARE: 404 handler. Placed after all routes, so it only runs if nothing matched.
+const notFound = (req, _res, next) =&gt; {
+  // Turn "no route matched" into a normal error; the error handler will format it
+  next(new ApiError(404, `Route not found: ${req.method} ${req.originalUrl}`));
+};
+
+// MIDDLEWARE: central error handler.
+// Express recognises an error handler by its FOUR parameters (err, req, res, next).
+// It must be registered LAST.
+// eslint-disable-next-line no-unused-vars
+const errorHandler = (err, req, res, next) =&gt; {
+  // Expected errors (ApiError) keep their status; duplicate email = 409; anything else is a bug = 500
+  let statusCode = 500;
+  let message = "Internal server error";
+
+  // Case 1: an error we threw on purpose
+  if (err instanceof ApiError) {
+    statusCode = err.statusCode;
+    message = err.message;
+  // Case 2: MongoDB duplicate key (unique email), error code 11000
+  } else if (err.code === 11000) {
+    statusCode = 409;
+    message = "Email already registered";
+  // Case 3: express.json() could not parse the body
+  } else if (err.type === "entity.parse.failed") {
+    statusCode = 400;
+    message = "Malformed JSON in request body";
+  }
+
+  // Log only unexpected server errors; never send their details to the client
+  if (statusCode &gt;= 500) console.error(err);
+
+  // Same JSON shape for every error so clients handle errors in one place
+  res.status(statusCode).json({ success: false, message });
+};
+
+// Export both
+module.exports = { notFound, errorHandler };</pre
+        >
+      </div>
+
+      <!-- STEP 9: controllers/authController.js -->
+      <div
+        id="rl-step-9"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 9</span
+          >
+          <b style="color: #111827">Auth controller</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >controllers/authController.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          <code>register</code> and <code>login</code>. By the time
+          <code>login</code> runs, the limiter has already let the request
+          through.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// JWT creates the token the client sends on later requests
+const jwt = require("jsonwebtoken");
+// User model and our error class
+const User = require("../models/User");
+const ApiError = require("../utils/ApiError");
+
+// Helper: create a signed token that stores the user id
+const createToken = (userId) =&gt;
+  jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || "1d" });
+
+// POST /api/auth/register
+const register = async (req, res, next) =&gt; {
+  try {
+    // Read email and password from the JSON body
+    const { email, password } = req.body;
+    // Both are required, and must be strings (blocks NoSQL injection like {"$gt": ""})
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+      return next(new ApiError(400, "Email and password are required"));
+    }
+    // Save the user; the pre-save hook hashes the password
+    const user = await User.create({ email, password });
+    // 201 Created; send only safe fields, never the password
+    res.status(201).json({ success: true, data: { id: user._id, email: user.email } });
+  } catch (error) {
+    // Validation or duplicate-email errors go to the error handler
+    next(error);
+  }
+};
+
+// POST /api/auth/login  (the rate limiter already ran before this function)
+const login = async (req, res, next) =&gt; {
+  try {
+    // Read email and password from the JSON body
+    const { email, password } = req.body;
+    // Both are required, and must be strings (blocks NoSQL injection)
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+      return next(new ApiError(400, "Email and password are required"));
+    }
+    // password is select:false, so ask for it explicitly with +password
+    const user = await User.findOne({ email: email.toLowerCase().trim() }).select("+password");
+    // Same message for "no user" and "wrong password" so attackers cannot discover valid emails
+    if (!user || !(await user.comparePassword(password))) {
+      return next(new ApiError(401, "Invalid email or password"));
+    }
+    // Credentials are correct: issue a token
+    res.status(200).json({ success: true, token: createToken(user._id) });
+  } catch (error) {
+    // Unexpected errors go to the error handler
+    next(error);
+  }
+};
+
+// Export both handlers
+module.exports = { register, login };</pre
+        >
+      </div>
+
+      <!-- STEP 10: routes/authRoutes.js -->
+      <div
+        id="rl-step-10"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 10</span
+          >
+          <b style="color: #111827">Routes</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >routes/authRoutes.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          The limiter sits before <code>login</code>:
+          <code>router.post("/login", loginLimiter, login)</code>. Register is
+          not limited.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Express Router groups related routes in one file
+const { Router } = require("express");
+// Our custom rate limiter factory and the controllers
+const rateLimiter = require("../middleware/rateLimiter");
+const { register, login } = require("../controllers/authController");
+
+// Create the router
+const router = Router();
+
+// Login limiter: max 5 attempts per IP per 1 minute (stops brute-force password guessing)
+const loginLimiter = rateLimiter({ windowMs: 60 * 1000, max: 5 });
+
+// Register is not limited in this task
+router.post("/register", register);
+// Middleware order reads left to right: limiter FIRST, then the controller.
+// Blocked clients never reach the database or bcrypt, which saves resources.
+router.post("/login", loginLimiter, login);
+
+// Export to be mounted at /api/auth
+module.exports = router;</pre
+        >
+      </div>
+
+      <!-- STEP 11: app.js -->
+      <div
+        id="rl-step-11"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 11</span
+          >
+          <b style="color: #111827">Wire everything together</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >app.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Order matters: JSON parser, routes, notFound, errorHandler last.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Express framework
+const express = require("express");
+// Our routes and error middleware
+const authRoutes = require("./routes/authRoutes");
+const { notFound, errorHandler } = require("./middleware/errorHandler");
+
+// Create the application
+const app = express();
+
+// Hide "X-Powered-By: Express" (small information leak)
+app.disable("x-powered-by");
+// If deployed behind Nginx or a load balancer, uncomment so req.ip is the real client IP:
+// app.set("trust proxy", 1);
+
+// ORDER MATTERS: Express runs middleware top to bottom.
+// 1. Parse JSON bodies into req.body; the size limit blocks huge payloads
+app.use(express.json({ limit: "10kb" }));
+// 2. Our routes
+app.use("/api/auth", authRoutes);
+// 3. Nothing matched: create a 404 error
+app.use(notFound);
+// 4. Error handler MUST be last so it catches errors from everything above
+app.use(errorHandler);
+
+// Export without listen(), so the app can be tested without opening a port
+module.exports = app;</pre
+        >
+      </div>
+
+      <!-- STEP 12: server.js -->
+      <div
+        id="rl-step-12"
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 16px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 4px">
+          <span
+            style="
+              display: inline-block;
+              background: #2563eb;
+              color: #fff;
+              border-radius: 999px;
+              padding: 0 10px;
+              font-size: 13px;
+              font-weight: bold;
+              margin-right: 8px;
+            "
+            >Step 12</span
+          >
+          <b style="color: #111827">Entry point</b>
+          <code
+            style="
+              margin-left: 8px;
+              background: #eef2ff;
+              color: #3730a3;
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 13px;
+            "
+            >server.js</code
+          >
+        </p>
+        <p style="margin: 0 0 10px; color: #4b5563; font-size: 14px">
+          Loads <code>.env</code>, connects to MongoDB, then starts listening.
+        </p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 14px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            font-family: Consolas, Menlo, monospace;
+          "
+        >
+// Load variables from .env into process.env (must run before anything reads them)
+require("dotenv").config();
+// The Express app and the database connector
+const app = require("./app");
+const connectDB = require("./config/db");
+
+// Port from .env, default 5000
+const PORT = process.env.PORT || 5000;
+
+// Start: connect to the database first, then accept requests
+const start = async () =&gt; {
+  try {
+    // Wait for MongoDB
+    await connectDB();
+    // Begin listening for HTTP requests
+    app.listen(PORT, () =&gt; console.log(`Server running on http://localhost:${PORT}`));
+  } catch (error) {
+    // Could not start (e.g. DB down): print and exit with failure code
+    console.error("Startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+// Run it
+start();</pre
+        >
+      </div>
+
+      <!-- FULL CODE END -->
+
+      <!-- LEVEL 1 -->
       <h2
         style="
           color: #065f46;
@@ -157,8 +1331,9 @@ module.exports = rateLimiter;</pre
           padding-bottom: 4px;
         "
       >
-        How it works
+        Level 1: Basics
       </h2>
+
       <div
         style="
           background: #fff;
@@ -169,89 +1344,644 @@ module.exports = rateLimiter;</pre
         "
       >
         <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
-          1. Factory and closure
+          Q1. What is rate limiting?
         </p>
         <p style="margin: 0">
-          The outer function takes <code>windowMs</code> and
-          <code>max</code> and creates a private <code>hits</code> Map. The
-          returned middleware keeps access to that Map, so each route gets its
-          own counters.
-        </p>
-      </div>
-      <div
-        style="
-          background: #fff;
-          border-radius: 8px;
-          padding: 16px;
-          margin: 12px 0;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        "
-      >
-        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
-          2. Fixed window counter
-        </p>
-        <p style="margin: 0">
-          Each IP maps to <code>{ count, resetTime }</code>. A new IP or an
-          expired window starts a fresh entry. Every request adds 1 to
-          <code>count</code>.
-        </p>
-      </div>
-      <div
-        style="
-          background: #fff;
-          border-radius: 8px;
-          padding: 16px;
-          margin: 12px 0;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        "
-      >
-        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
-          3. Headers and 429
-        </p>
-        <p style="margin: 0">
-          Every response carries <code>X-RateLimit-Limit</code> and
-          <code>X-RateLimit-Remaining</code>. When <code>count</code> is above
-          <code>max</code>, the middleware sets <code>Retry-After</code> and
-          passes an <code>ApiError(429)</code> to the central error handler.
-        </p>
-      </div>
-      <div
-        style="
-          background: #fff;
-          border-radius: 8px;
-          padding: 16px;
-          margin: 12px 0;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        "
-      >
-        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
-          4. Cleanup
-        </p>
-        <p style="margin: 0">
-          <code>setInterval</code> deletes expired entries once per window so
-          the Map does not leak memory. <code>unref()</code> lets Node exit even
-          though the timer is still scheduled.
+          It limits how many requests a client can make in a time window. Here
+          the limit is 5 login requests per IP per minute. Request number 6 is
+          rejected.
         </p>
       </div>
 
-      <!-- LIMITS -->
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q2. What is a brute-force attack, and how does rate limiting stop it?
+        </p>
+        <p style="margin: 0">
+          An attacker's script tries many passwords for one account until one
+          works. Without a limit it can try thousands per minute. With 5 per
+          minute, 10,000 guesses take about 33 hours from one IP, so the attack
+          stops being practical.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q3. Why HTTP 429 and not 400, 401 or 403?
+        </p>
+        <p style="margin: 0">
+          429 Too Many Requests means the client is sending too often. 400 means
+          bad input, 401 means wrong or missing credentials, and 403 means not
+          allowed. 429 tells the client to wait and retry, which is the correct
+          meaning.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q4. What does the <code>Retry-After</code> header do?
+        </p>
+        <p style="margin: 0">
+          It tells the client how many seconds to wait before trying again. The
+          frontend can show "Try again in 42 seconds". We also send
+          <code>X-RateLimit-Limit</code> and
+          <code>X-RateLimit-Remaining</code> so the client can see its quota.
+        </p>
+      </div>
+
+      <!-- LEVEL 2 -->
+      <h2
+        style="
+          color: #92400e;
+          border-bottom: 2px solid #f59e0b;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Level 2: Middleware concepts in this code
+      </h2>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q5. Why did you build it as middleware?
+        </p>
+        <p style="margin: 0">
+          Middleware runs before the controller and can stop the request early.
+          The login controller stays clean, and the same limiter can be reused
+          on any route.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q6. Why does <code>rateLimiter</code> return a function?
+        </p>
+        <p style="margin: 0">
+          It is a middleware factory. The outer function takes options and
+          creates a private <code>hits</code> Map. The inner function is the
+          middleware, and it keeps access to that Map through a closure. Each
+          call gets its own counters and limits, so login can use 5/min and
+          another route 100/min.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q7. Why apply it only to <code>/login</code> and not globally with
+          <code>app.use</code>?
+        </p>
+        <p style="margin: 0">
+          Login is the target of brute-force attacks and needs a strict limit. A
+          global 5/min would block normal browsing. In real apps you often use
+          both: a loose global limit (for example 100/min) and a strict one on
+          login, register and forgot-password.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q8. Why is the limiter placed before the controller?
+        </p>
+        <p style="margin: 0">
+          Route middleware runs left to right. A blocked request never reaches
+          MongoDB or bcrypt. bcrypt is slow on purpose, so this saves CPU during
+          an attack.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q9. Why <code>return next(new ApiError(429))</code> instead of
+          <code>res.status(429).json()</code>?
+        </p>
+        <p style="margin: 0">
+          All errors go to one central error handler, so every error has the
+          same JSON shape. The <code>return</code> stops the function so it does
+          not also call <code>next()</code> below. Calling
+          <code>next()</code> twice causes the "Cannot set headers after they
+          are sent" error.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q10. Why use a <code>Map</code> and not a plain object
+          <code>{}</code>?
+        </p>
+        <p style="margin: 0">
+          A Map is made for frequent add and delete, has no inherited keys like
+          <code>__proto__</code> that a crafted key could clash with, and is
+          easy to loop over during cleanup.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q11. What are <code>setInterval</code> and <code>unref()</code> for?
+        </p>
+        <p style="margin: 0">
+          Without cleanup, every IP that ever visits stays in the Map, which is
+          a memory leak. The interval deletes expired entries once per window.
+          <code>unref()</code> lets Node exit even though the timer is still
+          scheduled, which matters for tests and shutdown.
+        </p>
+      </div>
+
+      <!-- LEVEL 3 -->
+      <h2
+        style="
+          color: #9a3412;
+          border-bottom: 2px solid #f97316;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Level 3: Algorithm and design choices
+      </h2>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q12. Which algorithm is this?
+        </p>
+        <p style="margin: 0">
+          Fixed window counter. Each IP has one counter and a reset time. When
+          the window ends, the counter starts again from 0. It is O(1) time and
+          memory per client, which makes it the simplest option.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q13. What other algorithms exist?
+        </p>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+          <tr style="background: #f9fafb">
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Algorithm
+            </th>
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Idea
+            </th>
+            <th
+              style="text-align: left; padding: 6px; border: 1px solid #e5e7eb"
+            >
+              Trade-off
+            </th>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Fixed window
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Counter resets every window
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Simple, but bursts at boundaries
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Sliding window log
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Store every request timestamp
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Exact, more memory
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Sliding window counter
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Weighted mix of current and previous window
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Good accuracy, low memory
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Token bucket
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Tokens refill at a steady rate
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Allows short bursts
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Leaky bucket
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Requests leave a queue at a fixed rate
+            </td>
+            <td style="padding: 6px; border: 1px solid #e5e7eb">
+              Smooth output, adds delay
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q14. Limit by IP or by user?
+        </p>
+        <p style="margin: 0">
+          On login the user is not known yet, so IP is the natural key. After
+          login, limit by user id or API key. A stronger login setup limits by
+          IP and also by the email being attacked, for example with the key
+          <code>req.ip + ":" + req.body.email</code>.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q15. Do successful logins count toward the 5?
+        </p>
+        <p style="margin: 0">
+          In this code, yes: every attempt counts, which keeps it simple. Many
+          production systems count only failed attempts, or reset the counter
+          after a successful login, so real users are not blocked.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #111827">
+          Q16. Where is MongoDB used, and why not store counters in it?
+        </p>
+        <p style="margin: 0">
+          MongoDB stores users and their bcrypt password hashes. Counters change
+          on every request and expire after a minute, so memory or Redis suits
+          them better. If you must use MongoDB, use a TTL index so old counter
+          documents delete themselves.
+        </p>
+      </div>
+
+      <!-- LEVEL 4 -->
+      <h2
+        style="
+          color: #991b1b;
+          border-bottom: 2px solid #ef4444;
+          padding-bottom: 4px;
+          margin-top: 32px;
+        "
+      >
+        Level 4: Tricky interview questions
+      </h2>
+
       <div
         style="
           background: #fff7ed;
           border-radius: 8px;
           padding: 16px;
-          margin: 24px 0 0;
+          margin: 12px 0;
           border: 1px solid #fdba74;
         "
       >
         <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
-          Limits to know
+          Q17. Can a client send more than 5 requests in one minute with your
+          code?
         </p>
         <p style="margin: 0">
-          The counters live in one process. With several server instances or
-          after a restart they are not shared or are lost, so use Redis in
-          production. Behind a proxy, set
-          <code>app.set("trust proxy", 1)</code> or every user shares one IP.
+          Yes, at the window boundary. 5 requests at 0:59 and 5 more at 1:01 is
+          10 requests in 2 seconds, but each window only saw 5. A sliding window
+          or token bucket fixes this.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q18. After deploying behind Nginx, all users get 429 together. Why?
+        </p>
+        <p style="margin: 0">
+          <code>req.ip</code> is now Nginx's IP, so every user shares one
+          counter. Add <code>app.set("trust proxy", 1)</code> so Express reads
+          the real IP from <code>X-Forwarded-For</code>. Use the exact number of
+          proxies. Trusting it blindly lets attackers fake the header and get a
+          new IP on every request.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q19. You run 4 server instances, or the server restarts. What breaks?
+        </p>
+        <p style="margin: 0">
+          Each instance has its own Map, so an attacker can get up to 5 × 4 = 20
+          attempts per minute. A restart also clears all counters. Fix: a shared
+          store such as Redis, using <code>INCR</code> plus <code>EXPIRE</code>.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q20. Two requests from the same IP arrive at the same time. Is there a
+          race condition?
+        </p>
+        <p style="margin: 0">
+          Not in this code. Node runs JavaScript on one thread, and there is no
+          <code>await</code> between reading and updating the count, so nothing
+          can run in between. With Redis the read and write are network calls,
+          so you must use the atomic <code>INCR</code> command.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q21. Can an attacker get around an IP-based limit?
+        </p>
+        <p style="margin: 0">
+          Yes. A botnet or rotating proxies give the attacker thousands of IPs,
+          each under the limit. Defenses: limit per account (email) too, add
+          CAPTCHA after a few failures, lock or slow down the account, alert the
+          user, and use MFA.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q22. Can the limiter itself be used against real users?
+        </p>
+        <p style="margin: 0">
+          Yes. Many users in an office, college or mobile network share one
+          public IP. One person failing 5 times blocks everyone there.
+          Per-account plus per-IP limits, and counting only failures, reduce
+          this risk.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q23. Why return "Invalid email or password" for both a wrong email and
+          a wrong password?
+        </p>
+        <p style="margin: 0">
+          If the messages were different, an attacker could test which emails
+          are registered (user enumeration), then focus brute force on those.
+          One message for both cases hides this.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q24. Would you write this by hand in production?
+        </p>
+        <p style="margin: 0">
+          No. I'd use <code>express-rate-limit</code> with a Redis store, or
+          <code>rate-limiter-flexible</code>. They are tested and handle
+          multiple servers. Writing it by hand shows I understand middleware,
+          closures, and the window logic behind those libraries.
+        </p>
+      </div>
+
+      <div
+        style="
+          background: #fff7ed;
+          border-radius: 8px;
+          padding: 16px;
+          margin: 12px 0;
+          border: 1px solid #fdba74;
+        "
+      >
+        <p style="margin: 0 0 6px; font-weight: bold; color: #7c2d12">
+          Q25. Does rate limiting stop a DDoS attack?
+        </p>
+        <p style="margin: 0">
+          Not on its own. App-level limiting still receives every request, so
+          the server does work for each one. Large attacks must be stopped
+          earlier by a CDN, WAF, API gateway or Nginx <code>limit_req</code>.
+          App-level limiting protects business logic like login.
+        </p>
+      </div>
+
+      <!-- DEMO -->
+      <div
+        style="
+          background: #ecfdf5;
+          border-left: 5px solid #10b981;
+          padding: 16px;
+          border-radius: 6px;
+          margin-top: 32px;
+        "
+      >
+        <h2 style="margin: 0 0 8px; font-size: 18px; color: #065f46">
+          Demo for the interviewer (PowerShell)
+        </h2>
+        <p style="margin: 0 0 6px">1. Register a user:</p>
+        <pre
+          style="
+            margin: 0 0 10px;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+          "
+        >
+curl.exe -X POST http://localhost:5000/api/auth/register -H "Content-Type: application/json" -d "{\"email\":\"demo@test.com\",\"password\":\"secret123\"}"</pre
+        >
+        <p style="margin: 0 0 6px">2. Try a wrong password 6 times:</p>
+        <pre
+          style="
+            margin: 0;
+            background: #111827;
+            color: #e5e7eb;
+            padding: 12px;
+            border-radius: 6px;
+            overflow: auto;
+            font-size: 13px;
+          "
+        >
+1..6 | % { curl.exe -s -o NUL -w "$_ -&gt; %{http_code}`n" -X POST http://localhost:5000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"demo@test.com\",\"password\":\"wrong\"}" }</pre
+        >
+        <p style="margin: 8px 0 0">
+          Expected: attempts 1 to 5 return <b>401</b>, attempt 6 returns
+          <b>429</b>. Wait 60 seconds and login works again.
         </p>
       </div>
     </div>
