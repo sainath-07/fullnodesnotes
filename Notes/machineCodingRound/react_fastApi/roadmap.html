@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastAPI practice roadmap</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container py-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+<p>Absolutely. Since you already have experience with <strong>Node.js, Express.js, MongoDB and REST APIs</strong>, I recommend practising FastAPI tasks that help you understand how to build production-ready backend applications in Python.</p>
+<p>For interviews, don&#39;t focus only on writing CRUD APIs. You should also practise authentication, database relationships, pagination, caching, background jobs, error handling, concurrency and API security.</p>
+<p>Below is a structured <strong>FastAPI machine-coding and backend practice roadmap</strong>.</p>
+<h1><strong>FastAPI – 60 practical tasks to practise</strong></h1>
+<h2><strong>Level 1: Basic API development</strong></h2>
+<p>Beginner</p>
+<p>Tasks 1–10</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>What to practise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Create a basic REST API</td>
+<td>GET, POST, PUT, PATCH, DELETE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CRUD API for Users</td>
+<td>Create, read, update and delete users</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CRUD API for Products</td>
+<td>Product schema and response models</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CRUD API for Categories</td>
+<td>Category management</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Search API</td>
+<td>Search products by name</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Filtering API</td>
+<td>Filter by category, price and status</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sorting API</td>
+<td>Sort by price, name and date</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Pagination API</td>
+<td>Implement skip/limit pagination</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Dynamic path parameters</td>
+<td><code>/products/{product_id}</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Query parameter validation</td>
+<td>Required, optional, min/max values</td>
+</tr>
+</tbody></table></div>
+<p><strong>Expected outcome:</strong> You should be comfortable creating APIs using FastAPI, Pydantic schemas, path parameters, query parameters and response models.</p>
+<h2><strong>Level 2: Pydantic validation and error handling</strong></h2>
+<p>Beginner–Intermediate</p>
+<p>Tasks 11–18</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>What to practise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11</td>
+<td>User registration validation</td>
+<td>Name, email and password validation</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Password confirmation</td>
+<td>Validate password and confirm password</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Nested request validation</td>
+<td>User with address and contact details</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Custom Pydantic validators</td>
+<td>Field and model validators</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Custom exception handling</td>
+<td>Create reusable API exceptions</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Global exception handler</td>
+<td>Handle application-wide errors</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Consistent API response format</td>
+<td>Standard success and error responses</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Request and response schema separation</td>
+<td>Create, update and output schemas</td>
+</tr>
+</tbody></table></div>
+<p>Example response structure to practise:</p>
+<pre class="bg-dark text-light p-3 rounded"><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;message&quot;: &quot;Product created successfully&quot;,
+  &quot;data&quot;: {
+    &quot;id&quot;: 101,
+    &quot;name&quot;: &quot;Laptop&quot;,
+    &quot;price&quot;: 55000
+  }
+}
+</code></pre>
+<p><strong>Expected outcome:</strong> You should understand how FastAPI validates incoming requests and returns predictable error responses.</p>
+<h2><strong>Level 3: Database integration and schema design</strong></h2>
+<p>Intermediate</p>
+<p>Tasks 19–30</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>What to practise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>19</td>
+<td>Connect FastAPI with MongoDB</td>
+<td>PyMongo or an appropriate async MongoDB driver</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Connect FastAPI with PostgreSQL</td>
+<td>SQLAlchemy</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Create User collection/table</td>
+<td>Database model design</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Create Product collection/table</td>
+<td>Product schema design</td>
+</tr>
+<tr>
+<td>23</td>
+<td>One-to-many relationship</td>
+<td>User and Orders</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Many-to-many relationship</td>
+<td>Products and Categories</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Embedded documents</td>
+<td>User with address details in MongoDB</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Separate collections</td>
+<td>Product and Product Reviews</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Aggregation API</td>
+<td>Total sales, revenue and order counts</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Database transactions</td>
+<td>Multiple related database operations</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Prevent duplicate records</td>
+<td>Unique email and duplicate product checks</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Database indexing</td>
+<td>Index frequently queried fields</td>
+</tr>
+</tbody></table></div>
+<p><strong>Expected outcome:</strong> You should be able to design database schemas and write APIs that interact with relational and NoSQL databases.</p>
+<h2><strong>Level 4: Authentication and authorization</strong></h2>
+<p>Intermediate</p>
+<p>Tasks 31–38</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>What to practise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>31</td>
+<td>User registration API</td>
+<td>Hash passwords using bcrypt or Argon2</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Login API</td>
+<td>Verify credentials</td>
+</tr>
+<tr>
+<td>33</td>
+<td>JWT access token</td>
+<td>Generate and verify JWT</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Refresh token API</td>
+<td>Refresh expired access tokens</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Protected routes</td>
+<td>Authentication dependencies</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Role-based access control</td>
+<td>Admin, user and vendor roles</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Forgot password API</td>
+<td>Generate password-reset token</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Change password API</td>
+<td>Verify old password and update</td>
+</tr>
+</tbody></table></div>
+<p><strong>Expected outcome:</strong> Build a complete authentication system with protected endpoints.</p>
+<h2><strong>Level 5: Advanced backend API tasks</strong></h2>
+<p>Intermediate–Advanced</p>
+<p>Tasks 39–48</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>What to practise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>39</td>
+<td>File upload API</td>
+<td>Upload images and documents</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Multiple file upload</td>
+<td>Upload multiple files in one request</td>
+</tr>
+<tr>
+<td>41</td>
+<td>File download API</td>
+<td>Download files using API</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Image validation</td>
+<td>Validate file type and size</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Rate limiter</td>
+<td>Limit requests per user or IP</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Background tasks</td>
+<td>Send emails after registration</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Email verification</td>
+<td>Verify user email through token</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Caching API</td>
+<td>Cache frequently requested products</td>
+</tr>
+<tr>
+<td>47</td>
+<td>WebSocket chat API</td>
+<td>Real-time messaging</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Async API implementation</td>
+<td>Async endpoints and non-blocking I/O</td>
+</tr>
+</tbody></table></div>
+<p><strong>Expected outcome:</strong> Understand features needed in real-world backend applications beyond basic CRUD.</p>
+<h2><strong>Level 6: Real-world backend machine-coding tasks</strong></h2>
+<p>Advanced</p>
+<p>Tasks 49–60</p>
+<p>These are particularly useful because they combine multiple backend concepts.</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Requirements</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>49</td>
+<td>E-commerce API</td>
+<td>Products, categories, cart and orders</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Shopping cart API</td>
+<td>Add, update and remove cart items</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Order management API</td>
+<td>Create, cancel and track orders</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Food delivery API</td>
+<td>Restaurants, food items and deliveries</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Blog API</td>
+<td>Posts, comments and nested replies</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Notification API</td>
+<td>Create and retrieve notifications</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Inventory management API</td>
+<td>Stock updates and stock validation</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Booking API</td>
+<td>Prevent double booking</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Payment API</td>
+<td>Payment initiation and webhook handling</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Task management API</td>
+<td>Tasks, priorities, status and assignments</td>
+</tr>
+<tr>
+<td>59</td>
+<td>URL shortener API</td>
+<td>Generate short URLs and redirects</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Social media API</td>
+<td>Follow users, posts, likes and comments</td>
+</tr>
+</tbody></table></div>
+<h1><strong>Level 7: Testing, deployment and production readiness</strong></h1>
+<p>These aren&#39;t additional standalone machine-coding tasks, but you should practise them across the previous projects.</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>What to practise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>61</td>
+<td>Unit testing</td>
+<td>pytest</td>
+</tr>
+<tr>
+<td>62</td>
+<td>API integration testing</td>
+<td>FastAPI TestClient / HTTPX</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Mock database dependencies</td>
+<td>Dependency overrides</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Environment configuration</td>
+<td><code>.env</code> and Pydantic Settings</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Logging</td>
+<td>Application and error logging</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Dockerize FastAPI</td>
+<td>Dockerfile and Docker Compose</td>
+</tr>
+<tr>
+<td>67</td>
+<td>API documentation</td>
+<td>OpenAPI and Swagger</td>
+</tr>
+<tr>
+<td>68</td>
+<td>CORS configuration</td>
+<td>Cross-origin requests</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Database migrations</td>
+<td>Alembic with SQLAlchemy</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Deployment</td>
+<td>Deploy FastAPI with a production ASGI server</td>
+</tr>
+</tbody></table></div>
+<h1><strong>My recommended practice order</strong></h1>
+<p>Don&#39;t try to complete all 70 tasks randomly. Follow this order:</p>
+<h2><strong>Practice roadmap</strong></h2>
+<ol>
+<li><p><strong>Week 1 – API fundamentals</strong></p>
+<p>Tasks 1–10. Build CRUD APIs and practise validation.</p>
+</li>
+<li><p><strong>Week 2 – Pydantic and database</strong></p>
+<p>Tasks 11–30. Focus on schema design, relationships and database queries.</p>
+</li>
+<li><p><strong>Week 3 – Authentication</strong></p>
+<p>Tasks 31–38. Build a complete JWT authentication system.</p>
+</li>
+<li><p><strong>Week 4 – Advanced APIs</strong></p>
+<p>Tasks 39–48. Practise uploads, rate limiting, caching and async.</p>
+</li>
+<li><p><strong>Week 5 – Real-world projects</strong></p>
+<p>Tasks 49–60. Build complete backend applications.</p>
+</li>
+<li><p><strong>Week 6 – Testing and deployment</strong></p>
+<p>Tasks 61–70. Test, Dockerize and deploy your APIs.</p>
+</li>
+</ol>
+<h1><strong>15 tasks I would prioritise for interviews</strong></h1>
+<p>If you have limited preparation time, start with these:</p>
+<ol>
+<li>User CRUD API with Pydantic validation.</li>
+<li>Product CRUD API with filtering, sorting and pagination.</li>
+<li>JWT authentication with access and refresh tokens.</li>
+<li>Role-based access control.</li>
+<li>Global exception handling.</li>
+<li>MongoDB integration and schema design.</li>
+<li>One-to-many and many-to-many relationships.</li>
+<li>File upload and download.</li>
+<li>Rate limiter.</li>
+<li>Background email notification.</li>
+<li>Async API with database integration.</li>
+<li>Shopping cart API.</li>
+<li>Order management API.</li>
+<li>Booking API with double-booking prevention.</li>
+<li>Payment API with webhook handling.</li>
+</ol>
+<h2><strong>How to practise each task</strong></h2>
+<p>For every task, don&#39;t just make the API work. Make sure you can explain:</p>
+<ul>
+<li>Why did you create this endpoint?</li>
+<li>Why did you choose this schema?</li>
+<li>How does the request flow through FastAPI?</li>
+<li>What happens internally?</li>
+<li>How do you handle invalid input?</li>
+<li>What happens if the database fails?</li>
+<li>How do you test the endpoint?</li>
+<li>How would you optimise it for production?</li>
+</ul>
+<p><strong>One important recommendation:</strong> Since you already know Node.js and Express, compare FastAPI concepts with their Express equivalents. For example, FastAPI dependencies versus Express middleware, Pydantic versus Joi/Zod, and FastAPI response models versus Express response handling. This will help you transfer your backend knowledge instead of learning everything from scratch.</p>
+
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

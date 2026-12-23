@@ -1,9 +1,9 @@
 #### THINGS TO DO.......>>>>>>>.
 
-
 ### To do ================================================
 
 ## ============== React task practice list =======
+
 1. debounce with controlled component
 2. debounce with uncontrolled component
 3. infinite scroll
@@ -16,9 +16,9 @@
 9. optimistic ui
 10. undo redo
 
-11. tree view 
+11. tree view
 12. nested comments
-13. shopping cart 
+13. shopping cart
 14. accordion
 15. Form validation
 
@@ -35,10 +35,9 @@
 25. Checkbox_Tree
 26. tooltip.
 
+### complete tasks ================================================
 
-###  complete tasks ================================================
-
-daily dsa+system-design 
+daily dsa+system-design
 react+node+mongodb+devops
 react+node+sql
 react+python+fastapi
@@ -47,21 +46,39 @@ nextjs.
 
 remeber - not salary , higher salary is important.
 
+=========================================
+
+interview questions:
+react - added
+mern - added
+js
+python
+fastapi
+Django
+
+task:
+react - completed
+node+express+mongodb - added
+nextjs - added
+Django - added
+fastapi - added
+
+added:
+bruteforce-dsa-questions - added
+dsa-question - added
 
 ## DSA ======================:
 
-
-
 ========== How to solve dsa problem?
+
 1. NO SOLUTION FOR PROBLEM
 2. UNDERSTAND PROBLEM AND APPROACH -- MAIN IMPORTANT POINT.
-EVEN THOUGH YOU DONT KNOW HOW TO WRITE A CODE, UNDERSTAND APPROACH...********************* VERY IMP.
+   EVEN THOUGH YOU DONT KNOW HOW TO WRITE A CODE, UNDERSTAND APPROACH...**********\*********** VERY IMP.
 3. REVISE 10 TIMES AS IF YOU ARE EXPLAINING TO SOME ONE WHO DONT KNOW ABOUT IT.
-AFTER REVISION WRITE A FULL CODE LIKE STEP BY STEP ANSWER ,HOW YOU WRITE A ANSWER AS ESSAY.
+   AFTER REVISION WRITE A FULL CODE LIKE STEP BY STEP ANSWER ,HOW YOU WRITE A ANSWER AS ESSAY.
 4. PRACTICE IT ONCE
 5. NEXT SATURDAY SOVLE SAME PROBLEMS BY MEMORIZING STEP BY STEP.
 6. AFTER SOLVING ONCE AGAIN MEMORIZIE PROBLEM.
-
 
 ========== ALL COMMANDS TO SETUP FRONT END PROJECT =============
 
