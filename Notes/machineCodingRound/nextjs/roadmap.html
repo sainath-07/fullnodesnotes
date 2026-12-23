@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Next.js Machine Coding Practice Roadmap</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container py-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+<p>Yes. Let&#39;s remove all generic React machine coding tasks like debounce, OTP, carousel, Kanban, Tic Tac Toe, etc.</p>
+<p>Below is the <strong>pure Next.js machine coding checklist</strong>. These tasks specifically test Next.js features and architecture, which are important for interviews.</p>
+<h1><strong>Next.js – Important Machine Coding Tasks</strong></h1>
+<h2><strong>Level 1: App Router and Routing</strong></h2>
+<p>Must practice</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Next.js concept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Create multi-page application</td>
+<td>App Router</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Create nested layouts</td>
+<td>Layouts</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dynamic product details page</td>
+<td>Dynamic routes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Build dashboard with shared layout</td>
+<td>Nested layouts</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Create custom 404 page</td>
+<td>not-found.js</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Create loading page</td>
+<td>loading.js</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Create error handling page</td>
+<td>error.js</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Build breadcrumb navigation</td>
+<td>usePathname, useParams</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Create parallel dashboard routes</td>
+<td>Parallel routes</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Create modal using intercepting routes</td>
+<td>Intercepting routes</td>
+</tr>
+</tbody></table></div>
+<h2><strong>Level 2: Server Components and Client Components</strong></h2>
+<p>Must practice</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Next.js concept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11</td>
+<td>Fetch API data using Server Component</td>
+<td>Server Components</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Fetch API data using Client Component</td>
+<td>Client Components</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Build Server Component with Client Component</td>
+<td>Component composition</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Create interactive dashboard</td>
+<td>Server + Client Components</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Share server-fetched data with Client Components</td>
+<td>Props and serialization</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Build a page with multiple independent API requests</td>
+<td>Parallel data fetching</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Build dependent API requests</td>
+<td>Sequential data fetching</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Build streaming page with Suspense</td>
+<td>Streaming</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Build loading UI for individual sections</td>
+<td>Suspense boundaries</td>
+</tr>
+</tbody></table></div>
+<h2><strong>Level 3: Data Fetching and URL Management</strong></h2>
+<p>Must practice</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Next.js concept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20</td>
+<td>Server-side search</td>
+<td>searchParams</td>
+</tr>
+<tr>
+<td>21</td>
+<td>URL-based filtering</td>
+<td>Search Params</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Server-side pagination</td>
+<td>searchParams</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Dynamic product listing</td>
+<td>Server-side fetching</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Build product search with URL synchronization</td>
+<td>useSearchParams</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Create pagination with browser navigation</td>
+<td>useRouter</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Build product filtering without unnecessary page reloads</td>
+<td>Client navigation</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Implement load more with server pagination</td>
+<td>Server + Client Components</td>
+</tr>
+</tbody></table></div>
+<h2><strong>Level 4: Server Actions and Route Handlers</strong></h2>
+<p>Must practice</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Next.js concept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>28</td>
+<td>Create POST API</td>
+<td>Route Handlers</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Create PUT/PATCH API</td>
+<td>Route Handlers</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Create DELETE API</td>
+<td>Route Handlers</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Build complete CRUD application</td>
+<td>Route Handlers + MongoDB</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Build form submission</td>
+<td>Server Actions</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Build form with server-side validation</td>
+<td>Server Actions + Zod</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Build optimistic form submission</td>
+<td>useOptimistic</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Build form with pending state</td>
+<td>useActionState</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Revalidate data after mutations</td>
+<td>revalidatePath</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Revalidate cached data using tags</td>
+<td>revalidateTag</td>
+</tr>
+</tbody></table></div>
+<h2><strong>Level 5: Authentication and Authorization</strong></h2>
+<p>Must practice</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Next.js concept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>38</td>
+<td>User registration and login</td>
+<td>Authentication</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Protect dashboard routes</td>
+<td>Proxy / server-side checks</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Build role-based dashboard</td>
+<td>Authorization</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Implement HTTP-only cookie authentication</td>
+<td>Cookies</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Implement logout</td>
+<td>Cookie management</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Build refresh token mechanism</td>
+<td>Authentication</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Implement server-side session verification</td>
+<td>Server Components</td>
+</tr>
+</tbody></table></div>
+<h2><strong>Level 6: Caching and Performance</strong></h2>
+<p>Important</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Next.js concept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>45</td>
+<td>Build cached product listing</td>
+<td>Data Cache</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Implement product revalidation</td>
+<td>revalidatePath</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Implement tag-based revalidation</td>
+<td>revalidateTag</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Build static product pages</td>
+<td>Static rendering</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Build dynamic product pages</td>
+<td>Dynamic rendering</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Lazy-load components</td>
+<td>next/dynamic</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Optimize product images</td>
+<td>next/image</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Implement streaming UI</td>
+<td>Suspense</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Implement dynamic metadata</td>
+<td>generateMetadata</td>
+</tr>
+</tbody></table></div>
+<h1><strong>My top 15 recommendations</strong></h1>
+<p>If your preparation time is limited, prioritize these tasks.</p>
+<div class="table-responsive"><table class="table table-bordered table-striped table-hover">
+<thead class="table-dark">
+<tr>
+<th>Priority</th>
+<th>Task</th>
+<th>Importance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Server vs Client Component implementation</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Server-side data fetching</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dynamic routing</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Search using URL parameters</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Server-side pagination</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Route Handlers CRUD</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Server Actions</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Authentication and protected routes</td>
+<td>Very high</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Role-based authorization</td>
+<td>High</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Loading and error handling</td>
+<td>High</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Parallel and sequential data fetching</td>
+<td>High</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Suspense and streaming</td>
+<td>High</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Caching and revalidation</td>
+<td>High</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Intercepting routes and modal</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Dynamic metadata and SEO</td>
+<td>Medium</td>
+</tr>
+</tbody></table></div>
+<h2><strong>How I recommend you prepare</strong></h2>
+<ul>
+<li><strong>Week 1:</strong> Levels 1 and 2.</li>
+<li><strong>Week 2:</strong> Levels 3 and 4.</li>
+<li><strong>Week 3:</strong> Levels 5 and 6.</li>
+<li><strong>Week 4:</strong> Build one complete Next.js application combining these concepts.</li>
+</ul>
+<p><strong>Important:</strong> You don&#39;t need to practice all 53 tasks as separate projects. Some can be combined into a single application.</p>
+<p>For your MERN + Next.js Full Stack Developer interviews, make sure you can independently build a CRUD application, authentication system, and server-rendered product listing using the App Router.</p>
+
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
