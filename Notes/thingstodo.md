@@ -1,9 +1,6 @@
 #### THINGS TO DO.......>>>>>>>.
 
 
-### Mistakes ================================================
-
-
 ### To do ================================================
 
 ## ============== React task practice list =======
@@ -41,39 +38,14 @@
 
 ###  complete tasks ================================================
 
-10 class of devops
-linkedlist
-
-full nodejs revision of notes
-complete nodejs task
-learn schema design
-node projects
-
-full Django revision of notes 
-practice quick revision topics
-complete Django task
-Django projects
-
-internals & top interview question & coding question - ask chpt like common and most asked topics 
-js
-node
-react
-Django
-
-quick revision 
-
-complete revision and question practice - sql, postgres,mongodb
-remaining topics like redux toolkit, 
-zod, react hook from -crud operation or some task to learn and implement in interview
-
-go through ofc projects
-
-create and update resume and LinkedIn
-apply for jobs
+daily dsa+system-design 
+react+node+mongodb+devops
+react+node+sql
+react+python+fastapi
+genai+agentic+reactnative+llmops.
+nextjs.
 
 remeber - not salary , higher salary is important.
-
-
 
 
 ## DSA ======================:
@@ -83,8 +55,7 @@ remeber - not salary , higher salary is important.
 ========== How to solve dsa problem?
 1. NO SOLUTION FOR PROBLEM
 2. UNDERSTAND PROBLEM AND APPROACH -- MAIN IMPORTANT POINT.
-EVEN THOUGH YOU DONT KNOW HOW TO WRITE A CODE, NO UNDERSTAND APPROACH...********************* VERY IMP.
-
+EVEN THOUGH YOU DONT KNOW HOW TO WRITE A CODE, UNDERSTAND APPROACH...********************* VERY IMP.
 3. REVISE 10 TIMES AS IF YOU ARE EXPLAINING TO SOME ONE WHO DONT KNOW ABOUT IT.
 AFTER REVISION WRITE A FULL CODE LIKE STEP BY STEP ANSWER ,HOW YOU WRITE A ANSWER AS ESSAY.
 4. PRACTICE IT ONCE

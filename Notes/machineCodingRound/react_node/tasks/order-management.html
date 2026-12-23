@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Management API - Flow, Try It and Interview Questions</title>
+    <style>
+      /* Normal light theme */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f7fa;
+        color: #222;
+        line-height: 1.6;
+      }
+      header {
+        background: #2c5282;
+        color: #fff;
+        padding: 24px 16px;
+        text-align: center;
+      }
+      header p {
+        margin: 4px 0 0;
+        opacity: 0.9;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #dde2e8;
+        border-radius: 6px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      h2 {
+        margin-top: 0;
+        color: #2c5282;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 8px;
+      }
+      code,
+      pre {
+        background: #edf2f7;
+        border-radius: 4px;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+      }
+      code {
+        padding: 1px 5px;
+      }
+      pre {
+        padding: 12px;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border: 1px solid #dde2e8;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background: #edf2f7;
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .step {
+        flex: 1 1 160px;
+        background: #ebf4ff;
+        border: 1px solid #bee3f8;
+        border-radius: 6px;
+        padding: 10px;
+        font-size: 14px;
+      }
+      .step b {
+        display: block;
+        color: #2c5282;
+        margin-bottom: 4px;
+      }
+      .arrow {
+        align-self: center;
+        color: #718096;
+        font-size: 20px;
+      }
+      .flow-title {
+        font-weight: bold;
+        margin-top: 18px;
+      }
+      button {
+        background: #2c5282;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      button:hover {
+        background: #2a4a73;
+      }
+      button.red {
+        background: #c53030;
+      }
+      button.green {
+        background: #2f855a;
+      }
+      button.gray {
+        background: #718096;
+      }
+      button.small {
+        padding: 4px 9px;
+        font-size: 13px;
+      }
+      input,
+      select {
+        padding: 6px;
+        border: 1px solid #cbd5e0;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 700px) {
+        .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+      .box {
+        border: 1px solid #dde2e8;
+        border-radius: 6px;
+        padding: 12px;
+        background: #fafbfc;
+      }
+      .item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+      }
+      .item:last-child {
+        border-bottom: 0;
+      }
+      .order {
+        border: 1px solid #dde2e8;
+        border-radius: 6px;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #fff;
+        font-size: 14px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 1px 9px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #fff;
+      }
+      .pending {
+        background: #b7791f;
+      }
+      .confirmed {
+        background: #2b6cb0;
+      }
+      .shipped {
+        background: #6b46c1;
+      }
+      .delivered {
+        background: #2f855a;
+      }
+      .cancelled {
+        background: #c53030;
+      }
+      .msg {
+        margin-top: 8px;
+        font-size: 14px;
+      }
+      .ok {
+        color: #2f855a;
+      }
+      .err {
+        color: #c53030;
+      }
+      .muted {
+        color: #718096;
+        font-size: 13px;
+      }
+      /* Interview questions */
+      details {
+        border: 1px solid #dde2e8;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        background: #fff;
+      }
+      summary {
+        cursor: pointer;
+        padding: 10px 12px;
+        font-weight: bold;
+        background: #f7fafc;
+      }
+      details > div {
+        padding: 10px 14px;
+      }
+      .tag {
+        font-size: 12px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        padding: 1px 8px;
+        margin-left: 6px;
+        font-weight: normal;
+      }
+      .toolbar {
+        margin-bottom: 10px;
+        display: flex;
+        gap: 8px;
+      }
+    
+    /* --- added: folder structure + full code sections --- */
+    pre code { background: none; padding: 0; }
+    .file { border: 1px solid #dde2e8; border-radius: 6px; padding: 12px; margin: 14px 0; background: #fafbfc; }
+    .file p { margin: 0 0 8px; }
+    .file .desc { color: #4a5568; font-size: 14px; }
+    .file pre { margin: 0; background: #edf2f7; }
+    .badge { display: inline-block; background: #2c5282; color: #fff; border-radius: 999px; padding: 0 10px; font-size: 13px; font-weight: bold; margin-right: 8px; }
+    .toc { columns: 2; column-gap: 32px; font-size: 14px; }
+    .toc a { color: #2c5282; text-decoration: none; }
+    .toc .path { color: #718096; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Order Management API</h1>
+      <p>Node.js + Express + MongoDB + Mongoose</p>
+    </header>
+
+    <main>
+      <!-- ===== GENERATED: FOLDER STRUCTURE (start) ===== -->
+    <section id="structure">
+      <h2>Folder Structure</h2>
+      <p>An order is created from a list of products, stock is reduced safely, and every status change is recorded. Layers: <b>routes</b> pick the controller, <b>middleware</b> identifies the user and handles errors, <b>controllers</b> hold the order logic, <b>models</b> talk to MongoDB.</p>
+      <pre>order-management/
+|-- public/
+|   `-- index.html              # this page (flow, try it, interview Q&amp;A, full code)
+|-- src/
+|   |-- config/
+|   |   `-- db.js               # mongoose.connect
+|   |-- controllers/
+|   |   |-- productController.js  # list and create products (with stock)
+|   |   `-- orderController.js    # create order, history, one order, status update
+|   |-- middleware/
+|   |   |-- getUserId.js          # reads x-user-id header -&gt; req.userId
+|   |   `-- errorHandler.js       # notFound + central error handler
+|   |-- models/
+|   |   |-- Product.js            # name, price, stock
+|   |   `-- Order.js              # items snapshot, total, status, statusHistory
+|   `-- routes/
+|       |-- productRoutes.js      # /api/products
+|       `-- orderRoutes.js        # /api/orders (uses getUserId)
+|-- node_modules/               # installed packages (not committed)
+|-- .env                        # real settings (not committed)
+|-- .env.example                # template for .env
+|-- .gitignore                  # node_modules, .env
+|-- package.json
+`-- server.js                   # entry point: .env, DB, middleware, routes, listen</pre>
+      <table style="margin-top:12px">
+        <tr><th style="width:130px">Folder</th><th>Job</th></tr>
+          <tr><td><code>routes/</code></td><td>Map a URL + method to a controller function. Order routes run <code>getUserId</code> first.</td></tr>
+          <tr><td><code>middleware/</code></td><td>Code that runs between request and controller: who is the user, and how errors become JSON.</td></tr>
+          <tr><td><code>controllers/</code></td><td>The business logic: stock handling, status rules, history queries.</td></tr>
+          <tr><td><code>models/</code></td><td>Mongoose schemas: the shape and rules of the data, including the allowed statuses.</td></tr>
+          <tr><td><code>config/</code></td><td>Settings code. Here only the database connection.</td></tr>
+      </table>
+    </section>
+    <!-- ===== GENERATED: FOLDER STRUCTURE (end) ===== -->
+    <!-- ================= 1. FULL FLOW ================= -->
+      <section>
+        <h2>1. Full Flow: How Order Management Works</h2>
+
+        <p>
+          <b>Idea:</b> an order is a saved copy of what a user bought. It stores
+          a snapshot of each item (name, price, quantity), the total, and a
+          status that moves forward over time. Stock is reduced when the order
+          is created.
+        </p>
+
+        <div class="flow-title">
+          Request path inside the server (every order request)
+        </div>
+        <div class="flow">
+          <div class="step">
+            <b>1. Client</b>Sends request with header <code>x-user-id</code>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>2. server.js</b><code>express.json()</code> parses the body
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>3. Route</b><code>orderRoutes.js</code> matches method + URL
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>4. Middleware</b><code>getUserId</code> sets
+            <code>req.userId</code> (401 if missing)
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>5. Controller</b><code>orderController.js</code> runs the logic
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>6. Model</b>Mongoose reads / saves <code>Order</code> and
+            <code>Product</code>
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>7. Response</b>JSON result, or error via
+            <code>errorHandler</code>
+          </div>
+        </div>
+
+        <div class="flow-title">
+          A. ORDER CREATION &mdash; <code>POST /api/orders</code>
+        </div>
+        <div class="flow">
+          <div class="step">
+            <b>1. Validate</b>items is a non-empty array. Each productId valid,
+            quantity whole number &ge; 1
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>2. Reserve stock</b>For each item:
+            <code>findOneAndUpdate</code> with <code>stock &ge; qty</code> and
+            <code>$inc: -qty</code> (atomic)
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>3. Snapshot</b>Copy name and price from DB. Add
+            <code>price x qty</code> to total
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>4. Save</b>Create order with status <code>pending</code> and
+            first history entry
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>5. Respond</b><code>201</code> with the order
+          </div>
+        </div>
+        <p class="muted">
+          If any step fails (e.g. the 3rd item has no stock), the stock already
+          taken for earlier items is given back (rollback).
+        </p>
+
+        <div class="flow-title">
+          B. STATUS UPDATES &mdash; <code>PATCH /api/orders/:id/status</code>
+        </div>
+        <div class="flow">
+          <div class="step"><b>pending</b>Order placed</div>
+          <div class="arrow">&rarr;</div>
+          <div class="step"><b>confirmed</b>Seller accepted</div>
+          <div class="arrow">&rarr;</div>
+          <div class="step"><b>shipped</b>On the way</div>
+          <div class="arrow">&rarr;</div>
+          <div class="step"><b>delivered</b>Final</div>
+        </div>
+        <table>
+          <tr>
+            <th>From</th>
+            <th>Allowed next status</th>
+          </tr>
+          <tr>
+            <td>pending</td>
+            <td>confirmed, cancelled</td>
+          </tr>
+          <tr>
+            <td>confirmed</td>
+            <td>shipped, cancelled</td>
+          </tr>
+          <tr>
+            <td>shipped</td>
+            <td>delivered</td>
+          </tr>
+          <tr>
+            <td>delivered / cancelled</td>
+            <td>none (final)</td>
+          </tr>
+        </table>
+        <div class="flow">
+          <div class="step">
+            <b>1. Validate</b>Order id and new status are valid
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step"><b>2. Find order</b>404 if missing</div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>3. Check transition</b>Look up <code>ALLOWED_TRANSITIONS</code>.
+            400 if not allowed
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step"><b>4. Cancel?</b>If cancelling, put stock back</div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>5. Save</b>Set status, push to <code>statusHistory</code>
+          </div>
+        </div>
+
+        <div class="flow-title">
+          C. ORDER HISTORY &mdash;
+          <code>GET /api/orders?status=&amp;page=&amp;limit=</code>
+        </div>
+        <div class="flow">
+          <div class="step">
+            <b>1. Filter</b>Always <code>userId = current user</code>. Optional
+            status
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>2. Sort</b>Newest first (<code>createdAt: -1</code>)
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>3. Paginate</b><code>skip((page-1) x limit)</code> and
+            <code>limit</code> (max 50)
+          </div>
+          <div class="arrow">&rarr;</div>
+          <div class="step">
+            <b>4. Respond</b>orders + page, total, totalPages
+          </div>
+        </div>
+
+        <div class="flow-title">Endpoints</div>
+        <table>
+          <tr>
+            <th>Method</th>
+            <th>URL</th>
+            <th>Body</th>
+            <th>What it does</th>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/products</td>
+            <td>-</td>
+            <td>List products</td>
+          </tr>
+          <tr>
+            <td>POST</td>
+            <td>/api/products</td>
+            <td>{ name, price, stock }</td>
+            <td>Create product</td>
+          </tr>
+          <tr>
+            <td>POST</td>
+            <td>/api/orders</td>
+            <td>{ items: [{ productId, quantity }] }</td>
+            <td>Create order</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/orders</td>
+            <td>-</td>
+            <td>Order history (filter + pagination)</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/api/orders/:id</td>
+            <td>-</td>
+            <td>One of my orders</td>
+          </tr>
+          <tr>
+            <td>PATCH</td>
+            <td>/api/orders/:id/status</td>
+            <td>{ status }</td>
+            <td>Update status</td>
+          </tr>
+        </table>
+
+        <div class="flow-title">Status codes used</div>
+        <p>
+          <code>200</code> OK, <code>201</code> order created,
+          <code>400</code> bad input / not enough stock / invalid status change,
+          <code>401</code> missing user header, <code>404</code> order not
+          found, <code>500</code> server error.
+        </p>
+      </section>
+
+      <!-- ================= 2. TRY IT ================= -->
+      <section>
+        <h2>2. Try It (calls the real API)</h2>
+        <p>
+          Start the server and open this page from
+          <code>http://localhost:3000</code>.
+        </p>
+
+        <div class="row">
+          <label>User id: <input id="userId" value="user1" size="10" /></label>
+          <button onclick="loadAll()">Refresh</button>
+        </div>
+
+        <div class="cols">
+          <div class="box">
+            <b>Products</b>
+            <div class="row" style="margin-top: 8px">
+              <input id="pName" placeholder="Name" size="10" />
+              <input
+                id="pPrice"
+                placeholder="Price"
+                type="number"
+                min="0"
+                style="width: 75px"
+              />
+              <input
+                id="pStock"
+                placeholder="Stock"
+                type="number"
+                min="0"
+                style="width: 75px"
+              />
+              <button class="small" onclick="createProduct()">Create</button>
+            </div>
+            <div id="products"></div>
+          </div>
+
+          <div class="box">
+            <b>New order</b>
+            <p class="muted" style="margin: 4px 0">
+              Set quantities on the left products, then place the order.
+            </p>
+            <div id="draft"></div>
+            <button style="margin-top: 8px" onclick="placeOrder()">
+              Place order
+            </button>
+          </div>
+        </div>
+
+        <h3>Order history</h3>
+        <div class="row">
+          <label
+            >Status:
+            <select id="filter" onchange="loadOrders()">
+              <option value="">all</option>
+              <option>pending</option>
+              <option>confirmed</option>
+              <option>shipped</option>
+              <option>delivered</option>
+              <option>cancelled</option>
+            </select>
+          </label>
+          <span class="muted"
+            >Newest first. Status buttons show only the allowed next
+            steps.</span
+          >
+        </div>
+        <div id="orders"></div>
+        <div id="message" class="msg"></div>
+      </section>
+
+      <!-- ================= 3. INTERVIEW QUESTIONS ================= -->
+      <section>
+        <h2>3. Interview Questions</h2>
+        <div class="toolbar">
+          <button class="gray" onclick="toggleAll(true)">Expand all</button>
+          <button class="gray" onclick="toggleAll(false)">Collapse all</button>
+        </div>
+        <div id="questions"></div>
+      </section>
+        <!-- ===== GENERATED: FULL CODE (start) ===== -->
+    <section id="full-code">
+      <h2>4. Full Code, Step by Step</h2>
+      <p>Build the files in this order. Each step only uses files from earlier steps.</p>
+      <pre><code>cd order-management
+npm install
+copy .env.example .env      # then set MONGO_URI (default: mongodb://127.0.0.1:27017/order_management)
+npm run dev                 # open http://localhost:3000</code></pre>
+      <ol class="toc">
+        <li><a href="#code-1">Project setup</a> <span class="path">(package.json)</span></li>
+        <li><a href="#code-2">Environment variables</a> <span class="path">(.env.example)</span></li>
+        <li><a href="#code-3">Files git must ignore</a> <span class="path">(.gitignore)</span></li>
+        <li><a href="#code-4">Database connection</a> <span class="path">(src/config/db.js)</span></li>
+        <li><a href="#code-5">Product model</a> <span class="path">(src/models/Product.js)</span></li>
+        <li><a href="#code-6">Order model (main task)</a> <span class="path">(src/models/Order.js)</span></li>
+        <li><a href="#code-7">Who is calling</a> <span class="path">(src/middleware/getUserId.js)</span></li>
+        <li><a href="#code-8">404 and central error handler</a> <span class="path">(src/middleware/errorHandler.js)</span></li>
+        <li><a href="#code-9">Product controller</a> <span class="path">(src/controllers/productController.js)</span></li>
+        <li><a href="#code-10">Order controller (main task)</a> <span class="path">(src/controllers/orderController.js)</span></li>
+        <li><a href="#code-11">Product routes</a> <span class="path">(src/routes/productRoutes.js)</span></li>
+        <li><a href="#code-12">Order routes</a> <span class="path">(src/routes/orderRoutes.js)</span></li>
+        <li><a href="#code-13">Entry point</a> <span class="path">(server.js)</span></li>
+      </ol>
+      <div class="file" id="code-1">
+        <p><span class="badge">Step 1</span><b>Project setup</b> <code>package.json</code></p>
+        <p class="desc">Scripts and dependencies. Run <code>npm init -y</code>, then <code>npm install express mongoose dotenv</code>.</p>
+        <pre><code>{
+  "name": "order-management",
+  "version": "1.0.0",
+  "description": "Simple Order Management API with Node, Express, MongoDB and Mongoose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0"
+  }
+}</code></pre>
+      </div>
+      <div class="file" id="code-2">
+        <p><span class="badge">Step 2</span><b>Environment variables</b> <code>.env.example</code></p>
+        <p class="desc">Copy to <code>.env</code> and change the values. <code>.env</code> is never committed.</p>
+        <pre><code># Copy this file to ".env" and change the values if needed
+PORT=3000
+MONGO_URI=mongodb://127.0.0.1:27017/order_management</code></pre>
+      </div>
+      <div class="file" id="code-3">
+        <p><span class="badge">Step 3</span><b>Files git must ignore</b> <code>.gitignore</code></p>
+        <p class="desc">Keeps <code>node_modules</code> and the secret <code>.env</code> out of git.</p>
+        <pre><code>node_modules
+.env</code></pre>
+      </div>
+      <div class="file" id="code-4">
+        <p><span class="badge">Step 4</span><b>Database connection</b> <code>src/config/db.js</code></p>
+        <p class="desc">Connects to MongoDB using <code>MONGO_URI</code>. If it fails, the app stops, because it cannot work without a database.</p>
+        <pre><code>// src/config/db.js - MongoDB connection
+const mongoose = require('mongoose');
+
+const connectDB = async () =&gt; {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('MongoDB connected');
+  } catch (error) {
+    console.error('MongoDB connection failed:', error.message);
+    process.exit(1); // stop the app, it cannot work without a database
+  }
+};
+
+module.exports = connectDB;</code></pre>
+      </div>
+      <div class="file" id="code-5">
+        <p><span class="badge">Step 5</span><b>Product model</b> <code>src/models/Product.js</code></p>
+        <p class="desc">A product with name, price and <b>stock</b>. Stock cannot go below 0.</p>
+        <pre><code>// src/models/Product.js - a product that can be ordered
+const mongoose = require("mongoose");
+
+const productSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, "Product name is required"],
+      trim: true,
+    },
+    price: {
+      type: Number,
+      required: [true, "Price is required"],
+      min: [0, "Price cannot be negative"],
+    },
+    stock: {
+      type: Number,
+      required: [true, "Stock is required"],
+      min: [0, "Stock cannot be negative"],
+    },
+  },
+  { timestamps: true }, // adds createdAt and updatedAt automatically
+);
+
+module.exports = mongoose.model("Product", productSchema);</code></pre>
+      </div>
+      <div class="file" id="code-6">
+        <p><span class="badge">Step 6</span><b>Order model (main task)</b> <code>src/models/Order.js</code></p>
+        <p class="desc">Items store a snapshot of name and price, so later product changes never change old orders. <code>status</code> is limited to a fixed list, and <code>statusHistory</code> records every change with a time. <code>userId</code> is indexed for fast order history.</p>
+        <pre><code>// src/models/Order.js - an order placed by a user
+const mongoose = require('mongoose');
+
+// All allowed statuses. Exported so controller and model use the same list.
+const ORDER_STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+
+// One line in the order. Name and price are copied (snapshot) from the product
+// at order time, so later product changes never change old orders.
+const orderItemSchema = new mongoose.Schema(
+  {
+    product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+    name: { type: String, required: true },
+    price: { type: Number, required: true },
+    quantity: { type: Number, required: true, min: 1 },
+  },
+  { _id: false }
+);
+
+// Every status change is recorded here (audit trail)
+const statusHistorySchema = new mongoose.Schema(
+  {
+    status: { type: String, enum: ORDER_STATUSES, required: true },
+    changedAt: { type: Date, default: Date.now },
+  },
+  { _id: false }
+);
+
+const orderSchema = new mongoose.Schema(
+  {
+    userId: { type: String, required: true, index: true }, // index = fast "order history" lookups
+    items: { type: [orderItemSchema], required: true },
+    totalAmount: { type: Number, required: true },
+    status: { type: String, enum: ORDER_STATUSES, default: 'pending' },
+    statusHistory: [statusHistorySchema],
+  },
+  { timestamps: true } // createdAt is used to sort order history
+);
+
+module.exports = mongoose.model('Order', orderSchema);
+module.exports.ORDER_STATUSES = ORDER_STATUSES;</code></pre>
+      </div>
+      <div class="file" id="code-7">
+        <p><span class="badge">Step 7</span><b>Who is calling</b> <code>src/middleware/getUserId.js</code></p>
+        <p class="desc">Reads the <code>x-user-id</code> header. A real app would use JWT authentication here instead.</p>
+        <pre><code>// src/middleware/getUserId.js - tells us WHO is calling.
+// In a real app, this would be a JWT auth middleware that sets req.user.
+// To keep this task simple, the client sends a header: x-user-id: user1
+const getUserId = (req, res, next) =&gt; {
+  const userId = req.header('x-user-id');
+
+  if (!userId) {
+    return res.status(401).json({ message: 'x-user-id header is required' });
+  }
+
+  req.userId = userId; // controllers read it from here
+  next(); // continue to the controller
+};
+
+module.exports = getUserId;</code></pre>
+      </div>
+      <div class="file" id="code-8">
+        <p><span class="badge">Step 8</span><b>404 and central error handler</b> <code>src/middleware/errorHandler.js</code></p>
+        <p class="desc"><code>notFound</code> handles unknown routes. <code>errorHandler</code> (four parameters) turns every error into JSON.</p>
+        <pre><code>// src/middleware/errorHandler.js - one place to handle all errors
+
+// Runs when no route matched
+const notFound = (req, res, next) =&gt; {
+  res.status(404).json({ message: `Route not found: ${req.originalUrl}` });
+};
+
+// Express knows this is an error handler because it has 4 arguments
+const errorHandler = (err, req, res, next) =&gt; {
+  // Mongoose validation error (e.g. missing name) -&gt; 400
+  if (err.name === 'ValidationError') {
+    return res.status(400).json({ message: err.message });
+  }
+
+  // Use the status set by our code, otherwise 500 (server error)
+  const status = err.status || 500;
+  res.status(status).json({ message: err.message || 'Something went wrong' });
+};
+
+module.exports = { notFound, errorHandler };</code></pre>
+      </div>
+      <div class="file" id="code-9">
+        <p><span class="badge">Step 9</span><b>Product controller</b> <code>src/controllers/productController.js</code></p>
+        <p class="desc">Only the minimum, so there is something to order.</p>
+        <pre><code>// src/controllers/productController.js - minimal product API so we have something to order
+const Product = require('../models/Product');
+
+// GET /api/products - list all products
+const getProducts = async (req, res, next) =&gt; {
+  try {
+    const products = await Product.find();
+    res.json(products);
+  } catch (error) {
+    next(error); // send to errorHandler
+  }
+};
+
+// POST /api/products - create a product  body: { "name": "Pen", "price": 10, "stock": 50 }
+const createProduct = async (req, res, next) =&gt; {
+  try {
+    const { name, price, stock } = req.body;
+    const product = await Product.create({ name, price, stock });
+    res.status(201).json(product);
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { getProducts, createProduct };</code></pre>
+      </div>
+      <div class="file" id="code-10">
+        <p><span class="badge">Step 10</span><b>Order controller (main task)</b> <code>src/controllers/orderController.js</code></p>
+        <p class="desc"><b>createOrder</b> reduces stock with one atomic <code>findOneAndUpdate</code> (only if enough is left) and gives stock back if anything fails. <b>getOrderHistory</b> filters, sorts and paginates. <b>updateOrderStatus</b> allows only valid moves (<code>ALLOWED_TRANSITIONS</code>) and restores stock on cancel.</p>
+        <pre><code>// src/controllers/orderController.js - Order creation, Status updates, Order history
+const mongoose = require("mongoose");
+const Order = require("../models/Order");
+const Product = require("../models/Product");
+const { ORDER_STATUSES } = require("../models/Order");
+
+// Which status can move to which. Anything not listed here is rejected.
+// pending -&gt; confirmed -&gt; shipped -&gt; delivered   (cancel allowed only early)
+const ALLOWED_TRANSITIONS = {
+  pending: ["confirmed", "cancelled"],
+  confirmed: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: [], // final
+  cancelled: [], // final
+};
+
+// Helper: create an error with an HTTP status, handled by errorHandler
+const httpError = (status, message) =&gt; {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+};
+
+// Helper: put stock back (used when an order fails halfway or is cancelled)
+const restoreStock = async (items) =&gt; {
+  for (const item of items) {
+    await Product.updateOne(
+      { _id: item.product },
+      { $inc: { stock: item.quantity } },
+    );
+  }
+};
+
+// POST /api/orders - ORDER CREATION
+// body: { "items": [ { "productId": "...", "quantity": 2 } ] }
+const createOrder = async (req, res, next) =&gt; {
+  const reservedItems = []; // items whose stock we already reduced (needed for rollback)
+
+  try {
+    const { items } = req.body;
+
+    // 1. Validate input
+    if (!Array.isArray(items) || items.length === 0) {
+      throw httpError(400, "items must be a non-empty array");
+    }
+
+    const orderItems = [];
+    let totalAmount = 0;
+
+    for (const { productId, quantity } of items) {
+      if (!mongoose.isValidObjectId(productId))
+        throw httpError(400, "Valid productId is required");
+      if (!Number.isInteger(quantity) || quantity &lt; 1) {
+        throw httpError(400, "Quantity must be a whole number &gt;= 1");
+      }
+
+      // 2. Reduce stock ONLY if enough is left. This is one atomic DB operation,
+      //    so two users cannot buy the last item at the same time.
+      const product = await Product.findOneAndUpdate(
+        { _id: productId, stock: { $gte: quantity } }, // condition: enough stock
+        { $inc: { stock: -quantity } }, // action: subtract stock
+        { new: true },
+      );
+
+      if (!product) {
+        // Either the product does not exist or stock is too low
+        throw httpError(
+          400,
+          `Product ${productId} not found or not enough stock`,
+        );
+      }
+
+      reservedItems.push({ product: product._id, quantity });
+
+      // 3. Snapshot name and price. Price comes from the DB, never from the client.
+      orderItems.push({
+        product: product._id,
+        name: product.name,
+        price: product.price,
+        quantity,
+      });
+      totalAmount += product.price * quantity;
+    }
+
+    // 4. Save the order (round total to 2 decimals)
+    const order = await Order.create({
+      userId: req.userId,
+      items: orderItems,
+      totalAmount: Math.round(totalAmount * 100) / 100,
+      statusHistory: [{ status: "pending" }], // first history entry
+    });
+
+    res.status(201).json(order);
+  } catch (error) {
+    // Something failed: give back any stock we already took
+    await restoreStock(reservedItems);
+    next(error);
+  }
+};
+
+// GET /api/orders - ORDER HISTORY of the current user
+// optional query: ?status=shipped&amp;page=1&amp;limit=10
+const getOrderHistory = async (req, res, next) =&gt; {
+  try {
+    const { status } = req.query;
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50); // max 50
+
+    // Only this user's orders
+    const filter = { userId: req.userId };
+    if (status) {
+      if (!ORDER_STATUSES.includes(status))
+        throw httpError(400, "Invalid status filter");
+      filter.status = status;
+    }
+
+    const orders = await Order.find(filter)
+      .sort({ createdAt: -1 }) // newest first
+      .skip((page - 1) * limit) // pagination: skip earlier pages
+      .limit(limit);
+
+    const total = await Order.countDocuments(filter);
+
+    res.json({
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+      orders,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// GET /api/orders/:id - one order (must belong to the current user)
+const getOrderById = async (req, res, next) =&gt; {
+  try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) throw httpError(400, "Invalid order id");
+
+    // Filtering by userId stops users reading other people's orders
+    const order = await Order.findOne({ _id: id, userId: req.userId });
+    if (!order) throw httpError(404, "Order not found");
+
+    res.json(order);
+  } catch (error) {
+    next(error);
+  }
+};
+
+// PATCH /api/orders/:id/status - STATUS UPDATE   body: { "status": "confirmed" }
+// In a real app only admins would call this (customers may only cancel their own).
+const updateOrderStatus = async (req, res, next) =&gt; {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    if (!mongoose.isValidObjectId(id)) throw httpError(400, "Invalid order id");
+    if (!ORDER_STATUSES.includes(status)) {
+      throw httpError(
+        400,
+        `status must be one of: ${ORDER_STATUSES.join(", ")}`,
+      );
+    }
+
+    const order = await Order.findById(id);
+    if (!order) throw httpError(404, "Order not found");
+
+    // Check the move is allowed (e.g. delivered -&gt; pending is not)
+    if (!ALLOWED_TRANSITIONS[order.status].includes(status)) {
+      throw httpError(
+        400,
+        `Cannot change status from ${order.status} to ${status}`,
+      );
+    }
+
+    // Cancelling gives the stock back
+    if (status === "cancelled") await restoreStock(order.items);
+
+    order.status = status;
+    order.statusHistory.push({ status }); // record the change
+    await order.save();
+
+    res.json(order);
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  createOrder,
+  getOrderHistory,
+  getOrderById,
+  updateOrderStatus,
+};</code></pre>
+      </div>
+      <div class="file" id="code-11">
+        <p><span class="badge">Step 11</span><b>Product routes</b> <code>src/routes/productRoutes.js</code></p>
+        <p class="desc">GET and POST on <code>/api/products</code>.</p>
+        <pre><code>// src/routes/productRoutes.js - maps URLs to product controller functions
+const express = require('express');
+const { getProducts, createProduct } = require('../controllers/productController');
+
+const router = express.Router();
+
+router.get('/', getProducts); // GET  /api/products
+router.post('/', createProduct); // POST /api/products
+
+module.exports = router;</code></pre>
+      </div>
+      <div class="file" id="code-12">
+        <p><span class="badge">Step 12</span><b>Order routes</b> <code>src/routes/orderRoutes.js</code></p>
+        <p class="desc"><code>router.use(getUserId)</code> protects every order route with one line.</p>
+        <pre><code>// src/routes/orderRoutes.js - maps URLs to order controller functions
+const express = require('express');
+const getUserId = require('../middleware/getUserId');
+const {
+  createOrder,
+  getOrderHistory,
+  getOrderById,
+  updateOrderStatus,
+} = require('../controllers/orderController');
+
+const router = express.Router();
+
+// Every order route needs to know the user, so run getUserId first for all of them
+router.use(getUserId);
+
+router.post('/', createOrder); // POST  /api/orders              create order
+router.get('/', getOrderHistory); // GET   /api/orders              order history
+router.get('/:id', getOrderById); // GET   /api/orders/:id          one order
+router.patch('/:id/status', updateOrderStatus); // PATCH /api/orders/:id/status   change status
+
+module.exports = router;</code></pre>
+      </div>
+      <div class="file" id="code-13">
+        <p><span class="badge">Step 13</span><b>Entry point</b> <code>server.js</code></p>
+        <p class="desc">Loads <code>.env</code>, sets up middleware in the right order, mounts routes, connects to MongoDB, then listens. Only <code>public/</code> is served as static files, so <code>.env</code> and the source are never exposed.</p>
+        <pre><code>// server.js - entry point: loads config, connects DB, starts Express
+require('dotenv').config(); // load variables from .env into process.env
+
+const express = require('express');
+const path = require('path');
+const connectDB = require('./src/config/db');
+const productRoutes = require('./src/routes/productRoutes');
+const orderRoutes = require('./src/routes/orderRoutes');
+const { notFound, errorHandler } = require('./src/middleware/errorHandler');
+
+const app = express();
+
+// Parse incoming JSON bodies into req.body
+app.use(express.json());
+
+// Serve ONLY the public folder (index.html: flow + try-it + interview questions)
+// Never serve the project root, it would expose .env and source code
+app.use(express.static(path.join(__dirname, 'public')));
+
+// API routes
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+
+// These two MUST come after all routes
+app.use(notFound);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 3000;
+
+// Connect to MongoDB first, then start listening
+connectDB().then(() =&gt; {
+  app.listen(PORT, () =&gt; console.log(`Server running on http://localhost:${PORT}`));
+});</code></pre>
+      </div>
+    </section>
+    <!-- ===== GENERATED: FULL CODE (end) ===== -->
+  </main>
+
+    <script>
+      /* ---------- Try It code ---------- */
+      const $ = (id) => document.getElementById(id);
+      const draft = {}; // productId -> quantity chosen for the new order
+      let products = []; // last loaded products
+
+      // Same rules as the server, only used to decide which buttons to show
+      const NEXT = {
+        pending: ["confirmed", "cancelled"],
+        confirmed: ["shipped", "cancelled"],
+        shipped: ["delivered"],
+        delivered: [],
+        cancelled: [],
+      };
+
+      // Small helper: call the API, always send the user header, throw on errors
+      async function api(url, method = "GET", body) {
+        const res = await fetch(url, {
+          method,
+          headers: {
+            "Content-Type": "application/json",
+            "x-user-id": $("userId").value.trim(),
+          },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message);
+        return data;
+      }
+
+      function show(text, isError) {
+        $("message").className = "msg " + (isError ? "err" : "ok");
+        $("message").textContent = text;
+      }
+
+      // Escape text before putting it in HTML (prevents XSS from product names)
+      function esc(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      async function loadProducts() {
+        products = await api("/api/products");
+        $("products").innerHTML = products.length
+          ? products
+              .map(
+                (p) => `
+            <div class="item">
+              <span>${esc(p.name)} - ${p.price} <span class="muted">(stock ${p.stock})</span></span>
+              <button class="small" onclick="addToDraft('${p._id}')">+ Add</button>
+            </div>`,
+              )
+              .join("")
+          : "<p>No products yet. Create one above.</p>";
+        renderDraft();
+      }
+
+      function addToDraft(id) {
+        draft[id] = (draft[id] || 0) + 1;
+        renderDraft();
+      }
+      function removeFromDraft(id) {
+        delete draft[id];
+        renderDraft();
+      }
+
+      function renderDraft() {
+        const ids = Object.keys(draft).filter((id) =>
+          products.some((p) => p._id === id),
+        );
+        $("draft").innerHTML = ids.length
+          ? ids
+              .map((id) => {
+                const p = products.find((x) => x._id === id);
+                return `<div class="item"><span>${esc(p.name)} x ${draft[id]}</span>
+              <button class="red small" onclick="removeFromDraft('${id}')">x</button></div>`;
+              })
+              .join("")
+          : '<p class="muted">No items selected.</p>';
+      }
+
+      async function loadOrders() {
+        const status = $("filter").value;
+        const data = await api(
+          "/api/orders" + (status ? "?status=" + status : ""),
+        );
+        $("orders").innerHTML = data.orders.length
+          ? data.orders
+              .map(
+                (o) => `
+            <div class="order">
+              <div class="row" style="margin-bottom:4px">
+                <b>#${o._id.slice(-6)}</b>
+                <span class="badge ${o.status}">${o.status}</span>
+                <span>Total: <b>${o.totalAmount}</b></span>
+                <span class="muted">${new Date(o.createdAt).toLocaleString()}</span>
+              </div>
+              <div>${o.items.map((i) => `${esc(i.name)} x ${i.quantity}`).join(", ")}</div>
+              <div class="muted">History: ${o.statusHistory.map((h) => h.status).join(" &rarr; ")}</div>
+              <div class="row" style="margin:6px 0 0">
+                ${
+                  NEXT[o.status]
+                    .map(
+                      (s) =>
+                        `<button class="small ${s === "cancelled" ? "red" : "green"}" onclick="setStatus('${o._id}', '${s}')">${s}</button>`,
+                    )
+                    .join("") || '<span class="muted">Final status</span>'
+                }
+              </div>
+            </div>`,
+              )
+              .join("")
+          : "<p>No orders found.</p>";
+      }
+
+      // Run an action, then refresh the screen and show success or error
+      async function run(action, okText) {
+        try {
+          await action();
+          await loadAll();
+          show(okText, false);
+        } catch (e) {
+          show(e.message, true);
+        }
+      }
+
+      async function loadAll() {
+        try {
+          await loadProducts();
+          await loadOrders();
+        } catch (e) {
+          show(e.message, true);
+        }
+      }
+
+      const createProduct = () =>
+        run(
+          () =>
+            api("/api/products", "POST", {
+              name: $("pName").value,
+              price: Number($("pPrice").value),
+              stock: Number($("pStock").value),
+            }),
+          "Product created",
+        );
+
+      const placeOrder = () =>
+        run(async () => {
+          const items = Object.entries(draft).map(([productId, quantity]) => ({
+            productId,
+            quantity,
+          }));
+          await api("/api/orders", "POST", { items });
+          Object.keys(draft).forEach((k) => delete draft[k]); // clear draft after success
+        }, "Order placed");
+
+      const setStatus = (id, status) =>
+        run(
+          () => api(`/api/orders/${id}/status`, "PATCH", { status }),
+          "Status changed to " + status,
+        );
+
+      /* ---------- Interview questions ---------- */
+      const questions = [
+        {
+          level: "Basic",
+          q: "Why do you copy name and price into the order instead of only storing product ids?",
+          a: "An order is a historical record. If a product price or name changes later, old orders must still show what the customer actually paid. So we store a snapshot (name, price, quantity) at order time. This is standard in e-commerce.",
+        },
+        {
+          level: "Basic",
+          q: "Why must the server read the price from the database and not from the request?",
+          a: "Clients can be modified. If we trusted a price from the request, someone could send <code>price: 0</code>. The server always uses its own data for price and total.",
+        },
+        {
+          level: "Basic",
+          q: "What HTTP methods and status codes are used here?",
+          a: "<code>POST /orders</code> returns <code>201</code>. <code>GET</code> for history and single order returns <code>200</code>. <code>PATCH /orders/:id/status</code> changes one field so PATCH is correct, not PUT. Errors: <code>400</code> bad input, <code>401</code> no user, <code>404</code> not found.",
+        },
+        {
+          level: "Basic",
+          q: "What is the order lifecycle?",
+          a: "<code>pending &rarr; confirmed &rarr; shipped &rarr; delivered</code>. An order can be <code>cancelled</code> only from pending or confirmed. Delivered and cancelled are final.",
+        },
+        {
+          level: "Basic",
+          q: "Why is there a statusHistory array?",
+          a: "It is an audit trail: what the status was and when it changed. It helps with customer support, disputes, and showing a tracking timeline. The current status alone cannot tell you the past.",
+        },
+        {
+          level: "Intermediate",
+          q: "How do you stop invalid status changes, like delivered back to pending?",
+          a: "A transition map <code>ALLOWED_TRANSITIONS</code> lists which statuses each status can move to. Before saving we check the new status is in the list for the current status, otherwise we return <code>400</code>. This is a simple state machine.",
+        },
+        {
+          level: "Intermediate",
+          q: "Why is the stock update done with findOneAndUpdate and a condition?",
+          a: 'The condition <code>stock: { $gte: quantity }</code> and <code>$inc</code> run as one atomic operation inside MongoDB. If we first read stock, checked in JavaScript, then saved, two users could both see "1 left" and both buy it (race condition, overselling).',
+        },
+        {
+          level: "Intermediate",
+          q: "What happens if the order fails after some stock was already reduced?",
+          a: "In the <code>catch</code> block we call <code>restoreStock</code> to add the reserved quantities back. This is a manual rollback. A cleaner option is a MongoDB transaction, but it needs a replica set.",
+        },
+        {
+          level: "Intermediate",
+          q: "What happens to stock when an order is cancelled?",
+          a: "The quantities are added back to each product with <code>$inc</code>. Only pending or confirmed orders can be cancelled, so stock is never restored twice (cancelled is a final status).",
+        },
+        {
+          level: "Intermediate",
+          q: "How is order history implemented?",
+          a: "Filter by the current <code>userId</code>, optional <code>status</code>, sort by <code>createdAt</code> descending, and paginate with <code>skip</code> and <code>limit</code>. The response includes <code>total</code> and <code>totalPages</code> so the UI can build page links. A max limit (50) prevents huge responses.",
+        },
+        {
+          level: "Intermediate",
+          q: "Why is there an index on userId in the Order schema?",
+          a: "History always searches by <code>userId</code>. Without an index MongoDB scans every order (collection scan). With the index it jumps straight to that user's orders. A compound index <code>{ userId: 1, createdAt: -1 }</code> would be even better for sorted history.",
+        },
+        {
+          level: "Intermediate",
+          q: "How do you stop a user from reading another user's order?",
+          a: "In <code>getOrderById</code> the query is <code>{ _id, userId }</code>, so another user's order is simply not found (<code>404</code>). Returning 404 instead of 403 also avoids revealing that the order exists.",
+        },
+        {
+          level: "Intermediate",
+          q: "Who is allowed to change the order status?",
+          a: 'In a real app: admins or staff for confirm, ship, deliver. Customers may only cancel their own order, and only while it is pending or confirmed. Here there is no role system to keep the task simple. You would add auth middleware with roles, for example <code>authorize("admin")</code>.',
+        },
+        {
+          level: "Advanced",
+          q: "How would you use a MongoDB transaction for order creation?",
+          a: "Start a session with <code>session.withTransaction()</code>, pass <code>{ session }</code> to every stock update and to <code>Order.create</code>. If anything throws, MongoDB rolls back all of it automatically. Transactions need a replica set or Atlas. It replaces our manual <code>restoreStock</code>.",
+        },
+        {
+          level: "Advanced",
+          q: "How do you prevent duplicate orders when the user double-clicks or the network retries?",
+          a: "Use an idempotency key. The client sends a unique <code>Idempotency-Key</code> header. The server stores it on the order with a unique index. If the same key arrives again, return the existing order instead of creating another one.",
+        },
+        {
+          level: "Advanced",
+          q: "Why is money stored as a float here and what is better?",
+          a: "JavaScript floats give errors like <code>0.1 + 0.2 = 0.30000000000000004</code>. We round to 2 decimals as a simple fix. Better: store integer cents or use Decimal128.",
+        },
+        {
+          level: "Advanced",
+          q: "How would you make status changes safe if two admins update the same order at once?",
+          a: 'Put the current status in the update condition: <code>findOneAndUpdate({ _id, status: "pending" }, { status: "confirmed", $push: { statusHistory: ... } })</code>. If another request already changed it, nothing matches and we return a conflict (<code>409</code>) instead of overwriting.',
+        },
+        {
+          level: "Advanced",
+          q: "How would you add payments to this flow?",
+          a: 'Add a <code>paymentStatus</code> and keep the order <code>pending</code> until the payment provider confirms. Use a webhook from the provider (verify its signature) to move the order to <code>confirmed</code>. Never trust the browser saying "payment done". Unpaid orders should expire and release their stock.',
+        },
+        {
+          level: "Advanced",
+          q: "Why use soft states (cancelled) instead of deleting orders?",
+          a: "Orders are financial records. Deleting them breaks reports, refunds, and audits. We mark them <code>cancelled</code> and keep the data.",
+        },
+        {
+          level: "Advanced",
+          q: "What would you add before going to production?",
+          a: "Real authentication and roles, request validation (Joi or Zod), rate limiting, helmet and CORS rules, structured logging, tests (Jest + Supertest), transactions, idempotency keys, payment integration, and email or notification events on status change.",
+        },
+      ];
+
+      // Build the question list on the page
+      $("questions").innerHTML = questions
+        .map(
+          (item, i) => `
+      <details>
+        <summary>Q${i + 1}. ${item.q}<span class="tag">${item.level}</span></summary>
+        <div>${item.a}</div>
+      </details>`,
+        )
+        .join("");
+
+      function toggleAll(open) {
+        document
+          .querySelectorAll("#questions details")
+          .forEach((d) => (d.open = open));
+      }
+
+      loadAll(); // first load
+    </script>
+  </body>
+</html>

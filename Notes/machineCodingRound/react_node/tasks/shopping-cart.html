@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart API - Flow, Try It and Interview Questions</title>
+  <style>
+    /* Normal light theme */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f5f7fa; color: #222; line-height: 1.6; }
+    header { background: #2c5282; color: #fff; padding: 24px 16px; text-align: center; }
+    header p { margin: 4px 0 0; opacity: .9; }
+    main { max-width: 960px; margin: 0 auto; padding: 16px; }
+    section { background: #fff; border: 1px solid #dde2e8; border-radius: 6px; padding: 20px; margin-bottom: 20px; }
+    h2 { margin-top: 0; color: #2c5282; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    code, pre { background: #edf2f7; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+    code { padding: 1px 5px; }
+    pre { padding: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #dde2e8; padding: 8px; text-align: left; }
+    th { background: #edf2f7; }
+    .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 12px 0; }
+    .step { flex: 1 1 160px; background: #ebf4ff; border: 1px solid #bee3f8; border-radius: 6px; padding: 10px; font-size: 14px; }
+    .step b { display: block; color: #2c5282; margin-bottom: 4px; }
+    .arrow { align-self: center; color: #718096; font-size: 20px; }
+    .flow-title { font-weight: bold; margin-top: 18px; }
+    button { background: #2c5282; color: #fff; border: 0; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-size: 14px; }
+    button:hover { background: #2a4a73; }
+    button.red { background: #c53030; }
+    button.gray { background: #718096; }
+    input { padding: 6px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+    .box { border: 1px solid #dde2e8; border-radius: 6px; padding: 12px; background: #fafbfc; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    .item:last-child { border-bottom: 0; }
+    .total { font-weight: bold; font-size: 16px; margin-top: 8px; }
+    .msg { margin-top: 8px; font-size: 14px; }
+    .ok { color: #2f855a; } .err { color: #c53030; }
+    /* Interview questions */
+    details { border: 1px solid #dde2e8; border-radius: 6px; margin-bottom: 8px; background: #fff; }
+    summary { cursor: pointer; padding: 10px 12px; font-weight: bold; background: #f7fafc; }
+    details > div { padding: 10px 14px; }
+    .tag { font-size: 12px; background: #e2e8f0; border-radius: 10px; padding: 1px 8px; margin-left: 6px; font-weight: normal; }
+    .toolbar { margin-bottom: 10px; display: flex; gap: 8px; }
+  
+    /* --- added: folder structure + full code sections --- */
+    pre code { background: none; padding: 0; }
+    .file { border: 1px solid #dde2e8; border-radius: 6px; padding: 12px; margin: 14px 0; background: #fafbfc; }
+    .file p { margin: 0 0 8px; }
+    .file .desc { color: #4a5568; font-size: 14px; }
+    .file pre { margin: 0; background: #edf2f7; }
+    .badge { display: inline-block; background: #2c5282; color: #fff; border-radius: 999px; padding: 0 10px; font-size: 13px; font-weight: bold; margin-right: 8px; }
+    .toc { columns: 2; column-gap: 32px; font-size: 14px; }
+    .toc a { color: #2c5282; text-decoration: none; }
+    .toc .path { color: #718096; font-size: 12px; }
+    </style>
+</head>
+<body>
+  <header>
+    <h1>Shopping Cart API</h1>
+    <p>Node.js + Express + MongoDB + Mongoose</p>
+  </header>
+
+  <main>
+    <!-- ===== GENERATED: FOLDER STRUCTURE (start) ===== -->
+    <section id="structure">
+      <h2>Folder Structure</h2>
+      <p>Every user has one cart document. Layers: <b>routes</b> pick the controller, <b>middleware</b> identifies the user and handles errors, <b>controllers</b> hold the cart logic, <b>models</b> talk to MongoDB.</p>
+      <pre>shopping-cart/
+|-- public/
+|   `-- index.html              # this page (flow, try it, interview Q&amp;A, full code)
+|-- src/
+|   |-- config/
+|   |   `-- db.js               # mongoose.connect
+|   |-- controllers/
+|   |   |-- productController.js  # list and create products
+|   |   `-- cartController.js     # view, add, update quantity, remove, total
+|   |-- middleware/
+|   |   |-- getUserId.js          # reads x-user-id header -&gt; req.userId
+|   |   `-- errorHandler.js       # notFound + central error handler
+|   |-- models/
+|   |   |-- Product.js            # name, price
+|   |   `-- Cart.js               # userId + embedded items + getTotal()
+|   `-- routes/
+|       |-- productRoutes.js      # /api/products
+|       `-- cartRoutes.js         # /api/cart (uses getUserId)
+|-- node_modules/               # installed packages (not committed)
+|-- .env                        # real settings (not committed)
+|-- .env.example                # template for .env
+|-- .gitignore                  # node_modules, .env
+|-- package.json
+`-- server.js                   # entry point: .env, DB, middleware, routes, listen</pre>
+      <table style="margin-top:12px">
+        <tr><th style="width:130px">Folder</th><th>Job</th></tr>
+          <tr><td><code>routes/</code></td><td>Map a URL + method to a controller function. Cart routes run <code>getUserId</code> first.</td></tr>
+          <tr><td><code>middleware/</code></td><td>Code that runs between request and controller: who is the user, and how errors become JSON.</td></tr>
+          <tr><td><code>controllers/</code></td><td>The business logic: validate input, read or write MongoDB, send the response.</td></tr>
+          <tr><td><code>models/</code></td><td>Mongoose schemas: the shape and rules of the data, plus small methods like <code>getTotal()</code>.</td></tr>
+          <tr><td><code>config/</code></td><td>Settings code. Here only the database connection.</td></tr>
+      </table>
+    </section>
+    <!-- ===== GENERATED: FOLDER STRUCTURE (end) ===== -->
+    <!-- ================= 1. FULL FLOW ================= -->
+    <section>
+      <h2>1. Full Flow: How the Shopping Cart API Works</h2>
+
+      <p><b>Idea:</b> every user has exactly one cart document in MongoDB. The cart holds a list of items
+        (product id, name, price, quantity). The total is never stored. It is calculated every time the cart is returned.</p>
+
+      <div class="flow-title">Request path inside the server (every cart request)</div>
+      <div class="flow">
+        <div class="step"><b>1. Client</b>Sends request with header <code>x-user-id</code></div><div class="arrow">&rarr;</div>
+        <div class="step"><b>2. server.js</b><code>express.json()</code> parses the body</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>3. Route</b><code>cartRoutes.js</code> matches method + URL</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>4. Middleware</b><code>getUserId</code> sets <code>req.userId</code> (401 if missing)</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>5. Controller</b><code>cartController.js</code> runs the logic</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>6. Model</b>Mongoose reads / saves the <code>Cart</code></div><div class="arrow">&rarr;</div>
+        <div class="step"><b>7. Response</b>JSON: items + total</div>
+      </div>
+
+      <div class="flow-title">A. ADD item &mdash; <code>POST /api/cart/items</code></div>
+      <div class="flow">
+        <div class="step"><b>Validate</b>productId is valid, quantity is whole number &ge; 1</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Find product</b>Load from DB. 404 if missing. Price comes from DB, not client</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Get cart</b>Find user's cart or create empty one</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Merge</b>Already in cart? add to quantity. Else push new item</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Save + total</b><code>cart.save()</code>, return cart with total</div>
+      </div>
+
+      <div class="flow-title">B. UPDATE quantity &mdash; <code>PATCH /api/cart/items/:productId</code></div>
+      <div class="flow">
+        <div class="step"><b>Validate</b>quantity &ge; 1 (use DELETE to remove)</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Find item</b>In cart items by product id. 404 if not found</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Replace</b><code>item.quantity = quantity</code></div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Save + total</b>Return updated cart</div>
+      </div>
+
+      <div class="flow-title">C. REMOVE item &mdash; <code>DELETE /api/cart/items/:productId</code></div>
+      <div class="flow">
+        <div class="step"><b>Find item</b>404 if not in cart</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Filter out</b>Keep all items except this product</div><div class="arrow">&rarr;</div>
+        <div class="step"><b>Save + total</b>Return updated cart</div>
+      </div>
+
+      <div class="flow-title">D. CALCULATE total</div>
+      <pre>total = sum( item.price x item.quantity )   // rounded to 2 decimals
+
+Example: Pen 10 x 2 = 20, Book 150 x 1 = 150  =>  total = 170</pre>
+
+      <div class="flow-title">Endpoints</div>
+      <table>
+        <tr><th>Method</th><th>URL</th><th>Body</th><th>What it does</th></tr>
+        <tr><td>GET</td><td>/api/products</td><td>-</td><td>List products</td></tr>
+        <tr><td>POST</td><td>/api/products</td><td>{ name, price }</td><td>Create product</td></tr>
+        <tr><td>GET</td><td>/api/cart</td><td>-</td><td>View cart + total</td></tr>
+        <tr><td>POST</td><td>/api/cart/items</td><td>{ productId, quantity }</td><td>Add item</td></tr>
+        <tr><td>PATCH</td><td>/api/cart/items/:productId</td><td>{ quantity }</td><td>Update quantity</td></tr>
+        <tr><td>DELETE</td><td>/api/cart/items/:productId</td><td>-</td><td>Remove item</td></tr>
+      </table>
+
+      <div class="flow-title">Status codes used</div>
+      <p><code>200</code> OK, <code>201</code> created/added, <code>400</code> bad input, <code>401</code> missing user header,
+        <code>404</code> product or item not found, <code>500</code> server error.</p>
+    </section>
+
+    <!-- ================= 2. TRY IT ================= -->
+    <section>
+      <h2>2. Try It (calls the real API)</h2>
+      <p>Start the server and open this page from <code>http://localhost:3000</code>.</p>
+
+      <div class="row">
+        <label>User id: <input id="userId" value="user1" size="10" /></label>
+        <button onclick="loadAll()">Refresh</button>
+      </div>
+
+      <div class="cols">
+        <div class="box">
+          <b>Products</b>
+          <div class="row" style="margin-top:8px">
+            <input id="pName" placeholder="Name" size="12" />
+            <input id="pPrice" placeholder="Price" type="number" min="0" style="width:80px" />
+            <button onclick="createProduct()">Create</button>
+          </div>
+          <div id="products"></div>
+        </div>
+
+        <div class="box">
+          <b>Cart</b>
+          <div id="cart"></div>
+          <div class="total" id="total"></div>
+        </div>
+      </div>
+      <div id="message" class="msg"></div>
+    </section>
+
+    <!-- ================= 3. INTERVIEW QUESTIONS ================= -->
+    <section>
+      <h2>3. Interview Questions</h2>
+      <div class="toolbar">
+        <button class="gray" onclick="toggleAll(true)">Expand all</button>
+        <button class="gray" onclick="toggleAll(false)">Collapse all</button>
+      </div>
+      <div id="questions"></div>
+    </section>
+      <!-- ===== GENERATED: FULL CODE (start) ===== -->
+    <section id="full-code">
+      <h2>4. Full Code, Step by Step</h2>
+      <p>Build the files in this order. Each step only uses files from earlier steps.</p>
+      <pre><code>cd shopping-cart
+npm install
+copy .env.example .env      # then set MONGO_URI (default: mongodb://127.0.0.1:27017/shopping_cart)
+npm run dev                 # open http://localhost:3000</code></pre>
+      <ol class="toc">
+        <li><a href="#code-1">Project setup</a> <span class="path">(package.json)</span></li>
+        <li><a href="#code-2">Environment variables</a> <span class="path">(.env.example)</span></li>
+        <li><a href="#code-3">Files git must ignore</a> <span class="path">(.gitignore)</span></li>
+        <li><a href="#code-4">Database connection</a> <span class="path">(src/config/db.js)</span></li>
+        <li><a href="#code-5">Product model</a> <span class="path">(src/models/Product.js)</span></li>
+        <li><a href="#code-6">Cart model (main task)</a> <span class="path">(src/models/Cart.js)</span></li>
+        <li><a href="#code-7">Who owns the cart</a> <span class="path">(src/middleware/getUserId.js)</span></li>
+        <li><a href="#code-8">404 and central error handler</a> <span class="path">(src/middleware/errorHandler.js)</span></li>
+        <li><a href="#code-9">Product controller</a> <span class="path">(src/controllers/productController.js)</span></li>
+        <li><a href="#code-10">Cart controller (main task)</a> <span class="path">(src/controllers/cartController.js)</span></li>
+        <li><a href="#code-11">Product routes</a> <span class="path">(src/routes/productRoutes.js)</span></li>
+        <li><a href="#code-12">Cart routes</a> <span class="path">(src/routes/cartRoutes.js)</span></li>
+        <li><a href="#code-13">Entry point</a> <span class="path">(server.js)</span></li>
+      </ol>
+      <div class="file" id="code-1">
+        <p><span class="badge">Step 1</span><b>Project setup</b> <code>package.json</code></p>
+        <p class="desc">Scripts and dependencies. Run <code>npm init -y</code>, then <code>npm install express mongoose dotenv</code>.</p>
+        <pre><code>{
+  "name": "shopping-cart",
+  "version": "1.0.0",
+  "description": "Simple Shopping Cart API with Node, Express, MongoDB and Mongoose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0"
+  }
+}</code></pre>
+      </div>
+      <div class="file" id="code-2">
+        <p><span class="badge">Step 2</span><b>Environment variables</b> <code>.env.example</code></p>
+        <p class="desc">Copy to <code>.env</code> and change the values. <code>.env</code> is never committed.</p>
+        <pre><code># Copy this file to ".env" and change the values if needed
+PORT=3000
+MONGO_URI=mongodb://127.0.0.1:27017/shopping_cart</code></pre>
+      </div>
+      <div class="file" id="code-3">
+        <p><span class="badge">Step 3</span><b>Files git must ignore</b> <code>.gitignore</code></p>
+        <p class="desc">Keeps <code>node_modules</code> and the secret <code>.env</code> out of git.</p>
+        <pre><code>node_modules
+.env</code></pre>
+      </div>
+      <div class="file" id="code-4">
+        <p><span class="badge">Step 4</span><b>Database connection</b> <code>src/config/db.js</code></p>
+        <p class="desc">Connects to MongoDB using <code>MONGO_URI</code>. If it fails, the app stops, because it cannot work without a database.</p>
+        <pre><code>// src/config/db.js - MongoDB connection
+const mongoose = require('mongoose');
+
+const connectDB = async () =&gt; {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('MongoDB connected');
+  } catch (error) {
+    console.error('MongoDB connection failed:', error.message);
+    process.exit(1); // stop the app, it cannot work without a database
+  }
+};
+
+module.exports = connectDB;</code></pre>
+      </div>
+      <div class="file" id="code-5">
+        <p><span class="badge">Step 5</span><b>Product model</b> <code>src/models/Product.js</code></p>
+        <p class="desc">A product with name and price. <code>timestamps</code> adds createdAt and updatedAt.</p>
+        <pre><code>// src/models/Product.js - a product that can be added to a cart
+const mongoose = require('mongoose');
+
+const productSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: [true, 'Product name is required'], trim: true },
+    price: { type: Number, required: [true, 'Price is required'], min: [0, 'Price cannot be negative'] },
+  },
+  { timestamps: true } // adds createdAt and updatedAt automatically
+);
+
+module.exports = mongoose.model('Product', productSchema);</code></pre>
+      </div>
+      <div class="file" id="code-6">
+        <p><span class="badge">Step 6</span><b>Cart model (main task)</b> <code>src/models/Cart.js</code></p>
+        <p class="desc">One cart per user (<code>userId</code> is unique). Items are embedded. Name and price are copied into each item, so a later price change does not change an existing cart. <code>getTotal()</code> sums price x quantity.</p>
+        <pre><code>// src/models/Cart.js - one cart per user, holding a list of items
+const mongoose = require('mongoose');
+
+// A single line in the cart. Embedded inside the cart document.
+const cartItemSchema = new mongoose.Schema(
+  {
+    product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+    name: { type: String, required: true }, // copied from product when added
+    price: { type: Number, required: true }, // copied so later price changes don't change this cart
+    quantity: { type: Number, required: true, min: [1, 'Quantity must be at least 1'] },
+  },
+  { _id: false } // we identify items by "product", no extra _id needed
+);
+
+const cartSchema = new mongoose.Schema(
+  {
+    userId: { type: String, required: true, unique: true }, // one cart per user
+    items: [cartItemSchema],
+  },
+  { timestamps: true }
+);
+
+// Calculate total: sum of (price x quantity) for every item.
+// Rounded to 2 decimals to avoid floating point noise like 0.1 + 0.2.
+cartSchema.methods.getTotal = function () {
+  const total = this.items.reduce((sum, item) =&gt; sum + item.price * item.quantity, 0);
+  return Math.round(total * 100) / 100;
+};
+
+module.exports = mongoose.model('Cart', cartSchema);</code></pre>
+      </div>
+      <div class="file" id="code-7">
+        <p><span class="badge">Step 7</span><b>Who owns the cart</b> <code>src/middleware/getUserId.js</code></p>
+        <p class="desc">Reads the <code>x-user-id</code> header. A real app would use JWT authentication here instead.</p>
+        <pre><code>// src/middleware/getUserId.js - tells us WHO owns the cart.
+// In a real app, this would be a JWT auth middleware that sets req.user.
+// To keep this task simple, the client sends a header: x-user-id: user1
+const getUserId = (req, res, next) =&gt; {
+  const userId = req.header('x-user-id');
+
+  if (!userId) {
+    return res.status(401).json({ message: 'x-user-id header is required' });
+  }
+
+  req.userId = userId; // controllers read it from here
+  next(); // continue to the controller
+};
+
+module.exports = getUserId;</code></pre>
+      </div>
+      <div class="file" id="code-8">
+        <p><span class="badge">Step 8</span><b>404 and central error handler</b> <code>src/middleware/errorHandler.js</code></p>
+        <p class="desc"><code>notFound</code> handles unknown routes. <code>errorHandler</code> (four parameters) turns every error into JSON.</p>
+        <pre><code>// src/middleware/errorHandler.js - one place to handle all errors
+
+// Runs when no route matched
+const notFound = (req, res, next) =&gt; {
+  res.status(404).json({ message: `Route not found: ${req.originalUrl}` });
+};
+
+// Express knows this is an error handler because it has 4 arguments
+const errorHandler = (err, req, res, next) =&gt; {
+  // Mongoose validation error (e.g. missing name) -&gt; 400
+  if (err.name === 'ValidationError') {
+    return res.status(400).json({ message: err.message });
+  }
+
+  // Use the status set by our code, otherwise 500 (server error)
+  const status = err.status || 500;
+  res.status(status).json({ message: err.message || 'Something went wrong' });
+};
+
+module.exports = { notFound, errorHandler };</code></pre>
+      </div>
+      <div class="file" id="code-9">
+        <p><span class="badge">Step 9</span><b>Product controller</b> <code>src/controllers/productController.js</code></p>
+        <p class="desc">Only the minimum, so there is something to add to a cart.</p>
+        <pre><code>// src/controllers/productController.js - minimal product API so we have something to add to the cart
+const Product = require('../models/Product');
+
+// GET /api/products - list all products
+const getProducts = async (req, res, next) =&gt; {
+  try {
+    const products = await Product.find();
+    res.json(products);
+  } catch (error) {
+    next(error); // send to errorHandler
+  }
+};
+
+// POST /api/products - create a product  body: { "name": "Pen", "price": 10 }
+const createProduct = async (req, res, next) =&gt; {
+  try {
+    const { name, price } = req.body;
+    const product = await Product.create({ name, price });
+    res.status(201).json(product);
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { getProducts, createProduct };</code></pre>
+      </div>
+      <div class="file" id="code-10">
+        <p><span class="badge">Step 10</span><b>Cart controller (main task)</b> <code>src/controllers/cartController.js</code></p>
+        <p class="desc">View, add, update quantity, remove. The price always comes from the database, never from the client. Adding an existing product increases its quantity.</p>
+        <pre><code>// src/controllers/cartController.js - Add, Remove, Update quantity, Calculate total
+const mongoose = require('mongoose');
+const Cart = require('../models/Cart');
+const Product = require('../models/Product');
+
+// Helper: create an error with an HTTP status, handled by errorHandler
+const httpError = (status, message) =&gt; {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+};
+
+// Helper: find the user's cart, or create an empty one if none exists
+const getOrCreateCart = async (userId) =&gt; {
+  let cart = await Cart.findOne({ userId });
+  if (!cart) cart = await Cart.create({ userId, items: [] });
+  return cart;
+};
+
+// Helper: the response shape we always return (items + calculated total)
+const formatCart = (cart) =&gt; ({
+  userId: cart.userId,
+  items: cart.items,
+  totalItems: cart.items.length,
+  total: cart.getTotal(),
+});
+
+// Helper: quantity must be a whole number &gt;= 1
+const isValidQuantity = (q) =&gt; Number.isInteger(q) &amp;&amp; q &gt;= 1;
+
+// GET /api/cart - view cart with total
+const getCart = async (req, res, next) =&gt; {
+  try {
+    const cart = await getOrCreateCart(req.userId);
+    res.json(formatCart(cart));
+  } catch (error) {
+    next(error);
+  }
+};
+
+// POST /api/cart/items - ADD  body: { "productId": "...", "quantity": 2 }
+const addItem = async (req, res, next) =&gt; {
+  try {
+    const { productId, quantity = 1 } = req.body;
+
+    // Validate input
+    if (!mongoose.isValidObjectId(productId)) throw httpError(400, 'Valid productId is required');
+    if (!isValidQuantity(quantity)) throw httpError(400, 'Quantity must be a whole number &gt;= 1');
+
+    // The product must exist. We take the price from the DB, never from the client.
+    const product = await Product.findById(productId);
+    if (!product) throw httpError(404, 'Product not found');
+
+    const cart = await getOrCreateCart(req.userId);
+
+    // If product is already in the cart, increase quantity. Otherwise push a new item.
+    const existing = cart.items.find((item) =&gt; item.product.toString() === productId);
+    if (existing) {
+      existing.quantity += quantity;
+    } else {
+      cart.items.push({ product: product._id, name: product.name, price: product.price, quantity });
+    }
+
+    await cart.save();
+    res.status(201).json(formatCart(cart));
+  } catch (error) {
+    next(error);
+  }
+};
+
+// PATCH /api/cart/items/:productId - UPDATE QUANTITY  body: { "quantity": 5 }
+const updateItemQuantity = async (req, res, next) =&gt; {
+  try {
+    const { productId } = req.params;
+    const { quantity } = req.body;
+
+    if (!isValidQuantity(quantity)) throw httpError(400, 'Quantity must be a whole number &gt;= 1');
+
+    const cart = await getOrCreateCart(req.userId);
+
+    const item = cart.items.find((i) =&gt; i.product.toString() === productId);
+    if (!item) throw httpError(404, 'Item not in cart');
+
+    item.quantity = quantity; // replace (not add to) the old quantity
+    await cart.save();
+    res.json(formatCart(cart));
+  } catch (error) {
+    next(error);
+  }
+};
+
+// DELETE /api/cart/items/:productId - REMOVE one item
+const removeItem = async (req, res, next) =&gt; {
+  try {
+    const { productId } = req.params;
+    const cart = await getOrCreateCart(req.userId);
+
+    const exists = cart.items.some((i) =&gt; i.product.toString() === productId);
+    if (!exists) throw httpError(404, 'Item not in cart');
+
+    // Keep every item except the one we are removing
+    cart.items = cart.items.filter((i) =&gt; i.product.toString() !== productId);
+    await cart.save();
+    res.json(formatCart(cart));
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { getCart, addItem, updateItemQuantity, removeItem };</code></pre>
+      </div>
+      <div class="file" id="code-11">
+        <p><span class="badge">Step 11</span><b>Product routes</b> <code>src/routes/productRoutes.js</code></p>
+        <p class="desc">GET and POST on <code>/api/products</code>.</p>
+        <pre><code>// src/routes/productRoutes.js - maps URLs to product controller functions
+const express = require('express');
+const { getProducts, createProduct } = require('../controllers/productController');
+
+const router = express.Router();
+
+router.get('/', getProducts); // GET  /api/products
+router.post('/', createProduct); // POST /api/products
+
+module.exports = router;</code></pre>
+      </div>
+      <div class="file" id="code-12">
+        <p><span class="badge">Step 12</span><b>Cart routes</b> <code>src/routes/cartRoutes.js</code></p>
+        <p class="desc"><code>router.use(getUserId)</code> protects every cart route with one line.</p>
+        <pre><code>// src/routes/cartRoutes.js - maps URLs to cart controller functions
+const express = require('express');
+const getUserId = require('../middleware/getUserId');
+const { getCart, addItem, updateItemQuantity, removeItem } = require('../controllers/cartController');
+
+const router = express.Router();
+
+// Every cart route needs to know the user, so run getUserId first for all of them
+router.use(getUserId);
+
+router.get('/', getCart); // GET    /api/cart                  view cart + total
+router.post('/items', addItem); // POST   /api/cart/items            add item
+router.patch('/items/:productId', updateItemQuantity); // PATCH  /api/cart/items/:productId  update quantity
+router.delete('/items/:productId', removeItem); // DELETE /api/cart/items/:productId  remove item
+
+module.exports = router;</code></pre>
+      </div>
+      <div class="file" id="code-13">
+        <p><span class="badge">Step 13</span><b>Entry point</b> <code>server.js</code></p>
+        <p class="desc">Loads <code>.env</code>, sets up middleware in the right order, mounts routes, connects to MongoDB, then listens. Only <code>public/</code> is served as static files, so <code>.env</code> and the source are never exposed.</p>
+        <pre><code>// server.js - entry point: loads config, connects DB, starts Express
+require('dotenv').config(); // load variables from .env into process.env
+
+const express = require('express');
+const path = require('path');
+const connectDB = require('./src/config/db');
+const productRoutes = require('./src/routes/productRoutes');
+const cartRoutes = require('./src/routes/cartRoutes');
+const { notFound, errorHandler } = require('./src/middleware/errorHandler');
+
+const app = express();
+
+// Parse incoming JSON bodies into req.body
+app.use(express.json());
+
+// Serve ONLY the public folder (index.html: flow + interview questions + try-it)
+// Never serve the project root, it would expose .env and source code
+app.use(express.static(path.join(__dirname, 'public')));
+
+// API routes
+app.use('/api/products', productRoutes);
+app.use('/api/cart', cartRoutes);
+
+// These two MUST come after all routes
+app.use(notFound);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 3000;
+
+// Connect to MongoDB first, then start listening
+connectDB().then(() =&gt; {
+  app.listen(PORT, () =&gt; console.log(`Server running on http://localhost:${PORT}`));
+});</code></pre>
+      </div>
+    </section>
+    <!-- ===== GENERATED: FULL CODE (end) ===== -->
+  </main>
+
+  <script>
+    /* ---------- Try It code ---------- */
+    const $ = (id) => document.getElementById(id);
+
+    // Small helper: call the API, always send the user header, throw on errors
+    async function api(url, method = 'GET', body) {
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json', 'x-user-id': $('userId').value.trim() },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message);
+      return data;
+    }
+
+    function show(text, isError) {
+      $('message').className = 'msg ' + (isError ? 'err' : 'ok');
+      $('message').textContent = text;
+    }
+
+    // Escape text before putting it in HTML (prevents XSS from product names)
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    async function loadProducts() {
+      const products = await api('/api/products');
+      $('products').innerHTML = products.length
+        ? products.map((p) => `
+            <div class="item">
+              <span>${esc(p.name)} - ${p.price}</span>
+              <button onclick="addToCart('${p._id}')">Add</button>
+            </div>`).join('')
+        : '<p>No products yet. Create one above.</p>';
+    }
+
+    async function loadCart() {
+      const cart = await api('/api/cart');
+      $('cart').innerHTML = cart.items.length
+        ? cart.items.map((i) => `
+            <div class="item">
+              <span>${esc(i.name)} (${i.price})</span>
+              <span>
+                <button class="gray" onclick="changeQty('${i.product}', ${i.quantity - 1})">-</button>
+                ${i.quantity}
+                <button class="gray" onclick="changeQty('${i.product}', ${i.quantity + 1})">+</button>
+                <button class="red" onclick="removeItem('${i.product}')">Remove</button>
+              </span>
+            </div>`).join('')
+        : '<p>Cart is empty.</p>';
+      $('total').textContent = 'Total: ' + cart.total;
+    }
+
+    // Run an action, then refresh the screen and show success or error
+    async function run(action, okText) {
+      try {
+        await action();
+        await loadAll();
+        show(okText, false);
+      } catch (e) {
+        show(e.message, true);
+      }
+    }
+
+    async function loadAll() {
+      try { await loadProducts(); await loadCart(); } catch (e) { show(e.message, true); }
+    }
+
+    const createProduct = () => run(
+      () => api('/api/products', 'POST', { name: $('pName').value, price: Number($('pPrice').value) }),
+      'Product created');
+    const addToCart = (productId) => run(
+      () => api('/api/cart/items', 'POST', { productId, quantity: 1 }), 'Added to cart');
+    const changeQty = (productId, quantity) => {
+      // Quantity 0 is not allowed by the API, so treat "-" at 1 as remove
+      if (quantity < 1) return removeItem(productId);
+      return run(() => api('/api/cart/items/' + productId, 'PATCH', { quantity }), 'Quantity updated');
+    };
+    const removeItem = (productId) => run(
+      () => api('/api/cart/items/' + productId, 'DELETE'), 'Item removed');
+
+    /* ---------- Interview questions ---------- */
+    const questions = [
+      { level: 'Basic', q: 'Why is there one cart per user, and how do you enforce it?',
+        a: 'A user should never have two carts, or items would be split. We enforce it with <code>unique: true</code> on <code>userId</code> in the Cart schema, which creates a unique index in MongoDB. The database rejects a second cart even if two requests race.' },
+      { level: 'Basic', q: 'Which HTTP methods and status codes do you use for add, update and remove?',
+        a: 'Add: <code>POST</code> returning <code>201</code>. Update quantity: <code>PATCH</code> (only one field changes) returning <code>200</code>. Remove: <code>DELETE</code> returning <code>200</code>. Errors: <code>400</code> bad input, <code>404</code> not found, <code>401</code> no user.' },
+      { level: 'Basic', q: 'Why PATCH and not PUT for updating quantity?',
+        a: 'PUT replaces the whole resource. PATCH changes part of it. We only change <code>quantity</code>, so PATCH is the correct choice.' },
+      { level: 'Basic', q: 'How is the total calculated? Why not store it in the database?',
+        a: 'Total = sum of <code>price x quantity</code> over all items. A stored total can become out of sync with the items (a bug in one code path leaves it wrong). A calculated value always matches the items. We do it in a schema method <code>getTotal()</code>.' },
+      { level: 'Basic', q: 'What happens if the user adds a product that is already in the cart?',
+        a: 'We look for the item by product id. If it exists we increase its quantity. If not we push a new item. This avoids duplicate lines for the same product.' },
+      { level: 'Intermediate', q: 'Why do you read the price from the database and not from the request body?',
+        a: 'The client can be modified by a user. If we trusted a price from the request, someone could send <code>price: 0</code>. The server must always take prices from its own data. This is a core security rule for any e-commerce API.' },
+      { level: 'Intermediate', q: 'Why copy name and price into the cart item instead of only storing the product id?',
+        a: 'It is a snapshot. If the product price changes later, the cart keeps the price the user saw when adding. It also avoids a populate (extra query) when showing the cart. The trade-off: the cart price can be stale, so many shops re-check prices at checkout.' },
+      { level: 'Intermediate', q: 'Embedded items or a separate CartItem collection?',
+        a: 'Embedded. A cart is always read as one unit, items belong to only one cart and the list is small. One read gets everything and one save is atomic for that document. A separate collection makes sense only when the child list is huge or queried alone.' },
+      { level: 'Intermediate', q: 'How do you validate quantity?',
+        a: 'In the controller: <code>Number.isInteger(q) &amp;&amp; q &gt;= 1</code>. This rejects strings, decimals, zero and negatives. The schema also has <code>min: 1</code> as a second safety net.' },
+      { level: 'Intermediate', q: 'What does the error handling middleware do and why does it have 4 parameters?',
+        a: 'It centralizes error responses. Controllers call <code>next(error)</code> and Express sends it to the handler. Express identifies an error handler by its 4 arguments <code>(err, req, res, next)</code>. It must be registered after all routes.' },
+      { level: 'Intermediate', q: 'How would you identify the user in a real application?',
+        a: 'With authentication, usually a JWT in the <code>Authorization: Bearer</code> header. An auth middleware verifies it and sets <code>req.user</code>. Here the <code>x-user-id</code> header is a stand-in so the task stays simple. It must never be used in production because anyone can fake it.' },
+      { level: 'Intermediate', q: 'Why use isValidObjectId before querying?',
+        a: 'Passing an invalid id to <code>findById</code> throws a CastError and returns a 500. Checking first lets us return a clear <code>400</code> instead.' },
+      { level: 'Advanced', q: 'Two requests add the same product at the same time. What can go wrong?',
+        a: 'Both read the cart, both change it in memory, and the last save wins, so one change is lost. Mongoose versioning (<code>__v</code>) can throw a VersionError for array changes in some cases. A stronger fix is an atomic update such as <code>findOneAndUpdate</code> with <code>$inc</code> on the array item, which runs inside MongoDB in one step.' },
+      { level: 'Advanced', q: 'Why is using floating point for money a problem?',
+        a: 'In JavaScript <code>0.1 + 0.2 = 0.30000000000000004</code>. We round to 2 decimals as a simple fix. In production it is better to store money as integers in the smallest unit (cents) or use a decimal type such as Decimal128.' },
+      { level: 'Advanced', q: 'How would you handle stock limits?',
+        a: 'Add a <code>stock</code> field to Product. On add and update, reject if requested quantity exceeds stock. Real reservation happens at checkout: decrement stock atomically with <code>updateOne({ _id, stock: { $gte: qty } }, { $inc: { stock: -qty } })</code> so it never goes negative.' },
+      { level: 'Advanced', q: 'How would you support guest carts (not logged in)?',
+        a: 'Create a cart keyed by a random guest id stored in a cookie or localStorage. When the guest logs in, merge the guest cart into the user cart (add quantities for the same product) and delete the guest cart. Add a TTL index on <code>updatedAt</code> to expire abandoned guest carts.' },
+      { level: 'Advanced', q: 'How do you clean up abandoned carts?',
+        a: 'A MongoDB TTL index on a date field, for example <code>cartSchema.index({ updatedAt: 1 }, { expireAfterSeconds: 60*60*24*30 })</code>. MongoDB deletes carts not updated for 30 days automatically.' },
+      { level: 'Advanced', q: 'What would you add before going to production?',
+        a: 'Real authentication, request validation library (Joi or Zod), rate limiting, helmet, CORS rules, logging, tests (Jest + Supertest), stock checks, and a checkout/order flow that re-verifies prices.' },
+    ];
+
+    // Build the question list on the page
+    $('questions').innerHTML = questions.map((item, i) => `
+      <details>
+        <summary>Q${i + 1}. ${item.q}<span class="tag">${item.level}</span></summary>
+        <div>${item.a}</div>
+      </details>`).join('');
+
+    function toggleAll(open) {
+      document.querySelectorAll('#questions details').forEach((d) => (d.open = open));
+    }
+
+    loadAll(); // first load
+  </script>
+</body>
+</html>
